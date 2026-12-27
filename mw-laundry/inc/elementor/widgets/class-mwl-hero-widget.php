@@ -366,17 +366,41 @@ class MWL_Elementor_Hero_Widget extends \Elementor\Widget_Base {
 						</div>
 					<?php endif; ?>
 
-					<div class="mwl-hero-actions">
-						<a href="<?php echo esc_url( $play_url ); ?>"<?php echo $play_ext ? ' target="_blank" rel="noopener noreferrer"' : ''; ?> class="mwl-btn-playstore" aria-label="<?php esc_attr_e( 'Download MW Laundry POS di Google Play', 'mw-laundry' ); ?>">
-							<svg class="mwl-playstore-ico" width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+					<?php
+					$api_base    = rtrim( get_theme_mod( 'mwl_demo_url', 'https://app.mwlaundry.id' ), '/' );
+					$android_dl  = $api_base . '/api/v1/public/download/android';
+					$windows_dl  = $api_base . '/api/v1/public/download/windows';
+					?>
+					<div class="mwl-hero-actions" data-mwl-downloads-api="<?php echo esc_url( $api_base . '/api/v1/public/app-downloads' ); ?>">
+						<a href="<?php echo esc_url( $android_dl ); ?>" class="mwl-btn-playstore" data-mwl-dl="android" aria-label="<?php esc_attr_e( 'Download MW Laundry POS untuk Android', 'mw-laundry' ); ?>">
+							<svg class="mwl-playstore-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
 								<path d="M3.609 1.814L13.792 12 3.61 22.186a1.72 1.72 0 0 1-.61-1.31V3.124c0-.517.23-.98.609-1.31z" fill="#32BBFF"/>
 								<path d="M17.243 8.549L13.792 12l3.451 3.451 3.893-2.212c.83-.472.83-1.667 0-2.138l-3.893-2.552z" fill="#FFCE00"/>
 								<path d="M3.609 22.186L13.792 12l3.451 3.451-11.98 6.808a1.7 1.7 0 0 1-1.654-.073z" fill="#F04E42"/>
 								<path d="M17.243 8.549L5.263 1.741a1.7 1.7 0 0 0-1.654.073L13.792 12l3.451-3.451z" fill="#00E676"/>
 							</svg>
 							<span class="mwl-playstore-copy">
-								<span class="mwl-playstore-sub"><?php esc_html_e( 'Download di', 'mw-laundry' ); ?></span>
-								<span class="mwl-playstore-title">Google Play</span>
+								<span class="mwl-playstore-sub">
+									<?php esc_html_e( 'Download untuk', 'mw-laundry' ); ?>
+									<span class="mwl-dl-ver" data-mwl-dl-ver="android">v1.0.38</span>
+								</span>
+								<span class="mwl-playstore-title">Android POS</span>
+							</span>
+						</a>
+
+						<a href="<?php echo esc_url( $windows_dl ); ?>" class="mwl-btn-playstore mwl-btn-windows" data-mwl-dl="windows" aria-label="<?php esc_attr_e( 'Available on Windows — Download MW Laundry POS Desktop', 'mw-laundry' ); ?>">
+							<svg class="mwl-playstore-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+								<path d="M2 3.6L10.8 2.4V11.3H2V3.6Z" fill="#00ADEF"/>
+								<path d="M12.1 2.2L22 0.8V11.3H12.1V2.2Z" fill="#00ADEF"/>
+								<path d="M2 12.6H10.8V21.5L2 20.3V12.6Z" fill="#00ADEF"/>
+								<path d="M12.1 12.6H22V23.1L12.1 21.7V12.6Z" fill="#00ADEF"/>
+							</svg>
+							<span class="mwl-playstore-copy">
+								<span class="mwl-playstore-sub">
+									<?php esc_html_e( 'Available on', 'mw-laundry' ); ?>
+									<span class="mwl-dl-ver" data-mwl-dl-ver="windows">v1.0.1</span>
+								</span>
+								<span class="mwl-playstore-title">Windows</span>
 							</span>
 						</a>
 					</div>

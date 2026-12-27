@@ -1533,10 +1533,24 @@ body:not(.mwl-has-hero) .mwl-main {
 }
 
 .mwl-playstore-sub {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   font-size: 10.5px;
   font-weight: 500;
   letter-spacing: 0.03em;
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.mwl-dl-ver {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.22);
+  color: #BAE6FD;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
 }
 
 .mwl-playstore-title {
@@ -2042,9 +2056,6 @@ body:not(.mwl-has-hero) .mwl-main {
   }
   .mwl-hero-actions {
     justify-content: center;
-  }
-  .mwl-btn-playstore {
-    margin-inline: auto;
   }
   .mwl-cta-bridge-section {
     margin-bottom: -48px;

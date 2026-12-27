@@ -1126,6 +1126,36 @@
     initMwlCompareBoxes(document);
   });
 
+  // Dynamic Android & Windows App Download Links + Live Version Sync from app.mwlaundry.id
+  var syncMwlAppDownloads = function () {
+    var box = document.querySelector('[data-mwl-downloads-api]');
+    if (!box || typeof window.fetch !== 'function') return;
+    var apiUrl = box.getAttribute('data-mwl-downloads-api');
+    if (!apiUrl) return;
+
+    window.fetch(apiUrl, { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (json) {
+        var data = json && (json.data || json);
+        if (!data) return;
+        ['android', 'windows'].forEach(function (platform) {
+          var info = data[platform];
+          if (!info) return;
+          document.querySelectorAll('[data-mwl-dl="' + platform + '"]').forEach(function (link) {
+            if (info.download_url) link.setAttribute('href', info.download_url);
+            if (info.filename) link.setAttribute('title', info.filename + (info.size_mb ? ' (' + info.size_mb + ' MB)' : ''));
+          });
+          document.querySelectorAll('[data-mwl-dl-ver="' + platform + '"]').forEach(function (badge) {
+            if (info.version) badge.textContent = 'v' + String(info.version).replace(/^v/i, '');
+          });
+        });
+      })
+      .catch(function () {
+        // Fallback direct redirect endpoints remain functional
+      });
+  };
+  syncMwlAppDownloads();
+
   // Sync Header CTA with cross-subdomain login indicator cookie (`mwl_logged_in=1` set by app.mwlaundry.id)
   var syncMwlLoginCta = function () {
     var loggedIn = /(?:^|;\s*)mwl_logged_in=1(?:;|$)/.test(document.cookie || '');
