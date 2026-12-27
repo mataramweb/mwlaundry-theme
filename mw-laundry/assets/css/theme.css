@@ -927,7 +927,9 @@ a {
 
 .mwl-calc-savings[hidden],
 .mwl-calc-switch-yearly[hidden],
-.mwl-mobile-drawer[hidden] {
+.mwl-mobile-drawer[hidden],
+[data-mwl-guest-only][hidden],
+[data-mwl-auth-only][hidden] {
   display: none !important;
 }
 
