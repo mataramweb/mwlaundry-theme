@@ -49,7 +49,7 @@ $demo_url = get_theme_mod( 'mwl_demo_url', 'https://app.mwlaundry.id' );
 						<ul>
 							<li><a href="#web-sales"><?php esc_html_e( 'Dashboard Penjualan & KPI', 'mw-laundry' ); ?></a></li>
 							<li><a href="#web-services"><?php esc_html_e( 'Produk, Layanan & Komisi', 'mw-laundry' ); ?></a></li>
-							<li><a href="#web-customers"><?php esc_html_e( 'Pelanggan, Deposit & Poin', 'mw-laundry' ); ?></a></li>
+							<li><a href="#web-customers"><?php esc_html_e( 'Pelanggan, Grup & Stempel Member', 'mw-laundry' ); ?></a></li>
 							<li><a href="#web-racks"><?php esc_html_e( 'Manajemen Rak Penyimpanan', 'mw-laundry' ); ?></a></li>
 							<li><a href="#web-staff"><?php esc_html_e( 'Karyawan, Role & PIN 6-Digit', 'mw-laundry' ); ?></a></li>
 							<li><a href="#web-wa"><?php esc_html_e( 'Outlet, WA Otomatis & Tata Tertib', 'mw-laundry' ); ?></a></li>
@@ -145,23 +145,24 @@ $demo_url = get_theme_mod( 'mwl_demo_url', 'https://app.mwlaundry.id' );
 						</ul>
 					</article>
 
-					<!-- 1.3 Pelanggan -->
+					<!-- 1.3 Pelanggan & Grup Member -->
 					<article id="web-customers" class="mwl-docs-card">
 						<div class="mwl-docs-card-head">
 							<span class="mwl-docs-step-num">1.3</span>
 							<div>
-								<h3><?php esc_html_e( 'Database Pelanggan, Saldo Deposit, Poin & Migrasi Data', 'mw-laundry' ); ?></h3>
-								<p><?php esc_html_e( 'Kelola ribuan data pelanggan lengkap dengan grup pelanggan (Hotel, Kos, Member), saldo deposit, kuota paket Kg, poin loyalitas, serta status kelengkapan nomor WhatsApp.', 'mw-laundry' ); ?></p>
+								<h3><?php esc_html_e( 'Pelanggan, Kelola Grup Member, Harga Khusus & Stempel Gratis', 'mw-laundry' ); ?></h3>
+								<p><?php esc_html_e( 'Kelola ribuan data pelanggan lengkap dengan pengaturan Grup Pelanggan (Reguler, Member Setia, Anak Kos, hingga Tamu Hotel/Villa), saldo deposit, kuota paket Kg, serta kartu filter cepat (WA Aktif, Belum Lengkap, Total Deposit).', 'mw-laundry' ); ?></p>
 							</div>
 						</div>
 						<figure class="mwl-docs-shot">
-							<img src="<?php echo esc_url( $docs_img . 'web-customers.webp' ); ?>" alt="<?php esc_attr_e( 'Manajemen Pelanggan dan Deposit MW Laundry POS', 'mw-laundry' ); ?>" width="1200" height="750" loading="lazy" decoding="async" />
-							<figcaption><?php esc_html_e( 'Manajemen pelanggan dengan pencarian instan, saldo deposit, kuota Kg, dan penghapusan massal aman berkonfirmasi sandi.', 'mw-laundry' ); ?></figcaption>
+							<img src="<?php echo esc_url( $docs_img . 'web-customers.webp' ); ?>" alt="<?php esc_attr_e( 'Manajemen Pelanggan dan Grup Member MW Laundry POS', 'mw-laundry' ); ?>" width="1200" height="750" loading="lazy" decoding="async" />
+							<figcaption><?php esc_html_e( 'Manajemen pelanggan dengan tombol Kelola Grup, kartu filter klik cepat, saldo deposit, kuota Kg, dan penghapusan massal aman berkonfirmasi sandi.', 'mw-laundry' ); ?></figcaption>
 						</figure>
 						<ul class="mwl-docs-bullets">
-							<li><strong><?php esc_html_e( 'Auto-Cleanse Nomor WA:', 'mw-laundry' ); ?></strong> <?php esc_html_e( 'Pelanggan migrasi lama dengan nomor belum lengkap otomatis ditandai agar kasir mudah melengkapinya saat transaksi.', 'mw-laundry' ); ?></li>
-							<li><strong><?php esc_html_e( 'Deposit & Paket Kiloan:', 'mw-laundry' ); ?></strong> <?php esc_html_e( 'Mendukung pembayaran potong saldo deposit (Rp) maupun kuota paket Kg langganan.', 'mw-laundry' ); ?></li>
-							<li><strong><?php esc_html_e( 'Impor Excel / Majoo:', 'mw-laundry' ); ?></strong> <?php esc_html_e( 'Impor ribuan pelanggan beserta saldo deposit & layanan lama langsung dari file Excel tanpa input ulang.', 'mw-laundry' ); ?></li>
+							<li><strong><?php esc_html_e( 'Harga Khusus per Grup (Diskon & Markup Hotel/Villa):', 'mw-laundry' ); ?></strong> <?php esc_html_e( 'Atur diskon otomatis (% atau Rp/Kg) untuk Member/Anak Kos, atau tarif khusus/markup (% , Rp/Kg, maupun daftar harga pasti per layanan) untuk Tamu Hotel/Villa yang melebur bersih ke harga satuan tanpa label markup di struk & nota WA.', 'mw-laundry' ); ?></li>
+							<li><strong><?php esc_html_e( 'Kartu Stempel Cuci Gratis (Opsional):', 'mw-laundry' ); ?></strong> <?php esc_html_e( 'Aktifkan program loyalitas khas laundry per grup — misal 10× cuci gratis 1 Kg Cuci Reguler atau berbasis akumulasi berat (Kg) dengan syarat minimal nota. Progres otomatis tampil di Nota WA, Portal Cek Cucian QR, dan tombol 1-Klik Klaim di Kasir POS.', 'mw-laundry' ); ?></li>
+							<li><strong><?php esc_html_e( 'Grup Default Reguler & Filter Kartu Cepat:', 'mw-laundry' ); ?></strong> <?php esc_html_e( 'Pelanggan tanpa grup otomatis masuk ke grup Reguler. Klik kartu WA Aktif, Belum Lengkap, atau Total Deposit untuk langsung menyaring daftar pelanggan.', 'mw-laundry' ); ?></li>
+							<li><strong><?php esc_html_e( 'Deposit, Paket Kiloan & Migrasi Data:', 'mw-laundry' ); ?></strong> <?php esc_html_e( 'Mendukung pembayaran potong saldo deposit (Rp) maupun kuota paket Kg, serta impor ribuan data pelanggan dari aplikasi kasir lama dengan bantuan tim support.', 'mw-laundry' ); ?></li>
 						</ul>
 					</article>
 
@@ -451,7 +452,7 @@ $demo_url = get_theme_mod( 'mwl_demo_url', 'https://app.mwlaundry.id' );
 							<span class="mwl-badge mwl-badge-aqua"><?php esc_html_e( 'Anti-Blokir Queue', 'mw-laundry' ); ?></span>
 							<h3><?php esc_html_e( '5 Pesan WhatsApp Otomatis', 'mw-laundry' ); ?></h3>
 							<ol class="mwl-docs-ol">
-								<li><strong>ORDER_CREATED:</strong> <?php esc_html_e( 'Nota digital + link tracking + link Tata Tertib & Edukasi otomatis saat checkout.', 'mw-laundry' ); ?></li>
+								<li><strong>ORDER_CREATED:</strong> <?php esc_html_e( 'Nota digital + link tracking + progres Kartu Stempel Member (jika aktif) + link Tata Tertib otomatis saat checkout.', 'mw-laundry' ); ?></li>
 								<li><strong>ORDER_READY:</strong> <?php esc_html_e( 'Info cucian siap diambil + kode rak fisik + sisa tagihan begitu masuk rak.', 'mw-laundry' ); ?></li>
 								<li><strong>PICKUP_REMINDER_D3:</strong> <?php esc_html_e( 'Pengingat ramah H+3 cucian belum diambil (terjadwal 08:30–20:00 WITA).', 'mw-laundry' ); ?></li>
 								<li><strong>PICKUP_REMINDER_D7:</strong> <?php esc_html_e( 'Pengingat prioritas H+7 agar rak cepat kosong & piutang cepat masuk.', 'mw-laundry' ); ?></li>

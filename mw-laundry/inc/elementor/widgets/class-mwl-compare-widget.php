@@ -239,13 +239,20 @@ class MWL_Elementor_Compare_Widget extends \Elementor\Widget_Base {
 			),
 			array(
 				'_id'       => 'cmpr5',
+				'row_label' => 'Grup Pelanggan, Harga Khusus & Stempel Gratis',
+				'row_sub'   => 'Diskon member, tarif khusus Hotel/Villa (tanpa label markup), hingga stempel 10× cuci gratis 1 Kg otomatis di POS & WA.',
+				'row_mw'    => 'Fleksibel',
+				'row_other' => 'Harga tunggal',
+			),
+			array(
+				'_id'       => 'cmpr6',
 				'row_label' => 'Komisi Operator Cuci & Setrika',
 				'row_sub'   => 'Hitung komisi per Kg/Pcs otomatis setiap operator scan QR keranjang cucian.',
 				'row_mw'    => 'Otomatis',
 				'row_other' => 'Buku / Excel',
 			),
 			array(
-				'_id'       => 'cmpr6',
+				'_id'       => 'cmpr7',
 				'row_label' => 'Ganti Staf Cepat (PIN 6-Digit & QR)',
 				'row_sub'   => '1 tablet dipakai bergantian kasir, operator & kurir dalam < 2 detik tanpa logout.',
 				'row_mw'    => '< 2 Detik',

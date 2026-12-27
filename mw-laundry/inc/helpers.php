@@ -371,6 +371,7 @@ function mwl_render_pricing_calculator_html( $args = array() ) {
 		'100% Semua Fitur Terbuka Tanpa Batas Nota & Pelanggan',
 		'Aplikasi Kasir POS Android, Windows & Web + Cetak Bluetooth 58mm/80mm & Logo',
 		'Notifikasi & Pengingat Ambil Cucian WA Otomatis (H+3 & H+7) via MW WA Gateway',
+		'Grup Pelanggan, Harga Khusus (Hotel/Villa), Diskon Member & Kartu Stempel Gratis',
 		'Manajemen Rak Anti-Hilang, QR Tracking Mandiri & Foto Kondisi',
 		'Hitung Komisi Karyawan Produksi, Shift Kasir & Laporan Laba Rugi',
 		'Dashboard Gabungan Multi-Outlet & Export / Import Excel',

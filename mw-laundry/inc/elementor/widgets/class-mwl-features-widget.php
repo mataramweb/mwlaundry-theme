@@ -218,8 +218,8 @@ class MWL_Elementor_Features_Widget extends \Elementor\Widget_Base {
 						'item_icon'  => 'trending',
 					),
 					array(
-						'item_title' => 'Siap Migrasi Data Pelanggan',
-						'item_desc'  => 'Mendukung impor data ribuan pelanggan, saldo deposit, dan layanan dari sistem kasir lama tanpa kehilangan riwayat.',
+						'item_title' => 'Grup Member, Harga Khusus & Stempel',
+						'item_desc'  => 'Atur diskon member, harga khusus Tamu Hotel/Villa tanpa label markup, hingga kartu stempel 10× cuci gratis 1 Kg yang tampil di WA & portal QR.',
 						'item_icon'  => 'shield',
 					),
 				),
@@ -320,6 +320,10 @@ class MWL_Elementor_Features_Widget extends \Elementor\Widget_Base {
 		$tag     = in_array( $s['title_tag'] ?? 'h2', $allowed, true ) ? $s['title_tag'] : 'h2';
 		$sec_id  = ! empty( $s['section_id'] ) ? sanitize_title( $s['section_id'] ) : 'fitur';
 		$items   = ! empty( $s['items'] ) && is_array( $s['items'] ) ? $s['items'] : array();
+		if ( 6 === count( $items ) && 'Siap Migrasi Data Pelanggan' === (string) ( $items[5]['item_title'] ?? '' ) ) {
+			$items[5]['item_title'] = 'Grup Member, Harga Khusus & Stempel';
+			$items[5]['item_desc']  = 'Atur diskon member, harga khusus Tamu Hotel/Villa tanpa label markup, hingga kartu stempel 10× cuci gratis 1 Kg yang tampil di WA & portal QR.';
+		}
 		$tones   = array( '', ' mwl-icon-box--aqua', ' mwl-icon-box--coral' );
 		$mcols   = ( $s['mobile_cols'] ?? '1' ) === '2' ? ' mwl-feature-grid--m2' : '';
 		$ipos    = ( $s['icon_position'] ?? 'top' ) === 'left' ? ' mwl-feature-grid--icon-left' : '';
