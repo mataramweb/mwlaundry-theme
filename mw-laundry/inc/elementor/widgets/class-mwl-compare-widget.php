@@ -406,7 +406,17 @@ class MWL_Elementor_Compare_Widget extends \Elementor\Widget_Base {
 										<thead>
 											<tr>
 												<th><?php echo esc_html( $s['col_need_label'] ?? __( 'Kebutuhan Outlet', 'mw-laundry' ) ); ?></th>
-												<th class="is-mw"><?php echo esc_html( $s['col_mw_label'] ?? __( 'MW Laundry', 'mw-laundry' ) ); ?></th>
+												<th class="is-mw">
+													<img
+														src="<?php echo esc_url( MWL_URI . '/assets/svg/logo-horizontal-light.svg' ); ?>"
+														alt="<?php echo esc_attr( $s['col_mw_label'] ?? __( 'MW Laundry', 'mw-laundry' ) ); ?>"
+														class="mwl-cmp-head-logo"
+														width="120"
+														height="24"
+														loading="lazy"
+														decoding="async"
+													/>
+												</th>
 												<th><?php echo esc_html( $s['col_other_label'] ?? __( 'Kasir Biasa', 'mw-laundry' ) ); ?></th>
 											</tr>
 										</thead>
