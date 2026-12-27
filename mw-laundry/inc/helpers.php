@@ -404,10 +404,10 @@ function mwl_render_pricing_calculator_html( $args = array() ) {
 				<div class="mwl-card mwl-calc-card">
 					<div class="mwl-calc-controls">
 						<div class="mwl-calc-toggle" role="group" aria-label="<?php esc_attr_e( 'Pilih Durasi Langganan', 'mw-laundry' ); ?>">
-							<button type="button" class="mwl-calc-period-btn" data-period="monthly">
+							<button type="button" class="mwl-calc-period-btn is-active" data-period="monthly">
 								<?php esc_html_e( 'Bulanan', 'mw-laundry' ); ?>
 							</button>
-							<button type="button" class="mwl-calc-period-btn is-active" data-period="yearly">
+							<button type="button" class="mwl-calc-period-btn" data-period="yearly">
 								<span><?php esc_html_e( 'Tahunan', 'mw-laundry' ); ?></span>
 								<span class="mwl-calc-hemat-pill">HEMAT</span>
 							</button>
@@ -425,39 +425,39 @@ function mwl_render_pricing_calculator_html( $args = array() ) {
 						<div class="mwl-calc-presets">
 							<button type="button" class="mwl-preset-btn is-active" data-preset="1">
 								<strong>1 Outlet</strong>
-								<span class="mwl-num" data-preset-price="1">990 Rb</span>
+								<span class="mwl-num" data-preset-price="1">99 Rb</span>
 							</button>
 							<button type="button" class="mwl-preset-btn" data-preset="2">
 								<strong>2 Outlet</strong>
-								<span class="mwl-num" data-preset-price="2">1,68 Jt</span>
+								<span class="mwl-num" data-preset-price="2">198 Rb</span>
 							</button>
 							<button type="button" class="mwl-preset-btn" data-preset="3">
 								<strong>3 Outlet</strong>
-								<span class="mwl-num" data-preset-price="3">2,37 Jt</span>
+								<span class="mwl-num" data-preset-price="3">297 Rb</span>
 							</button>
 						</div>
 					</div>
 
 					<div class="mwl-calc-result">
-						<div class="mwl-calc-result-label" data-price-label>HARGA 1 OUTLET (TAHUNAN)</div>
+						<div class="mwl-calc-result-label" data-price-label>HARGA 1 OUTLET (BULANAN)</div>
 						<div class="mwl-calc-result-price mwl-num">
-							<span data-price-amount><?php echo esc_html( $fmt_rp( $yearly_first ) ); ?></span>
-							<small data-price-unit>/ tahun</small>
+							<span data-price-amount><?php echo esc_html( $fmt_rp( $monthly_rate ) ); ?></span>
+							<small data-price-unit>/ bulan</small>
 						</div>
-						<div class="mwl-calc-formula" data-price-formula>Outlet ke-1 <?php echo esc_html( $fmt_rp( $yearly_first ) ); ?>/tahun</div>
+						<div class="mwl-calc-formula" data-price-formula>1 cabang &times; <?php echo esc_html( $fmt_rp( $monthly_rate ) ); ?>/bulan</div>
 
-						<div class="mwl-calc-savings" data-savings-box>
+						<div class="mwl-calc-savings" data-savings-box hidden>
 							<strong class="mwl-num" data-savings-text>Hemat <?php echo esc_html( $fmt_rp( max( 0, ( $monthly_rate * 12 ) - $yearly_first ) ) ); ?>/thn</strong>
 							<span class="mwl-num" data-savings-monthly>~<?php echo esc_html( $fmt_rp( round( $yearly_first / 12 ) ) ); ?>/outlet/bln</span>
 						</div>
 
-						<button type="button" class="mwl-calc-switch-yearly" data-switch-yearly hidden>
-							Pilih Tahunan Hemat &rarr;
+						<button type="button" class="mwl-calc-switch-yearly" data-switch-yearly>
+							Pilih Tahunan Hemat <?php echo esc_html( $fmt_rp( max( 0, ( $monthly_rate * 12 ) - $yearly_first ) ) ); ?> &rarr;
 						</button>
 					</div>
 
 					<div class="mwl-calc-cta">
-						<a href="<?php echo esc_url( mwl_whatsapp_url( $wa_raw, 'Halo, saya ingin mendaftar MW Laundry POS paket 1 Outlet (Tahunan - ' . $fmt_rp( $yearly_first ) . '/tahun).' ) ); ?>" target="_blank" rel="noopener noreferrer" class="mwl-btn mwl-btn-accent mwl-btn-block" data-wa-cta>
+						<a href="<?php echo esc_url( mwl_whatsapp_url( $wa_raw, 'Halo, saya ingin mendaftar MW Laundry POS paket 1 Outlet (Bulanan - ' . $fmt_rp( $monthly_rate ) . '/bulan).' ) ); ?>" target="_blank" rel="noopener noreferrer" class="mwl-btn mwl-btn-accent mwl-btn-block" data-wa-cta>
 							<?php echo mwl_svg_icon( 'message', 'mwl-icon-sm' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 							<span><?php echo esc_html( $cta_label ); ?></span>
 						</a>

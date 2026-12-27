@@ -214,7 +214,7 @@
       if (calc.dataset.mwlBound === '1') return;
       calc.dataset.mwlBound = '1';
 
-      var period = 'yearly';
+      var period = 'monthly';
       var outlets = 1;
       var waBase = calc.getAttribute('data-wa') || '6281936790008';
       var monthlyRate = parseInt(calc.getAttribute('data-monthly-rate'), 10) || 99000;
