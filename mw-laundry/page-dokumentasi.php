@@ -427,14 +427,26 @@ $demo_url = get_theme_mod( 'mwl_demo_url', 'https://app.mwlaundry.id' );
 						<p><?php esc_html_e( 'Tingkatkan kepercayaan pelanggan dan percepat perputaran rak outlet melalui komunikasi WhatsApp otomatis dan portal cek cucian mandiri.', 'mw-laundry' ); ?></p>
 					</div>
 
-					<div class="mwl-docs-feature-cards">
-						<article id="struk-digital" class="mwl-docs-mini-card">
-							<span class="mwl-badge mwl-badge-primary"><?php esc_html_e( 'Zero-Login Portal', 'mw-laundry' ); ?></span>
-							<h3><?php esc_html_e( 'Struk Kasir Digital (/t/{token})', 'mw-laundry' ); ?></h3>
-							<p><?php esc_html_e( 'Tampil elegan seperti kertas struk thermal lengkap dengan status progres 5 tahap real-time, banner kode rak besar saat siap diambil, rincian layanan & foto kondisi awal, pembayaran QRIS, tombol Maps Outlet, Chat Kasir, serta tombol Kembali ke Nota Sebelumnya.', 'mw-laundry' ); ?></p>
-							<p><strong><?php esc_html_e( 'Proteksi Reputasi Google Review:', 'mw-laundry' ); ?></strong> <?php esc_html_e( 'Pelanggan yang puas diajak memberi bintang 5 di Google Maps, sedangkan kendala/masukan diarahkan langsung ke WhatsApp Owner untuk diselesaikan secara baik-baik.', 'mw-laundry' ); ?></p>
-						</article>
+					<!-- Spotlight Card: Struk Kasir Digital -->
+					<article id="struk-digital" class="mwl-docs-card mwl-docs-receipt-spotlight">
+						<div class="mwl-docs-receipt-copy">
+							<span class="mwl-badge mwl-badge-primary"><?php esc_html_e( 'Zero-Login Portal • /t/{token}', 'mw-laundry' ); ?></span>
+							<h3><?php esc_html_e( 'Struk Kasir Digital Ala Kertas Thermal (Tanpa Login)', 'mw-laundry' ); ?></h3>
+							<p><?php esc_html_e( 'Setiap kali nota dicetak, pelanggan langsung menerima tautan Struk Kasir Digital via WhatsApp (atau cukup scan QR di struk kertas). Tampil persis seperti kertas struk thermal modern yang elegan, mudah dibaca di HP, dan selalu update real-time.', 'mw-laundry' ); ?></p>
+							<ul class="mwl-docs-bullets">
+								<li><strong><?php esc_html_e( 'Banner Lokasi Rak Besar:', 'mw-laundry' ); ?></strong> <?php esc_html_e( 'Begitu cucian siap diambil, kode rak (mis. RAK A-01) tampil mencolok di atas struk agar pengambilan cepat & anti-tertukar.', 'mw-laundry' ); ?></li>
+								<li><strong><?php esc_html_e( 'Progres 5 Tahap + Timestamp:', 'mw-laundry' ); ?></strong> <?php esc_html_e( 'Pelanggan melihat langsung kapan cucian diterima, dicuci, disetrika, masuk rak, hingga selesai diambil.', 'mw-laundry' ); ?></li>
+								<li><strong><?php esc_html_e( 'Rincian Layanan, Foto & Bayar QRIS:', 'mw-laundry' ); ?></strong> <?php esc_html_e( 'Transparan menampilkan berat/jumlah potong, parfum, catatan noda/foto awal, sisa tagihan, dan tombol Bayar QRIS.', 'mw-laundry' ); ?></li>
+								<li><strong><?php esc_html_e( 'Google Review 5★ & Jalur Komplain ke Owner:', 'mw-laundry' ); ?></strong> <?php esc_html_e( 'Pelanggan yang puas diajak langsung memberi bintang 5 di Google Maps, sedangkan kendala diarahkan langsung ke WhatsApp Owner secara baik-baik.', 'mw-laundry' ); ?></li>
+							</ul>
+						</div>
+						<figure class="mwl-docs-receipt-visual">
+							<img src="<?php echo esc_url( $docs_img . 'portal-struk-digital.webp' ); ?>" alt="<?php esc_attr_e( 'Tampilan Asli Struk Kasir Digital MW Laundry POS', 'mw-laundry' ); ?>" width="520" height="1230" loading="lazy" decoding="async" />
+							<figcaption><?php esc_html_e( 'Tampilan asli Struk Kasir Digital pelanggan (Zero-Login) lengkap dengan lokasi rak & QRIS.', 'mw-laundry' ); ?></figcaption>
+						</figure>
+					</article>
 
+					<div class="mwl-docs-feature-cards mwl-docs-feature-cards--2">
 						<article id="wa-lifecycle" class="mwl-docs-mini-card">
 							<span class="mwl-badge mwl-badge-aqua"><?php esc_html_e( 'Anti-Blokir Queue', 'mw-laundry' ); ?></span>
 							<h3><?php esc_html_e( '5 Pesan WhatsApp Otomatis', 'mw-laundry' ); ?></h3>
