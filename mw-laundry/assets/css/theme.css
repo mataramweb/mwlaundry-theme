@@ -1020,6 +1020,24 @@ a {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
+  align-items: stretch;
+}
+
+.mwl-cta-action .mwl-btn {
+  white-space: nowrap;
+  flex: 1 1 auto;
+  justify-content: center;
+}
+
+@media (max-width: 900px) {
+  .mwl-cta-action {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .mwl-cta-action .mwl-btn {
+    width: 100%;
+  }
 }
 
 /* Blog / Single */

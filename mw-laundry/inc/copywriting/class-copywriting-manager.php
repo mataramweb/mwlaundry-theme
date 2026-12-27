@@ -37,7 +37,7 @@ function mwl_default_texts() {
 			'pricing_subtitle'  => __( 'Pilih paket sesuai jumlah cabang dan kebutuhan tim Anda. Termasuk panduan setup printer thermal & WhatsApp.', 'mw-laundry' ),
 			'cta_banner_title'  => __( 'Siap Rapikan Operasional Laundry Anda Minggu Ini?', 'mw-laundry' ),
 			'cta_banner_desc'   => __( 'Jadwalkan demo singkat 15 menit via WhatsApp dan lihat langsung simulasi kasir, tracking rak, dan laporan laba riil.', 'mw-laundry' ),
-			'cta_banner_btn'    => __( 'Chat WhatsApp Sekarang', 'mw-laundry' ),
+			'cta_banner_btn'    => __( 'Chat Sekarang', 'mw-laundry' ),
 		),
 		'footer' => array(
 			'faq_eyebrow'       => __( 'Pertanyaan Umum', 'mw-laundry' ),

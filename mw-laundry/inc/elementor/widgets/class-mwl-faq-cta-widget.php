@@ -278,6 +278,10 @@ class MWL_Elementor_CTA_Widget extends \Elementor\Widget_Base {
 		$allowed  = array( 'h2', 'h3', 'div' );
 		$tag      = in_array( $s['title_tag'] ?? 'h2', $allowed, true ) ? $s['title_tag'] : 'h2';
 		$btn_url  = ! empty( $s['btn_url']['url'] ) ? $s['btn_url']['url'] : mwl_whatsapp_url( '', 'Halo, saya siap jadwalkan demo MW Laundry POS.' );
+		$btn_lbl  = ! empty( $s['btn_label'] ) ? trim( (string) $s['btn_label'] ) : __( 'Chat Sekarang', 'mw-laundry' );
+		if ( 'Chat WhatsApp Sekarang' === $btn_lbl ) {
+			$btn_lbl = __( 'Chat Sekarang', 'mw-laundry' );
+		}
 		$demo_url = ! empty( $s['demo_btn_url']['url'] ) ? $s['demo_btn_url']['url'] : get_theme_mod( 'mwl_demo_url', 'https://app.mwlaundry.id' );
 		$demo_lbl = ! empty( $s['demo_btn_label'] ) ? $s['demo_btn_label'] : __( 'Buka Portal Demo', 'mw-laundry' );
 
@@ -302,7 +306,7 @@ class MWL_Elementor_CTA_Widget extends \Elementor\Widget_Base {
 					<div class="mwl-cta-action">
 						<a href="<?php echo esc_url( $btn_url ); ?>" target="_blank" rel="noopener noreferrer" class="mwl-btn mwl-btn-accent">
 							<?php echo mwl_svg_icon( 'message', 'mwl-icon-sm' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-							<span <?php $this->print_render_attribute_string( 'btn_label' ); ?>><?php echo esc_html( $s['btn_label'] ); ?></span>
+							<span <?php $this->print_render_attribute_string( 'btn_label' ); ?>><?php echo esc_html( $btn_lbl ); ?></span>
 						</a>
 						<?php if ( ( $s['show_demo_btn'] ?? 'yes' ) === 'yes' && '' !== $demo_url ) : ?>
 							<a href="<?php echo esc_url( $demo_url ); ?>" target="_blank" rel="noopener noreferrer" class="mwl-btn mwl-btn-hero-glass">
