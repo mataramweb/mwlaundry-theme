@@ -93,6 +93,18 @@ class MWL_Elementor_Hero_Widget extends \Elementor\Widget_Base {
 		);
 
 		$this->add_control(
+			'playstore_url',
+			array(
+				'label'   => __( 'Link Download Google Play Store', 'mw-laundry' ),
+				'type'    => \Elementor\Controls_Manager::URL,
+				'default' => array(
+					'url'         => 'https://play.google.com/store/apps/details?id=id.mwlaundry.pos',
+					'is_external' => true,
+				),
+			)
+		);
+
+		$this->add_control(
 			'cta_label',
 			array(
 				'label'   => __( 'Teks Tombol Utama (Putih)', 'mw-laundry' ),
@@ -307,6 +319,7 @@ class MWL_Elementor_Hero_Widget extends \Elementor\Widget_Base {
 		$tab_url = mwl_elementor_media_url( ! empty( $s['tablet_image']['url'] ) || ! empty( $s['tablet_image']['id'] ) ? $s['tablet_image'] : $legacy_img, $tab_fallback );
 		$hp_url  = mwl_elementor_media_url( $s['phone_image'] ?? null, $hp_fallback );
 
+		$play_url = ! empty( $s['playstore_url']['url'] ) ? $s['playstore_url']['url'] : 'https://play.google.com/store/apps/details?id=id.mwlaundry.pos';
 		$cta_url  = ! empty( $s['cta_link']['url'] ) ? $s['cta_link']['url'] : mwl_whatsapp_url( '', 'Halo, saya ingin coba demo MW Laundry POS.' );
 		$cta_ext  = ! empty( $s['cta_link']['is_external'] );
 		$sec_url  = ! empty( $s['secondary_cta_link']['url'] ) ? $s['secondary_cta_link']['url'] : get_theme_mod( 'mwl_demo_url', 'https://app.mwlaundry.id' );
@@ -347,14 +360,18 @@ class MWL_Elementor_Hero_Widget extends \Elementor\Widget_Base {
 					<?php endif; ?>
 
 					<div class="mwl-hero-actions">
-						<a href="<?php echo esc_url( $cta_url ); ?>"<?php echo $cta_ext ? ' target="_blank" rel="noopener noreferrer"' : ''; ?> class="mwl-btn mwl-btn-hero-white">
-							<span <?php $this->print_render_attribute_string( 'cta_label' ); ?>><?php echo esc_html( $s['cta_label'] ); ?></span>
+						<a href="<?php echo esc_url( $play_url ); ?>" target="_blank" rel="noopener noreferrer" class="mwl-btn-playstore" aria-label="<?php esc_attr_e( 'Download MW Laundry POS di Google Play', 'mw-laundry' ); ?>">
+							<svg class="mwl-playstore-ico" width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+								<path d="M3.609 1.814L13.792 12 3.61 22.186a1.72 1.72 0 0 1-.61-1.31V3.124c0-.517.23-.98.609-1.31z" fill="#32BBFF"/>
+								<path d="M17.243 8.549L13.792 12l3.451 3.451 3.893-2.212c.83-.472.83-1.667 0-2.138l-3.893-2.552z" fill="#FFCE00"/>
+								<path d="M3.609 22.186L13.792 12l3.451 3.451-11.98 6.808a1.7 1.7 0 0 1-1.654-.073z" fill="#F04E42"/>
+								<path d="M17.243 8.549L5.263 1.741a1.7 1.7 0 0 0-1.654.073L13.792 12l3.451-3.451z" fill="#00E676"/>
+							</svg>
+							<span class="mwl-playstore-copy">
+								<span class="mwl-playstore-sub"><?php esc_html_e( 'Download di', 'mw-laundry' ); ?></span>
+								<span class="mwl-playstore-title">Google Play</span>
+							</span>
 						</a>
-						<?php if ( ( $s['show_secondary_cta'] ?? 'yes' ) === 'yes' && '' !== trim( (string) $sec_lbl ) ) : ?>
-							<a href="<?php echo esc_url( $sec_url ? $sec_url : '#harga' ); ?>" target="_blank" rel="noopener noreferrer" class="mwl-btn mwl-btn-hero-glass">
-								<span <?php $this->print_render_attribute_string( 'secondary_cta_label' ); ?>><?php echo esc_html( $sec_lbl ); ?></span>
-							</a>
-						<?php endif; ?>
 					</div>
 				</div>
 
