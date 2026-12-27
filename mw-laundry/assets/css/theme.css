@@ -1401,17 +1401,61 @@ body:not(.mwl-has-hero) .mwl-main {
   color: rgba(255, 255, 255, 0.9);
 }
 
-/* 8 Multi-Color Module Pills */
+/* 8 Multi-Color Module Pills — Unlimited 1-Line Marquee Carousel with Edge Fade */
+.mwl-hero-content {
+  min-width: 0;
+}
+
 .mwl-module-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
   margin: 0 0 28px;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
+}
+
+.mwl-module-pills-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: mwl-pills-marquee 24s linear infinite;
+}
+
+.mwl-module-pills:hover .mwl-module-pills-track {
+  animation-play-state: paused;
+}
+
+.mwl-module-pills-group {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+  padding-right: 8px;
+  flex-shrink: 0;
+}
+
+@keyframes mwl-pills-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mwl-module-pills-track {
+    animation: none;
+  }
 }
 
 .mwl-mpill {
   display: inline-flex;
   align-items: center;
+  flex-shrink: 0;
+  white-space: nowrap;
   padding: 5px 13px;
   border-radius: 999px;
   font-size: 12px;

@@ -333,10 +333,16 @@ class MWL_Elementor_Hero_Widget extends \Elementor\Widget_Base {
 
 					<?php if ( ( $s['show_pills'] ?? 'yes' ) === 'yes' && ! empty( $pills ) ) : ?>
 						<div class="mwl-module-pills" aria-label="<?php esc_attr_e( 'Modul MW Laundry POS', 'mw-laundry' ); ?>">
-							<?php foreach ( $pills as $p_idx => $pill_txt ) : ?>
-								<?php $tone = $pill_colors[ $p_idx % count( $pill_colors ) ]; ?>
-								<span class="mwl-mpill mwl-mpill--<?php echo esc_attr( $tone ); ?>"><?php echo esc_html( $pill_txt ); ?></span>
-							<?php endforeach; ?>
+							<div class="mwl-module-pills-track">
+								<?php for ( $loop = 0; $loop < 2; $loop++ ) : ?>
+									<div class="mwl-module-pills-group"<?php echo 1 === $loop ? ' aria-hidden="true"' : ''; ?>>
+										<?php foreach ( $pills as $p_idx => $pill_txt ) : ?>
+											<?php $tone = $pill_colors[ $p_idx % count( $pill_colors ) ]; ?>
+											<span class="mwl-mpill mwl-mpill--<?php echo esc_attr( $tone ); ?>"><?php echo esc_html( $pill_txt ); ?></span>
+										<?php endforeach; ?>
+									</div>
+								<?php endfor; ?>
+							</div>
 						</div>
 					<?php endif; ?>
 
