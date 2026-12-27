@@ -7,9 +7,10 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$wa_num   = get_theme_mod( 'mwl_whatsapp_number', '081936790008' );
-$demo_url = get_theme_mod( 'mwl_demo_url', 'https://app.mwlaundry.id' );
-$is_hero  = is_front_page();
+$wa_num          = get_theme_mod( 'mwl_whatsapp_number', '081936790008' );
+$demo_url        = get_theme_mod( 'mwl_demo_url', 'https://app.mwlaundry.id' );
+$is_hero         = is_front_page();
+$is_mwl_logged_in = isset( $_COOKIE['mwl_logged_in'] ) && '1' === (string) $_COOKIE['mwl_logged_in'];
 ?>
 <!doctype html>
 <html <?php language_attributes(); ?>>
@@ -86,11 +87,15 @@ $is_hero  = is_front_page();
 
 			<div class="mwl-header-actions">
 				<?php if ( '' !== $demo_url ) : ?>
-					<a href="<?php echo esc_url( $demo_url ); ?>" target="_blank" rel="noopener noreferrer" class="mwl-nav-login">
+					<a href="<?php echo esc_url( $demo_url ); ?>" class="mwl-nav-login" data-mwl-guest-only<?php echo $is_mwl_logged_in ? ' hidden' : ''; ?>>
 						<?php esc_html_e( 'Masuk', 'mw-laundry' ); ?>
 					</a>
+					<a href="<?php echo esc_url( $demo_url ); ?>" class="mwl-btn mwl-btn-header-cta mwl-btn-sm" data-mwl-auth-only<?php echo $is_mwl_logged_in ? '' : ' hidden'; ?>>
+						<?php echo mwl_svg_icon( 'layers', 'mwl-icon-sm' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+						<span><?php esc_html_e( 'Kunjungi Dashboard', 'mw-laundry' ); ?></span>
+					</a>
 				<?php endif; ?>
-				<a href="<?php echo esc_url( mwl_whatsapp_url( '', 'Halo, saya ingin coba demo gratis MW Laundry POS.' ) ); ?>" target="_blank" rel="noopener noreferrer" class="mwl-btn mwl-btn-header-cta mwl-btn-sm">
+				<a href="<?php echo esc_url( mwl_whatsapp_url( '', 'Halo, saya ingin coba demo gratis MW Laundry POS.' ) ); ?>" target="_blank" rel="noopener noreferrer" class="mwl-btn mwl-btn-header-cta mwl-btn-sm" data-mwl-guest-only<?php echo $is_mwl_logged_in ? ' hidden' : ''; ?>>
 					<?php echo esc_html( mwl_text( 'header_cta_label', __( 'Coba Gratis', 'mw-laundry' ) ) ); ?>
 				</a>
 				<button type="button" class="mwl-menu-toggle" aria-expanded="false" aria-controls="mwl-mobile-drawer" aria-label="<?php esc_attr_e( 'Buka Menu', 'mw-laundry' ); ?>">
@@ -127,11 +132,15 @@ $is_hero  = is_front_page();
 			?>
 			<div class="mwl-mobile-actions">
 				<?php if ( '' !== $demo_url ) : ?>
-					<a href="<?php echo esc_url( $demo_url ); ?>" target="_blank" rel="noopener noreferrer" class="mwl-btn mwl-btn-outline mwl-btn-block">
+					<a href="<?php echo esc_url( $demo_url ); ?>" class="mwl-btn mwl-btn-outline mwl-btn-block" data-mwl-guest-only<?php echo $is_mwl_logged_in ? ' hidden' : ''; ?>>
 						<?php esc_html_e( 'Masuk Aplikasi', 'mw-laundry' ); ?>
 					</a>
+					<a href="<?php echo esc_url( $demo_url ); ?>" class="mwl-btn mwl-btn-primary mwl-btn-block" data-mwl-auth-only<?php echo $is_mwl_logged_in ? '' : ' hidden'; ?>>
+						<?php echo mwl_svg_icon( 'layers', 'mwl-icon-sm' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+						<span><?php esc_html_e( 'Kunjungi Dashboard', 'mw-laundry' ); ?></span>
+					</a>
 				<?php endif; ?>
-				<a href="<?php echo esc_url( mwl_whatsapp_url( '', 'Halo, saya ingin coba demo gratis MW Laundry POS.' ) ); ?>" target="_blank" rel="noopener noreferrer" class="mwl-btn mwl-btn-primary mwl-btn-block">
+				<a href="<?php echo esc_url( mwl_whatsapp_url( '', 'Halo, saya ingin coba demo gratis MW Laundry POS.' ) ); ?>" target="_blank" rel="noopener noreferrer" class="mwl-btn mwl-btn-primary mwl-btn-block" data-mwl-guest-only<?php echo $is_mwl_logged_in ? ' hidden' : ''; ?>>
 					<?php echo esc_html( mwl_text( 'header_cta_label', __( 'Coba Gratis', 'mw-laundry' ) ) ); ?>
 				</a>
 			</div>

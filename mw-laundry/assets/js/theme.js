@@ -927,6 +927,19 @@
     window.addEventListener('elementor/frontend/init', bindElementorPreview);
   }
 
+  // Sync Header CTA with cross-subdomain login indicator cookie (`mwl_logged_in=1` set by app.mwlaundry.id)
+  var syncMwlLoginCta = function () {
+    var loggedIn = /(?:^|;\s*)mwl_logged_in=1(?:;|$)/.test(document.cookie || '');
+    document.querySelectorAll('[data-mwl-guest-only]').forEach(function (el) {
+      el.hidden = loggedIn;
+    });
+    document.querySelectorAll('[data-mwl-auth-only]').forEach(function (el) {
+      el.hidden = !loggedIn;
+    });
+  };
+  syncMwlLoginCta();
+  window.addEventListener('pageshow', syncMwlLoginCta);
+
   // Footer Credit DOM Integrity Guard
   var creditEl = document.getElementById('mwl-credit-wrap');
   if (creditEl && 'MutationObserver' in window) {
