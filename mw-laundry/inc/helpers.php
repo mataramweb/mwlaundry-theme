@@ -125,32 +125,6 @@ function mwl_render_thermal_printer_hero_html( $args = array() ) {
 		data-sound-ready="<?php echo $default_sound ? '1' : '0'; ?>"
 		data-audio-src="<?php echo esc_url( $audio_url ); ?>"
 	>
-		<!-- Top Floating Audio & Counter Pill Bar -->
-		<div class="mwl-tp-toolbar">
-			<button
-				type="button"
-				class="mwl-tp-sound-btn"
-				data-tp-sound-btn
-				aria-pressed="false"
-				aria-label="<?php esc_attr_e( 'Hidupkan atau matikan suara printer kasir', 'mw-laundry' ); ?>"
-			>
-				<svg class="mwl-tp-ico-muted" data-tp-ico-muted width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-					<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-					<line x1="23" y1="9" x2="17" y2="15"></line>
-					<line x1="17" y1="9" x2="23" y2="15"></line>
-				</svg>
-				<span class="mwl-tp-eq" data-tp-ico-live hidden aria-hidden="true">
-					<i></i><i></i><i></i>
-				</span>
-				<span data-tp-sound-label><?php esc_html_e( 'Hidupkan Suara Printer', 'mw-laundry' ); ?></span>
-			</button>
-
-			<div class="mwl-tp-counter" aria-live="polite">
-				<span><?php esc_html_e( 'Nota Tercetak', 'mw-laundry' ); ?></span>
-				<strong class="mwl-num" data-tp-counter>1</strong>
-			</div>
-		</div>
-
 		<!-- 3D Matte Midnight Thermal POS Printer Chassis (Top Dispenser -> Gaya A Endless Downward Roll) -->
 		<div class="mwl-tp-machine" data-tp-machine title="<?php esc_attr_e( 'Klik printer untuk mengaktifkan suara cetak kasir', 'mw-laundry' ); ?>">
 			<div class="mwl-tp-lid">
