@@ -1009,9 +1009,19 @@
       var table = scroll ? scroll.querySelector('table') : null;
       if (!wrap || !scroll || !toggleBtn || !table) return;
 
+      var grid = stage.closest('.mwl-mj-compare-grid');
       var initialRows = parseInt(stage.getAttribute('data-initial-rows'), 10) || 5;
       var expanded = false;
-      var collapseTimer = null;
+      var initialCollapsedH = 0;
+      var t1 = null;
+      var t2 = null;
+
+      var clearTimers = function () {
+        if (t1) clearTimeout(t1);
+        if (t2) clearTimeout(t2);
+        t1 = null;
+        t2 = null;
+      };
 
       var calcCollapsedHeight = function () {
         var thead = table.querySelector('thead');
@@ -1026,18 +1036,22 @@
 
       var syncCollapsedHeight = function () {
         if (!expanded) {
-          scroll.style.maxHeight = calcCollapsedHeight() + 'px';
+          initialCollapsedH = calcCollapsedHeight();
+          scroll.style.height = initialCollapsedH + 'px';
         }
       };
 
       syncCollapsedHeight();
       window.addEventListener('resize', function () {
         if (expanded) {
-          scroll.style.maxHeight = table.scrollHeight + 'px';
-          if (window.innerWidth < 961) {
+          if (window.innerWidth >= 961 && grid) {
+            wrap.style.width = grid.offsetWidth + 'px';
+          } else {
             wrap.classList.remove('is-overlay');
+            wrap.style.width = '';
             stage.style.minHeight = '';
           }
+          scroll.style.height = table.scrollHeight + 'px';
         } else {
           syncCollapsedHeight();
         }
@@ -1045,49 +1059,64 @@
 
       toggleBtn.addEventListener('click', function () {
         hideTip();
-        if (collapseTimer) {
-          clearTimeout(collapseTimer);
-          collapseTimer = null;
-        }
+        clearTimers();
 
-        var isDesktop = window.innerWidth >= 961;
+        var isDesktop = window.innerWidth >= 961 && Boolean(grid);
         if (!expanded) {
           expanded = true;
-          if (isDesktop) {
-            // Lock placeholder height so page below never shifts (0px layout shift)
-            stage.style.minHeight = wrap.offsetHeight + 'px';
-            wrap.classList.add('is-overlay');
-          }
-          scroll.classList.remove('is-collapsed');
-          scroll.style.maxHeight = table.scrollHeight + 'px';
+          initialCollapsedH = calcCollapsedHeight();
           toggleBtn.setAttribute('aria-expanded', 'true');
           if (toggleText) toggleText.textContent = toggleBtn.getAttribute('data-label-less') || 'Tampilkan Lebih Ringkas';
+
+          if (isDesktop) {
+            var startWidth = wrap.offsetWidth;
+            var fullWidth = grid.offsetWidth;
+            stage.style.minHeight = wrap.offsetHeight + 'px';
+
+            // Stage 1: Lock height strictly at initialCollapsedH while widening smoothly to the left (0px vertical shift)
+            scroll.style.height = initialCollapsedH + 'px';
+            wrap.style.width = startWidth + 'px';
+            wrap.classList.add('is-overlay');
+            void wrap.offsetWidth;
+            wrap.style.width = fullWidth + 'px';
+
+            // Stage 2: After widening completes, drop smoothly straight downward
+            t1 = setTimeout(function () {
+              if (!expanded) return;
+              scroll.classList.remove('is-collapsed');
+              scroll.style.height = table.scrollHeight + 'px';
+            }, 290);
+          } else {
+            scroll.classList.remove('is-collapsed');
+            scroll.style.height = table.scrollHeight + 'px';
+          }
         } else {
           expanded = false;
-          var targetH = calcCollapsedHeight();
-          scroll.style.maxHeight = scroll.scrollHeight + 'px';
-          void scroll.offsetHeight; // force reflow for smooth reverse animation
-          scroll.classList.add('is-collapsed');
-          scroll.style.maxHeight = targetH + 'px';
           toggleBtn.setAttribute('aria-expanded', 'false');
           if (toggleText) toggleText.textContent = toggleBtn.getAttribute('data-label-more') || 'Lihat Semua Perbandingan';
 
-          var releaseOverlay = function () {
-            if (expanded) return;
-            wrap.classList.remove('is-overlay');
-            stage.style.minHeight = '';
-          };
-          var onEnd = function (ev) {
-            if (ev.target !== scroll || ev.propertyName !== 'max-height') return;
-            scroll.removeEventListener('transitionend', onEnd);
-            if (collapseTimer) {
-              clearTimeout(collapseTimer);
-              collapseTimer = null;
-            }
-            releaseOverlay();
-          };
-          scroll.addEventListener('transitionend', onEnd);
-          collapseTimer = setTimeout(releaseOverlay, 480);
+          var targetH = initialCollapsedH > 0 ? initialCollapsedH : calcCollapsedHeight();
+          scroll.style.height = scroll.offsetHeight + 'px';
+          void scroll.offsetHeight;
+          scroll.classList.add('is-collapsed');
+          scroll.style.height = targetH + 'px';
+
+          if (isDesktop && wrap.classList.contains('is-overlay')) {
+            var narrowWidth = stage.offsetWidth;
+            // Reverse Stage 2: After vertical collapse, narrow smoothly back to right column with height locked
+            t1 = setTimeout(function () {
+              if (expanded) return;
+              wrap.style.width = narrowWidth + 'px';
+              t2 = setTimeout(function () {
+                if (expanded) return;
+                wrap.classList.remove('is-overlay');
+                wrap.style.width = '';
+                stage.style.minHeight = '';
+                initialCollapsedH = calcCollapsedHeight();
+                scroll.style.height = initialCollapsedH + 'px';
+              }, 300);
+            }, 410);
+          }
         }
       });
     });
