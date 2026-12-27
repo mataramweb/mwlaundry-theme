@@ -36,7 +36,7 @@ $is_hero  = is_front_page();
 			</div>
 			<a href="<?php echo esc_url( home_url( '/#harga' ) ); ?>" class="mwl-topbar-promo">
 				<span class="mwl-topbar-promo-badge">HEMAT TAHUNAN</span>
-				<span><?php esc_html_e( 'MULAI RP 50.000/OUTLET ›', 'mw-laundry' ); ?></span>
+				<span><?php esc_html_e( 'MULAI RP 99.000/OUTLET ›', 'mw-laundry' ); ?></span>
 			</a>
 		</div>
 	</div>

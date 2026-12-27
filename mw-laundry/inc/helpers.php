@@ -358,19 +358,19 @@ function mwl_render_pricing_calculator_html( $args = array() ) {
 	$eyebrow       = isset( $args['eyebrow'] ) ? $args['eyebrow'] : mwl_text( 'pricing_eyebrow' );
 	$badge_text    = isset( $args['badge_text'] ) ? $args['badge_text'] : 'ALL-IN-ONE';
 	$title         = isset( $args['title'] ) ? $args['title'] : __( 'Paket Lengkap Tanpa Batas (Per Outlet)', 'mw-laundry' );
-	$subtitle      = isset( $args['subtitle'] ) ? $args['subtitle'] : __( 'Semua fitur terbuka penuh — harga mengikuti jumlah outlet aktif. Mulai dari Rp 50.000/outlet/bulan.', 'mw-laundry' );
+	$subtitle      = isset( $args['subtitle'] ) ? $args['subtitle'] : __( 'Semua fitur terbuka penuh — harga mengikuti jumlah outlet aktif. Mulai dari Rp 99.000/outlet/bulan.', 'mw-laundry' );
 	$wa_raw        = ! empty( $args['wa_number'] ) ? $args['wa_number'] : get_theme_mod( 'mwl_whatsapp_number', '081936790008' );
 	$wa_base       = mwl_normalize_whatsapp( $wa_raw );
-	$monthly_rate  = isset( $args['monthly_rate'] ) ? max( 1000, (int) $args['monthly_rate'] ) : 50000;
-	$yearly_first  = isset( $args['yearly_first'] ) ? max( 1000, (int) $args['yearly_first'] ) : 500000;
-	$yearly_extra  = isset( $args['yearly_extra'] ) ? max( 1000, (int) $args['yearly_extra'] ) : 300000;
+	$monthly_rate  = isset( $args['monthly_rate'] ) ? max( 1000, (int) $args['monthly_rate'] ) : 99000;
+	$yearly_first  = isset( $args['yearly_first'] ) ? max( 1000, (int) $args['yearly_first'] ) : 990000;
+	$yearly_extra  = isset( $args['yearly_extra'] ) ? max( 1000, (int) $args['yearly_extra'] ) : 690000;
 	$cta_label     = ! empty( $args['cta_label'] ) ? $args['cta_label'] : __( 'Daftar & Konsultasi via WhatsApp', 'mw-laundry' );
 	$feat_heading  = ! empty( $args['features_heading'] ) ? $args['features_heading'] : __( 'Seluruh Fitur Termasuk (Tanpa Batasan Paket):', 'mw-laundry' );
 
 	$features = isset( $args['features'] ) && is_array( $args['features'] ) ? $args['features'] : array(
 		'100% Semua Fitur Terbuka Tanpa Batas Nota & Pelanggan',
-		'Aplikasi Kasir POS Android + Cetak Bluetooth 58mm/80mm & Logo',
-		'Notifikasi & Pengingat Ambil Cucian WA Otomatis (H+3 & H+7)',
+		'Aplikasi Kasir POS Android, Windows & Web + Cetak Bluetooth 58mm/80mm & Logo',
+		'Notifikasi & Pengingat Ambil Cucian WA Otomatis (H+3 & H+7) via MW WA Gateway',
 		'Manajemen Rak Anti-Hilang, QR Tracking Mandiri & Foto Kondisi',
 		'Hitung Komisi Karyawan Produksi, Shift Kasir & Laporan Laba Rugi',
 		'Dashboard Gabungan Multi-Outlet & Export / Import Excel',
@@ -425,15 +425,15 @@ function mwl_render_pricing_calculator_html( $args = array() ) {
 						<div class="mwl-calc-presets">
 							<button type="button" class="mwl-preset-btn is-active" data-preset="1">
 								<strong>1 Outlet</strong>
-								<span class="mwl-num" data-preset-price="1">500 Rb</span>
+								<span class="mwl-num" data-preset-price="1">990 Rb</span>
 							</button>
 							<button type="button" class="mwl-preset-btn" data-preset="2">
 								<strong>2 Outlet</strong>
-								<span class="mwl-num" data-preset-price="2">800 Rb</span>
+								<span class="mwl-num" data-preset-price="2">1,68 Jt</span>
 							</button>
 							<button type="button" class="mwl-preset-btn" data-preset="3">
 								<strong>3 Outlet</strong>
-								<span class="mwl-num" data-preset-price="3">1,1 Jt</span>
+								<span class="mwl-num" data-preset-price="3">2,37 Jt</span>
 							</button>
 						</div>
 					</div>

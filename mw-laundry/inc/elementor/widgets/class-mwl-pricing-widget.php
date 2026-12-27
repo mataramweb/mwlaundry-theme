@@ -67,7 +67,7 @@ class MWL_Elementor_Pricing_Calculator_Widget extends \Elementor\Widget_Base {
 				'label'   => __( 'Deskripsi', 'mw-laundry' ),
 				'type'    => \Elementor\Controls_Manager::TEXTAREA,
 				'rows'    => 2,
-				'default' => __( 'Semua fitur terbuka penuh — harga mengikuti jumlah outlet aktif. Mulai dari Rp 50.000/outlet/bulan.', 'mw-laundry' ),
+				'default' => __( 'Semua fitur terbuka penuh — harga mengikuti jumlah outlet aktif. Mulai dari Rp 99.000/outlet/bulan.', 'mw-laundry' ),
 			)
 		);
 
@@ -86,7 +86,7 @@ class MWL_Elementor_Pricing_Calculator_Widget extends \Elementor\Widget_Base {
 				'label'   => __( 'Daftar Fitur (1 per baris)', 'mw-laundry' ),
 				'type'    => \Elementor\Controls_Manager::TEXTAREA,
 				'rows'    => 6,
-				'default' => "100% Semua Fitur Terbuka Tanpa Batas Nota & Pelanggan\nAplikasi Kasir POS Android + Cetak Bluetooth 58mm/80mm & Logo\nNotifikasi & Pengingat Ambil Cucian WA Otomatis (H+3 & H+7)\nManajemen Rak Anti-Hilang, QR Tracking Mandiri & Foto Kondisi\nHitung Komisi Karyawan Produksi, Shift Kasir & Laporan Laba Rugi\nDashboard Gabungan Multi-Outlet & Export / Import Excel",
+				'default' => "100% Semua Fitur Terbuka Tanpa Batas Nota & Pelanggan\nAplikasi Kasir POS Android, Windows & Web + Cetak Bluetooth 58mm/80mm & Logo\nNotifikasi & Pengingat Ambil Cucian WA Otomatis (H+3 & H+7) via MW WA Gateway\nManajemen Rak Anti-Hilang, QR Tracking Mandiri & Foto Kondisi\nHitung Komisi Karyawan Produksi, Shift Kasir & Laporan Laba Rugi\nDashboard Gabungan Multi-Outlet & Export / Import Excel",
 			)
 		);
 
@@ -105,7 +105,7 @@ class MWL_Elementor_Pricing_Calculator_Widget extends \Elementor\Widget_Base {
 			array(
 				'label'   => __( 'Harga Bulanan per Outlet (Rp)', 'mw-laundry' ),
 				'type'    => \Elementor\Controls_Manager::NUMBER,
-				'default' => 50000,
+				'default' => 99000,
 				'step'    => 5000,
 			)
 		);
@@ -115,7 +115,7 @@ class MWL_Elementor_Pricing_Calculator_Widget extends \Elementor\Widget_Base {
 			array(
 				'label'   => __( 'Harga Tahunan Outlet ke-1 (Rp)', 'mw-laundry' ),
 				'type'    => \Elementor\Controls_Manager::NUMBER,
-				'default' => 500000,
+				'default' => 990000,
 				'step'    => 10000,
 			)
 		);
@@ -125,7 +125,7 @@ class MWL_Elementor_Pricing_Calculator_Widget extends \Elementor\Widget_Base {
 			array(
 				'label'   => __( 'Harga Tahunan Cabang Tambahan (Rp)', 'mw-laundry' ),
 				'type'    => \Elementor\Controls_Manager::NUMBER,
-				'default' => 300000,
+				'default' => 690000,
 				'step'    => 10000,
 			)
 		);
@@ -163,9 +163,9 @@ class MWL_Elementor_Pricing_Calculator_Widget extends \Elementor\Widget_Base {
 				'subtitle'         => $s['subtitle'] ?? '',
 				'features_heading' => $s['features_heading'] ?? '',
 				'features'         => $features,
-				'monthly_rate'     => $s['monthly_rate'] ?? 50000,
-				'yearly_first'     => $s['yearly_first'] ?? 500000,
-				'yearly_extra'     => $s['yearly_extra'] ?? 300000,
+				'monthly_rate'     => $s['monthly_rate'] ?? 99000,
+				'yearly_first'     => $s['yearly_first'] ?? 990000,
+				'yearly_extra'     => $s['yearly_extra'] ?? 690000,
 				'cta_label'        => $s['cta_label'] ?? '',
 				'wa_number'        => $s['wa_number'] ?? '',
 			)
@@ -214,7 +214,7 @@ class MWL_Elementor_Pricing_Widget extends \Elementor\Widget_Base {
 			array(
 				'label'   => __( 'Harga', 'mw-laundry' ),
 				'type'    => \Elementor\Controls_Manager::TEXT,
-				'default' => 'Rp 800.000',
+				'default' => 'Rp 1.680.000',
 			)
 		);
 
@@ -232,7 +232,7 @@ class MWL_Elementor_Pricing_Widget extends \Elementor\Widget_Base {
 			array(
 				'label'   => __( 'Deskripsi Singkat', 'mw-laundry' ),
 				'type'    => \Elementor\Controls_Manager::TEXTAREA,
-				'default' => __( 'Hemat Rp 400.000/thn (~Rp 33.333/outlet/bln). Semua fitur terbuka penuh.', 'mw-laundry' ),
+				'default' => __( 'Hemat Rp 696.000/thn (~Rp 70.000/outlet/bln). Semua fitur terbuka penuh.', 'mw-laundry' ),
 			)
 		);
 

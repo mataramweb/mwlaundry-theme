@@ -217,9 +217,9 @@
       var period = 'yearly';
       var outlets = 1;
       var waBase = calc.getAttribute('data-wa') || '6281936790008';
-      var monthlyRate = parseInt(calc.getAttribute('data-monthly-rate'), 10) || 50000;
-      var yearlyFirst = parseInt(calc.getAttribute('data-yearly-first'), 10) || 500000;
-      var yearlyExtra = parseInt(calc.getAttribute('data-yearly-extra'), 10) || 300000;
+      var monthlyRate = parseInt(calc.getAttribute('data-monthly-rate'), 10) || 99000;
+      var yearlyFirst = parseInt(calc.getAttribute('data-yearly-first'), 10) || 990000;
+      var yearlyExtra = parseInt(calc.getAttribute('data-yearly-extra'), 10) || 690000;
 
       var periodBtns = calc.querySelectorAll('[data-period]');
       var stepBtns = calc.querySelectorAll('[data-step]');
