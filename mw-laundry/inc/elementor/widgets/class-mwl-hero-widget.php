@@ -356,13 +356,6 @@ class MWL_Elementor_Hero_Widget extends \Elementor\Widget_Base {
 							</a>
 						<?php endif; ?>
 					</div>
-
-					<?php if ( ! empty( $s['anchor_text'] ) ) : ?>
-						<a href="<?php echo esc_url( ! empty( $s['anchor_target'] ) ? $s['anchor_target'] : '#perbandingan' ); ?>" class="mwl-hero-anchor-pill">
-							<span <?php $this->print_render_attribute_string( 'anchor_text' ); ?>><?php echo esc_html( $s['anchor_text'] ); ?></span>
-							<span aria-hidden="true">&darr;</span>
-						</a>
-					<?php endif; ?>
 				</div>
 
 				<div class="mwl-hero-visual mwl-hero-visual--majoo">
