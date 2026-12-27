@@ -17,7 +17,7 @@ function mwl_default_texts() {
 		'hero' => array(
 			'hero_badge'        => __( 'Kasir Laundry Multi-Cabang & Tracking WIP', 'mw-laundry' ),
 			'hero_title'        => __( 'Kendalikan Nota, Rak & Laba Laundry Tanpa Takut Cucian Tertukar', 'mw-laundry' ),
-			'hero_subtitle'     => __( 'Aplikasi kasir khusus laundry dengan alur produksi 5 tahap, wajib pilih kode rak, notifikasi WhatsApp otomatis H+3 & H+7, serta portal cek cucian pelanggan tanpa login.', 'mw-laundry' ),
+			'hero_subtitle'     => 'Aplikasi kasir khusus laundry dengan alur produksi 5 tahap, wajib pilih kode rak, dan <b>notifikasi WhatsApp otomatis</b> langsung dari nomor WA kasir Anda sendiri — tanpa perlu langganan WA gateway atau nomor lain, lengkap dengan portal cek cucian tanpa login.',
 			'hero_cta_primary'  => __( 'Konsultasi & Coba Demo', 'mw-laundry' ),
 			'hero_cta_secondary'=> __( 'Lihat Alur Produksi', 'mw-laundry' ),
 			'hero_trust_note'   => __( 'Siap di Tablet Android (APK), Browser Desktop & Printer Thermal 58mm', 'mw-laundry' ),

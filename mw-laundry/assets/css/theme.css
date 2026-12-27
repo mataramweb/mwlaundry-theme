@@ -1406,6 +1406,12 @@ body:not(.mwl-has-hero) .mwl-main {
   min-width: 0;
 }
 
+.mwl-hero-subtitle--light b,
+.mwl-hero-subtitle--light strong {
+  color: #FFFFFF;
+  font-weight: 800;
+}
+
 .mwl-module-pills {
   position: relative;
   width: 100%;

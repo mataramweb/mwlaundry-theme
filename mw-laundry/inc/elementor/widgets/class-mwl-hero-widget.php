@@ -338,12 +338,18 @@ class MWL_Elementor_Hero_Widget extends \Elementor\Widget_Base {
 
 		$this->add_render_attribute( 'title', 'class', 'mwl-hero-title mwl-hero-title--light' );
 		$this->add_render_attribute( 'subtitle', 'class', 'mwl-hero-subtitle mwl-hero-subtitle--light' );
+
+		$legacy_sub   = 'Aplikasi kasir khusus laundry dengan alur produksi 5 tahap, wajib pilih kode rak, notifikasi WhatsApp otomatis H+3 & H+7, serta portal cek cucian pelanggan tanpa login.';
+		$subtitle_raw = isset( $s['subtitle'] ) ? trim( (string) $s['subtitle'] ) : '';
+		if ( '' === $subtitle_raw || $legacy_sub === $subtitle_raw ) {
+			$subtitle_raw = mwl_text( 'hero_subtitle' );
+		}
 		?>
 		<section class="mwl-hero mwl-hero--majoo">
 			<div class="mwl-container mwl-hero-grid">
 				<div class="mwl-hero-content">
 					<<?php echo esc_attr( $tag ); ?> <?php $this->print_render_attribute_string( 'title' ); ?>><?php echo esc_html( $s['title'] ); ?></<?php echo esc_attr( $tag ); ?>>
-					<p <?php $this->print_render_attribute_string( 'subtitle' ); ?>><?php echo esc_html( $s['subtitle'] ); ?></p>
+					<p <?php $this->print_render_attribute_string( 'subtitle' ); ?>><?php echo wp_kses( $subtitle_raw, array( 'b' => array(), 'strong' => array(), 'br' => array() ) ); ?></p>
 
 					<?php if ( ( $s['show_pills'] ?? 'yes' ) === 'yes' && ! empty( $pills ) ) : ?>
 						<div class="mwl-module-pills" aria-label="<?php esc_attr_e( 'Modul MW Laundry POS', 'mw-laundry' ); ?>">
