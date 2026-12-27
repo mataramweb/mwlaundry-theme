@@ -100,6 +100,32 @@ function mwl_enqueue_assets() {
 add_action( 'wp_enqueue_scripts', 'mwl_enqueue_assets' );
 
 /**
+ * Auto-create the dedicated /dokumentasi/ page once so it is live immediately after theme update.
+ */
+function mwl_ensure_documentation_page() {
+	if ( get_option( 'mwl_docs_page_created_v1' ) ) {
+		return;
+	}
+	$existing = get_page_by_path( 'dokumentasi' );
+	if ( ! $existing ) {
+		$page_id = wp_insert_post(
+			array(
+				'post_title'   => __( 'Dokumentasi Aplikasi', 'mw-laundry' ),
+				'post_name'    => 'dokumentasi',
+				'post_status'  => 'publish',
+				'post_type'    => 'page',
+				'post_content' => '',
+			)
+		);
+		if ( $page_id && ! is_wp_error( $page_id ) ) {
+			update_post_meta( $page_id, '_wp_page_template', 'page-dokumentasi.php' );
+		}
+	}
+	update_option( 'mwl_docs_page_created_v1', 1, true );
+}
+add_action( 'init', 'mwl_ensure_documentation_page', 20 );
+
+/**
  * Load modular theme components.
  */
 require_once MWL_DIR . '/inc/loader.php';

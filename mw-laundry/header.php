@@ -76,6 +76,7 @@ $is_hero  = is_front_page();
 						<li><a href="<?php echo esc_url( home_url( '/#alur-wip' ) ); ?>"><?php esc_html_e( 'Alur Produksi', 'mw-laundry' ); ?></a></li>
 						<li><a href="<?php echo esc_url( home_url( '/#perbandingan' ) ); ?>"><?php esc_html_e( 'Keunggulan', 'mw-laundry' ); ?></a></li>
 						<li><a href="<?php echo esc_url( home_url( '/#harga' ) ); ?>"><?php esc_html_e( 'Harga', 'mw-laundry' ); ?></a></li>
+						<li><a href="<?php echo esc_url( home_url( '/dokumentasi/' ) ); ?>"><?php esc_html_e( 'Dokumentasi', 'mw-laundry' ); ?></a></li>
 						<li><a href="<?php echo esc_url( home_url( '/#faq' ) ); ?>"><?php esc_html_e( 'FAQ', 'mw-laundry' ); ?></a></li>
 					</ul>
 					<?php
@@ -118,6 +119,7 @@ $is_hero  = is_front_page();
 					<li><a href="<?php echo esc_url( home_url( '/#alur-wip' ) ); ?>"><?php esc_html_e( 'Alur Produksi', 'mw-laundry' ); ?></a></li>
 					<li><a href="<?php echo esc_url( home_url( '/#perbandingan' ) ); ?>"><?php esc_html_e( 'Keunggulan', 'mw-laundry' ); ?></a></li>
 					<li><a href="<?php echo esc_url( home_url( '/#harga' ) ); ?>"><?php esc_html_e( 'Harga', 'mw-laundry' ); ?></a></li>
+					<li><a href="<?php echo esc_url( home_url( '/dokumentasi/' ) ); ?>"><?php esc_html_e( 'Dokumentasi', 'mw-laundry' ); ?></a></li>
 					<li><a href="<?php echo esc_url( home_url( '/#faq' ) ); ?>"><?php esc_html_e( 'FAQ', 'mw-laundry' ); ?></a></li>
 				</ul>
 				<?php
