@@ -368,8 +368,8 @@ class MWL_Elementor_Hero_Widget extends \Elementor\Widget_Base {
 
 					<?php
 					$api_base    = rtrim( get_theme_mod( 'mwl_demo_url', 'https://app.mwlaundry.id' ), '/' );
-					$android_dl  = $api_base . '/api/v1/public/download/android';
-					$windows_dl  = $api_base . '/api/v1/public/download/windows';
+					$android_dl  = $api_base . '/downloads/MW-Laundry-POS.apk';
+					$windows_dl  = $api_base . '/downloads/MW-Laundry-POS-Setup.exe';
 					?>
 					<div class="mwl-hero-actions" data-mwl-downloads-api="<?php echo esc_url( $api_base . '/api/v1/public/app-downloads' ); ?>">
 						<a href="<?php echo esc_url( $android_dl ); ?>" class="mwl-btn-playstore" data-mwl-dl="android" aria-label="<?php esc_attr_e( 'Download MW Laundry POS untuk Android', 'mw-laundry' ); ?>">
