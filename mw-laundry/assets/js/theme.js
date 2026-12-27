@@ -927,6 +927,176 @@
     window.addEventListener('elementor/frontend/init', bindElementorPreview);
   }
 
+  // Interactive Comparison Table: Smooth Desktop Overlay Read More + Mobile/Desktop Floating Tooltip
+  var initMwlCompareBoxes = function (root) {
+    var scope = root && root.querySelectorAll ? root : document;
+
+    var getTipPopover = function () {
+      var el = document.getElementById('mwl-cmp-tip-popover');
+      if (!el) {
+        el = document.createElement('div');
+        el.id = 'mwl-cmp-tip-popover';
+        el.className = 'mwl-cmp-tip-popover';
+        el.setAttribute('role', 'tooltip');
+        el.hidden = true;
+        document.body.appendChild(el);
+      }
+      return el;
+    };
+
+    var activeTipBtn = null;
+    var hideTip = function () {
+      var pop = document.getElementById('mwl-cmp-tip-popover');
+      if (pop) pop.hidden = true;
+      if (activeTipBtn) {
+        activeTipBtn.setAttribute('aria-expanded', 'false');
+        activeTipBtn = null;
+      }
+    };
+
+    var showTip = function (btn) {
+      var text = btn.getAttribute('data-mwl-tip') || '';
+      if (!text) return;
+      var pop = getTipPopover();
+      if (activeTipBtn === btn && !pop.hidden) {
+        hideTip();
+        return;
+      }
+      hideTip();
+      activeTipBtn = btn;
+      btn.setAttribute('aria-expanded', 'true');
+      pop.textContent = text;
+      pop.hidden = false;
+
+      var rect = btn.getBoundingClientRect();
+      var popW = pop.offsetWidth || 240;
+      var popH = pop.offsetHeight || 54;
+      var left = rect.left + rect.width / 2 - popW / 2;
+      left = Math.max(12, Math.min(window.innerWidth - popW - 12, left));
+      var top = rect.top - popH - 8;
+      if (top < 12) top = rect.bottom + 8;
+      pop.style.left = left + 'px';
+      pop.style.top = top + 'px';
+    };
+
+    if (!window.__mwlCmpTipGlobalBound) {
+      window.__mwlCmpTipGlobalBound = true;
+      document.addEventListener('click', hideTip);
+      window.addEventListener('scroll', hideTip, true);
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') hideTip();
+      });
+    }
+
+    scope.querySelectorAll('[data-mwl-tip]').forEach(function (btn) {
+      if (btn.dataset.mwlTipBound === '1') return;
+      btn.dataset.mwlTipBound = '1';
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        showTip(btn);
+      });
+    });
+
+    scope.querySelectorAll('[data-mwl-compare-box]').forEach(function (stage) {
+      if (stage.dataset.mwlCmpBound === '1') return;
+      stage.dataset.mwlCmpBound = '1';
+
+      var wrap = stage.querySelector('[data-mwl-cmp-wrap]');
+      var scroll = stage.querySelector('[data-mwl-cmp-scroll]');
+      var toggleBtn = stage.querySelector('[data-mwl-cmp-toggle]');
+      var toggleText = stage.querySelector('[data-mwl-cmp-toggle-text]');
+      var table = scroll ? scroll.querySelector('table') : null;
+      if (!wrap || !scroll || !toggleBtn || !table) return;
+
+      var initialRows = parseInt(stage.getAttribute('data-initial-rows'), 10) || 5;
+      var expanded = false;
+      var collapseTimer = null;
+
+      var calcCollapsedHeight = function () {
+        var thead = table.querySelector('thead');
+        var rows = table.querySelectorAll('tbody tr');
+        var h = thead ? thead.offsetHeight : 0;
+        var limit = Math.min(initialRows, rows.length);
+        for (var i = 0; i < limit; i++) {
+          h += rows[i].offsetHeight;
+        }
+        return Math.max(180, Math.ceil(h));
+      };
+
+      var syncCollapsedHeight = function () {
+        if (!expanded) {
+          scroll.style.maxHeight = calcCollapsedHeight() + 'px';
+        }
+      };
+
+      syncCollapsedHeight();
+      window.addEventListener('resize', function () {
+        if (expanded) {
+          scroll.style.maxHeight = table.scrollHeight + 'px';
+          if (window.innerWidth < 961) {
+            wrap.classList.remove('is-overlay');
+            stage.style.minHeight = '';
+          }
+        } else {
+          syncCollapsedHeight();
+        }
+      });
+
+      toggleBtn.addEventListener('click', function () {
+        hideTip();
+        if (collapseTimer) {
+          clearTimeout(collapseTimer);
+          collapseTimer = null;
+        }
+
+        var isDesktop = window.innerWidth >= 961;
+        if (!expanded) {
+          expanded = true;
+          if (isDesktop) {
+            // Lock placeholder height so page below never shifts (0px layout shift)
+            stage.style.minHeight = wrap.offsetHeight + 'px';
+            wrap.classList.add('is-overlay');
+          }
+          scroll.classList.remove('is-collapsed');
+          scroll.style.maxHeight = table.scrollHeight + 'px';
+          toggleBtn.setAttribute('aria-expanded', 'true');
+          if (toggleText) toggleText.textContent = toggleBtn.getAttribute('data-label-less') || 'Tampilkan Lebih Ringkas';
+        } else {
+          expanded = false;
+          var targetH = calcCollapsedHeight();
+          scroll.style.maxHeight = scroll.scrollHeight + 'px';
+          void scroll.offsetHeight; // force reflow for smooth reverse animation
+          scroll.classList.add('is-collapsed');
+          scroll.style.maxHeight = targetH + 'px';
+          toggleBtn.setAttribute('aria-expanded', 'false');
+          if (toggleText) toggleText.textContent = toggleBtn.getAttribute('data-label-more') || 'Lihat Semua Perbandingan';
+
+          var releaseOverlay = function () {
+            if (expanded) return;
+            wrap.classList.remove('is-overlay');
+            stage.style.minHeight = '';
+          };
+          var onEnd = function (ev) {
+            if (ev.target !== scroll || ev.propertyName !== 'max-height') return;
+            scroll.removeEventListener('transitionend', onEnd);
+            if (collapseTimer) {
+              clearTimeout(collapseTimer);
+              collapseTimer = null;
+            }
+            releaseOverlay();
+          };
+          scroll.addEventListener('transitionend', onEnd);
+          collapseTimer = setTimeout(releaseOverlay, 480);
+        }
+      });
+    });
+  };
+  initMwlCompareBoxes(document);
+  window.addEventListener('load', function () {
+    initMwlCompareBoxes(document);
+  });
+
   // Sync Header CTA with cross-subdomain login indicator cookie (`mwl_logged_in=1` set by app.mwlaundry.id)
   var syncMwlLoginCta = function () {
     var loggedIn = /(?:^|;\s*)mwl_logged_in=1(?:;|$)/.test(document.cookie || '');

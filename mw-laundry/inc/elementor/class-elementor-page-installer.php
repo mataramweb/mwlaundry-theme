@@ -66,43 +66,9 @@ function mwl_build_elementor_home_data() {
 		);
 	};
 
-	$compare_rows = array(
-		array(
-			'_id'       => 'cmpr1',
-			'row_label' => 'Tracking Produksi WIP 5 Tahap',
-			'row_sub'   => 'Diterima → Cuci → Setrika → Rak → Diambil',
-			'row_mw'    => 'Lengkap',
-			'row_other' => 'Tidak ada',
-		),
-		array(
-			'_id'       => 'cmpr2',
-			'row_label' => 'Wajib Kode Rak Anti-Hilang',
-			'row_sub'   => 'Cegah cucian tertukar saat pengambilan',
-			'row_mw'    => 'Otomatis',
-			'row_other' => 'Manual',
-		),
-		array(
-			'_id'       => 'cmpr3',
-			'row_label' => 'Pengingat WhatsApp H+3 & H+7',
-			'row_sub'   => 'Antrean anti-blokir & jam kirim aman',
-			'row_mw'    => 'Terjadwal',
-			'row_other' => 'Manual WA',
-		),
-		array(
-			'_id'       => 'cmpr4',
-			'row_label' => 'Komisi Operator Cuci & Setrika',
-			'row_sub'   => 'Hitung otomatis per Kg / Pcs saat scan QR',
-			'row_mw'    => 'Otomatis',
-			'row_other' => 'Buku / Excel',
-		),
-		array(
-			'_id'       => 'cmpr5',
-			'row_label' => 'Ganti Staf Cepat (PIN 6-Digit)',
-			'row_sub'   => '1 tablet dipakai bergantian tanpa logout',
-			'row_mw'    => '< 2 Detik',
-			'row_other' => 'Logout ulang',
-		),
-	);
+	$compare_rows = class_exists( 'MWL_Elementor_Compare_Widget' )
+		? MWL_Elementor_Compare_Widget::default_rows()
+		: array();
 
 	$wip_stages = array(
 		array(
