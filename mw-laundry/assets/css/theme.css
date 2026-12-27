@@ -3359,3 +3359,111 @@ body.admin-bar .mwl-header {
     margin: 0 auto;
   }
 }
+
+/* ==========================================================================
+   PROMO POP-UP BANNER MODAL (v1.5.13)
+   ========================================================================== */
+.mwl-popup-backdrop[hidden] {
+  display: none !important;
+}
+
+body.mwl-popup-locked {
+  overflow: hidden;
+}
+
+.mwl-popup-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(11, 19, 43, 0.72);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.mwl-popup-backdrop.is-open {
+  opacity: 1;
+}
+
+.mwl-popup-dialog {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  max-height: calc(100vh - 48px);
+  transform: translateY(14px) scale(0.96);
+  opacity: 0;
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
+}
+
+.mwl-popup-backdrop.is-open .mwl-popup-dialog {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+.mwl-popup-frame {
+  border-radius: 20px;
+  overflow: hidden;
+  background: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 28px 64px rgba(11, 19, 43, 0.42);
+}
+
+.mwl-popup-link {
+  display: block;
+  line-height: 0;
+}
+
+.mwl-popup-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: calc(100vh - 72px);
+  object-fit: contain;
+}
+
+.mwl-popup-close {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid #E2E8F0;
+  background: #FFFFFF;
+  color: #0B132B;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(11, 19, 43, 0.28);
+  transition: background-color 160ms ease, color 160ms ease, transform 160ms ease, border-color 160ms ease;
+}
+
+.mwl-popup-close:hover,
+.mwl-popup-close:focus-visible {
+  background: #0284C7;
+  border-color: #0284C7;
+  color: #FFFFFF;
+  transform: scale(1.06);
+  outline: none;
+}
+
+@media (max-width: 640px) {
+  .mwl-popup-backdrop {
+    padding: 16px;
+  }
+
+  .mwl-popup-close {
+    top: 10px;
+    right: 10px;
+    width: 36px;
+    height: 36px;
+    background: rgba(255, 255, 255, 0.94);
+  }
+}

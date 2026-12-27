@@ -1169,6 +1169,103 @@
   syncMwlLoginCta();
   window.addEventListener('pageshow', syncMwlLoginCta);
 
+  // Promo Pop-Up Banner Modal (Customizer Managed)
+  var initMwlPromoPopup = function () {
+    var modal = document.querySelector('[data-mwl-popup]');
+    if (!modal || modal.dataset.mwlBound === '1') return;
+    modal.dataset.mwlBound = '1';
+
+    var delaySec = parseInt(modal.getAttribute('data-delay') || '2', 10);
+    if (isNaN(delaySec) || delaySec < 0) delaySec = 2;
+    var cooldownHr = parseInt(modal.getAttribute('data-cooldown') || '24', 10);
+    if (isNaN(cooldownHr) || cooldownHr < 0) cooldownHr = 24;
+    var sig = modal.getAttribute('data-sig') || '';
+    var isPreview = modal.getAttribute('data-preview') === '1';
+    var storageKey = 'mwl_promo_popup_seen_v1';
+
+    if (!isPreview && cooldownHr > 0) {
+      try {
+        var raw = window.localStorage.getItem(storageKey);
+        if (raw) {
+          var saved = JSON.parse(raw);
+          if (saved && saved.sig === sig && typeof saved.ts === 'number') {
+            var elapsedMs = Date.now() - saved.ts;
+            if (elapsedMs < cooldownHr * 3600000) {
+              return;
+            }
+          }
+        }
+      } catch (e) {
+        // Ignore storage restrictions
+      }
+    }
+
+    var closeTimer = null;
+    var isOpen = false;
+
+    var markSeen = function () {
+      if (isPreview) return;
+      try {
+        window.localStorage.setItem(storageKey, JSON.stringify({ sig: sig, ts: Date.now() }));
+      } catch (e) {
+        // Ignore storage restrictions
+      }
+    };
+
+    var openPopup = function () {
+      if (isOpen) return;
+      isOpen = true;
+      if (closeTimer) clearTimeout(closeTimer);
+      modal.hidden = false;
+      document.body.classList.add('mwl-popup-locked');
+      window.requestAnimationFrame(function () {
+        modal.classList.add('is-open');
+      });
+      markSeen();
+    };
+
+    var closePopup = function () {
+      if (!isOpen) return;
+      isOpen = false;
+      modal.classList.remove('is-open');
+      document.body.classList.remove('mwl-popup-locked');
+      closeTimer = setTimeout(function () {
+        modal.hidden = true;
+      }, 230);
+    };
+
+    var closeBtn = modal.querySelector('[data-mwl-popup-close]');
+    if (closeBtn) {
+      closeBtn.addEventListener('click', closePopup);
+    }
+
+    var ctaLink = modal.querySelector('[data-mwl-popup-cta]');
+    if (ctaLink) {
+      ctaLink.addEventListener('click', function () {
+        var href = ctaLink.getAttribute('href') || '';
+        if (href.charAt(0) === '#') {
+          closePopup();
+        }
+      });
+    }
+
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal) {
+        closePopup();
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (isOpen && (e.key === 'Escape' || e.keyCode === 27)) {
+        closePopup();
+      }
+    });
+
+    var waitMs = isPreview ? 350 : delaySec * 1000;
+    setTimeout(openPopup, waitMs);
+  };
+  initMwlPromoPopup();
+
   // Footer Credit DOM Integrity Guard
   var creditEl = document.getElementById('mwl-credit-wrap');
   if (creditEl && 'MutationObserver' in window) {
