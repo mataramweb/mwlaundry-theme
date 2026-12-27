@@ -1,0 +1,105 @@
+<?php
+/**
+ * MW Laundry Theme Bootstrap.
+ *
+ * @package MW_Laundry
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+$mwl_theme   = wp_get_theme();
+$mwl_version = $mwl_theme->get( 'Version' ) ? $mwl_theme->get( 'Version' ) : '1.0.0';
+
+define( 'MWL_VERSION', $mwl_version );
+define( 'MWL_DIR', get_template_directory() );
+define( 'MWL_URI', get_template_directory_uri() );
+
+/**
+ * Setup theme supports, textdomain, and navigation menus.
+ */
+function mwl_theme_setup() {
+	load_theme_textdomain( 'mw-laundry', MWL_DIR . '/languages' );
+
+	add_theme_support( 'title-tag' );
+	add_theme_support( 'post-thumbnails' );
+	add_theme_support(
+		'custom-logo',
+		array(
+			'height'      => 48,
+			'width'       => 180,
+			'flex-height' => true,
+			'flex-width'  => true,
+		)
+	);
+	add_theme_support(
+		'html5',
+		array(
+			'search-form',
+			'comment-form',
+			'comment-list',
+			'gallery',
+			'caption',
+			'style',
+			'script',
+		)
+	);
+	add_theme_support( 'align-wide' );
+	add_theme_support( 'responsive-embeds' );
+
+	register_nav_menus(
+		array(
+			'primary' => __( 'Menu Utama Header', 'mw-laundry' ),
+			'footer'  => __( 'Menu Footer', 'mw-laundry' ),
+		)
+	);
+}
+add_action( 'after_setup_theme', 'mwl_theme_setup' );
+
+/**
+ * Enqueue frontend styles and scripts.
+ */
+function mwl_enqueue_assets() {
+	wp_enqueue_style(
+		'mw-laundry-style',
+		MWL_URI . '/assets/css/theme.css',
+		array(),
+		MWL_VERSION
+	);
+
+	// Dynamic Customizer CSS variables.
+	$primary   = sanitize_hex_color( get_theme_mod( 'mwl_primary_color', '#0284C7' ) );
+	$secondary = sanitize_hex_color( get_theme_mod( 'mwl_secondary_color', '#14B8A6' ) );
+	$accent    = sanitize_hex_color( get_theme_mod( 'mwl_accent_color', '#F97316' ) );
+	$bg        = sanitize_hex_color( get_theme_mod( 'mwl_bg_color', '#F0F9FF' ) );
+	$footer_bg = sanitize_hex_color( get_theme_mod( 'mwl_footer_bg_color', '#0B132B' ) );
+	$container = absint( get_theme_mod( 'mwl_container_width', 1200 ) );
+	if ( $container < 960 || $container > 1440 ) {
+		$container = 1200;
+	}
+
+	$inline_css = sprintf(
+		':root{--mwl-primary:%s;--mwl-secondary:%s;--mwl-accent:%s;--mwl-bg:%s;--mwl-footer-bg:%s;--mwl-container:%dpx;}',
+		$primary ? $primary : '#0284C7',
+		$secondary ? $secondary : '#14B8A6',
+		$accent ? $accent : '#F97316',
+		$bg ? $bg : '#F0F9FF',
+		$footer_bg ? $footer_bg : '#0B132B',
+		$container
+	);
+	wp_add_inline_style( 'mw-laundry-style', $inline_css );
+
+	wp_enqueue_script(
+		'mw-laundry-script',
+		MWL_URI . '/assets/js/theme.js',
+		array(),
+		MWL_VERSION,
+		true
+	);
+	wp_script_add_data( 'mw-laundry-script', 'defer', true );
+}
+add_action( 'wp_enqueue_scripts', 'mwl_enqueue_assets' );
+
+/**
+ * Load modular theme components.
+ */
+require_once MWL_DIR . '/inc/loader.php';

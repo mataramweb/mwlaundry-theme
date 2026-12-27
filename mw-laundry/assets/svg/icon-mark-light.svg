@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 144" fill="none" role="img" aria-label="MW Laundry POS Icon">
+  <g transform="translate(12, 2)">
+    
+  <g id="receipt-icon">
+    <!-- Lower Ocean Blue receipt body (with crisp 3-valley / 4-peak serrated bottom edge) -->
+    <path d="M22 71 H98 V128 L85.33 118.5 L72.67 128 L60 118.5 L47.33 128 L34.67 118.5 L22 128 Z" fill="#0284C7"/>
+    <!-- Upper White receipt body -->
+    <path d="M22 71 V22 C22 15.37 27.37 10 34 10 H86 C92.63 10 98 15.37 98 22 V71 Z" fill="#FFFFFF"/>
+    <!-- Outer Receipt Frame (Midnight Blue on light, White on dark) -->
+    <path d="M22 128 V22 C22 15.37 27.37 10 34 10 H86 C92.63 10 98 15.37 98 22 V128 L85.33 118.5 L72.67 128 L60 118.5 L47.33 128 L34.67 118.5 L22 128 Z" fill="none" stroke="#0B132B" stroke-width="8" stroke-linejoin="miter" stroke-miterlimit="6"/>
+    <!-- Coral Orange status dot -->
+    <circle cx="85" cy="24" r="5" fill="#F97316"/>
+    <!-- Geometric Bold M (upper half) -->
+    <path d="M35 63 V33 H45 L60 47.5 L75 33 H85 V63 H75.5 V45.5 L60 60 L44.5 45.5 V63 Z" fill="#0B132B"/>
+    <!-- Geometric Bold W (lower half, pure white high-contrast) -->
+    <path d="M35 81 H44.5 V98.5 L60 84 L75.5 98.5 V81 H85 V111 H75 L60 96.5 L45 111 H35 Z" fill="#FFFFFF"/>
+    <!-- Horizontal Aqua Mint Scanner Beam -->
+    <rect x="6" y="66.5" width="108" height="9" rx="4.5" fill="#14B8A6"/>
+  </g>
+  </g>
+</svg>

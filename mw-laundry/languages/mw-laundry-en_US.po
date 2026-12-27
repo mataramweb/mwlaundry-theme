@@ -1,0 +1,40 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: MW Laundry 1.0.0\n"
+"Language: en_US\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Langsung ke konten utama"
+msgstr "Skip to main content"
+
+msgid "Navigasi Utama"
+msgstr "Primary Navigation"
+
+msgid "Fitur"
+msgstr "Features"
+
+msgid "Alur Produksi"
+msgstr "Production Flow"
+
+msgid "Harga"
+msgstr "Pricing"
+
+msgid "FAQ"
+msgstr "FAQ"
+
+msgid "Design By"
+msgstr "Design By"
+
+msgid "Kelola Teks Website"
+msgstr "Manage Website Copy"
+
+msgid "Pengaturan MW Laundry"
+msgstr "MW Laundry Settings"
+
+msgid "Halaman Tidak Ditemukan"
+msgstr "Page Not Found"
+
+msgid "Kembali ke Beranda"
+msgstr "Back to Home"

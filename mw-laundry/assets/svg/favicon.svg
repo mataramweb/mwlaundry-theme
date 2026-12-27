@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" role="img" aria-label="MW Laundry POS Favicon">
+  <rect width="32" height="32" rx="7" fill="#0B132B"/>
+  <!-- Simplified high-legibility receipt for 16px-32px -->
+  <path d="M6.5 16 H25.5 V28 L22.3 25.5 L19.15 28 L16 25.5 L12.85 28 L9.7 25.5 L6.5 28 Z" fill="#0284C7"/>
+  <path d="M6.5 16 V6.5 C6.5 4.84 7.84 3.5 9.5 3.5 H22.5 C24.16 3.5 25.5 4.84 25.5 6.5 V16 Z" fill="#FFFFFF"/>
+  <circle cx="22.4" cy="6.6" r="1.6" fill="#F97316"/>
+  <!-- Bold M -->
+  <path d="M9.5 14.2 V7.6 H12.1 L16 11.2 L19.9 7.6 H22.5 V14.2 H20.1 V10.5 L16 14 L11.9 10.5 V14.2 Z" fill="#0B132B"/>
+  <!-- Bold W -->
+  <path d="M9.5 18.2 H11.9 V21.9 L16 18.4 L20.1 21.9 V18.2 H22.5 V24.8 H19.9 L16 21.2 L12.1 24.8 H9.5 Z" fill="#FFFFFF"/>
+  <!-- Scanner beam -->
+  <rect x="2.5" y="14.9" width="27" height="2.4" rx="1.2" fill="#14B8A6"/>
+</svg>
