@@ -1645,18 +1645,32 @@ body:not(.mwl-has-hero) .mwl-main {
 /* Majoo-Style Comparison Table with Continuous Vertical Highlight */
 .mwl-mj-compare-grid {
   display: grid;
-  grid-template-columns: 0.92fr 1.08fr;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
   gap: 36px;
   align-items: center;
 }
 
+.mwl-mj-compare-left,
+.mwl-mj-compare-right {
+  min-width: 0;
+  max-width: 100%;
+}
+
 .mwl-mj-compare-shot {
   margin-top: 24px;
+  max-width: 100%;
   border-radius: 20px;
   overflow: hidden;
   border: 1px solid var(--mwl-border-tint);
   background: #FFFFFF;
   box-shadow: 0 14px 32px rgba(11, 19, 43, 0.08);
+}
+
+.mwl-mj-compare-shot img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
 }
 
 .mwl-compare-section {
@@ -1806,44 +1820,6 @@ body:not(.mwl-has-hero) .mwl-main {
   color: var(--mwl-text-muted);
 }
 
-@media (max-width: 768px) {
-  .mwl-compare-table-wrap {
-    padding: 12px;
-    border-radius: 16px;
-  }
-  .mwl-compare-table th,
-  .mwl-compare-table td {
-    padding: 10px 7px;
-    font-size: 12.5px;
-  }
-  .mwl-compare-table td strong {
-    font-size: 12.5px;
-    line-height: 1.3;
-  }
-  .mwl-cmp-sub {
-    display: none !important;
-  }
-  .mwl-tbl-yes {
-    font-size: 11.5px !important;
-    white-space: nowrap;
-  }
-  .mwl-compare-table td.is-other {
-    font-size: 11.5px;
-  }
-  .mwl-cmp-head-logo {
-    height: 18px;
-    max-width: 96px;
-  }
-  .mwl-cmp-mobile-hint {
-    display: inline-block;
-  }
-  .mwl-cmp-more-btn {
-    width: 100%;
-    justify-content: center;
-    font-size: 12.5px;
-  }
-}
-
 .mwl-compare-table {
   width: 100%;
   border-collapse: separate;
@@ -1916,6 +1892,92 @@ body:not(.mwl-has-hero) .mwl-main {
   text-align: left;
   color: var(--mwl-text-soft);
   font-size: 13px;
+}
+
+@media (max-width: 768px) {
+  .mwl-compare-section {
+    overflow-x: clip;
+  }
+  .mwl-compare-stage,
+  .mwl-compare-table-wrap,
+  .mwl-compare-scroll {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .mwl-compare-table-wrap {
+    padding: 10px;
+    border-radius: 16px;
+  }
+  .mwl-compare-table {
+    width: 100%;
+    table-layout: fixed;
+    font-size: 12px;
+  }
+  .mwl-compare-table th:nth-child(1),
+  .mwl-compare-table td:nth-child(1) {
+    width: 44%;
+  }
+  .mwl-compare-table th:nth-child(2),
+  .mwl-compare-table td:nth-child(2) {
+    width: 32%;
+  }
+  .mwl-compare-table th:nth-child(3),
+  .mwl-compare-table td:nth-child(3) {
+    width: 24%;
+  }
+  .mwl-compare-table th,
+  .mwl-compare-table td {
+    padding: 9px 6px;
+    font-size: 11.5px;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+  }
+  .mwl-compare-table td strong {
+    font-size: 12px;
+    line-height: 1.3;
+  }
+  .mwl-cmp-title-row {
+    gap: 4px;
+    align-items: flex-start;
+  }
+  .mwl-cmp-tip-btn {
+    width: 16px;
+    height: 16px;
+    font-size: 10px;
+    margin-top: 1px;
+  }
+  .mwl-cmp-sub {
+    display: none !important;
+  }
+  .mwl-tbl-yes {
+    font-size: 11px !important;
+    gap: 3px;
+    white-space: normal;
+    line-height: 1.25;
+  }
+  .mwl-tbl-yes svg {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+  }
+  .mwl-compare-table td.is-other {
+    font-size: 11px;
+    line-height: 1.3;
+  }
+  .mwl-cmp-head-logo {
+    height: 15px;
+    max-width: 100%;
+  }
+  .mwl-cmp-mobile-hint {
+    display: inline-block;
+  }
+  .mwl-cmp-more-btn {
+    width: 100%;
+    justify-content: center;
+    font-size: 12px;
+    padding: 8px 14px;
+  }
 }
 
 .mwl-mj-compare-foot {
@@ -2025,7 +2087,8 @@ body:not(.mwl-has-hero) .mwl-main {
 @media (max-width: 960px) {
   .mwl-mj-compare-grid,
   .mwl-footer-grid--majoo {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
   }
 
   .mwl-hero--majoo {
