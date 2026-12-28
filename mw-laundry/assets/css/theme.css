@@ -1895,8 +1895,18 @@ body:not(.mwl-has-hero) .mwl-main {
 }
 
 @media (max-width: 768px) {
+  .mwl-section {
+    padding: 34px 0;
+  }
+  .mwl-section-head {
+    margin-bottom: 22px;
+  }
   .mwl-compare-section {
     overflow-x: clip;
+    padding-bottom: 20px;
+  }
+  .mwl-mj-compare-foot {
+    margin-top: 14px;
   }
   .mwl-compare-stage,
   .mwl-compare-table-wrap,
