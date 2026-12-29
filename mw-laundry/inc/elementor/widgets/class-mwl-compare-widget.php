@@ -88,7 +88,7 @@ class MWL_Elementor_Compare_Widget extends \Elementor\Widget_Base {
 				'label'   => __( 'Gambar Ilustrasi Kiri', 'mw-laundry' ),
 				'type'    => \Elementor\Controls_Manager::MEDIA,
 				'default' => array(
-					'url' => MWL_URI . '/assets/images/pin-switch-ui.jpg',
+					'url' => MWL_URI . '/assets/images/compare-stressed-azizah.webp',
 				),
 			)
 		);
@@ -364,7 +364,11 @@ class MWL_Elementor_Compare_Widget extends \Elementor\Widget_Base {
 		$allowed      = array( 'h2', 'h3', 'div' );
 		$tag          = in_array( $s['title_tag'] ?? 'h2', $allowed, true ) ? $s['title_tag'] : 'h2';
 		$sec_id       = ! empty( $s['section_id'] ) ? sanitize_title( $s['section_id'] ) : 'perbandingan';
-		$img_url      = mwl_elementor_media_url( $s['side_image'] ?? null, MWL_URI . '/assets/images/pin-switch-ui.jpg' );
+		$default_cmp_img = MWL_URI . '/assets/images/compare-stressed-azizah.webp?ver=' . rawurlencode( MWL_VERSION );
+		$img_url         = mwl_elementor_media_url( $s['side_image'] ?? null, $default_cmp_img );
+		if ( '' === $img_url || str_contains( $img_url, 'pin-switch-ui.jpg' ) ) {
+			$img_url = $default_cmp_img;
+		}
 		$rows         = ! empty( $s['rows'] ) && is_array( $s['rows'] ) ? $s['rows'] : self::default_rows();
 		if ( 5 === count( $rows ) && 'Tracking Produksi WIP 5 Tahap' === (string) ( $rows[0]['row_label'] ?? '' ) && 'Ganti Staf Cepat (PIN 6-Digit)' === (string) ( $rows[4]['row_label'] ?? '' ) ) {
 			$rows = self::default_rows();
@@ -393,7 +397,7 @@ class MWL_Elementor_Compare_Widget extends \Elementor\Widget_Base {
 						<p <?php $this->print_render_attribute_string( 'subtitle' ); ?>><?php echo esc_html( $s['subtitle'] ?? '' ); ?></p>
 						<?php if ( '' !== $img_url ) : ?>
 							<div class="mwl-mj-compare-shot">
-								<img src="<?php echo esc_url( $img_url ); ?>" alt="<?php echo esc_attr( $s['title'] ); ?>" width="530" height="312" loading="lazy" decoding="async" />
+								<img src="<?php echo esc_url( $img_url ); ?>" alt="<?php echo esc_attr( $s['title'] ); ?>" width="960" height="894" loading="lazy" decoding="async" />
 							</div>
 						<?php endif; ?>
 					</div>
