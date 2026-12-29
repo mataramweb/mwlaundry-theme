@@ -252,6 +252,9 @@ class MWL_Elementor_WIP_Widget extends \Elementor\Widget_Base {
 		foreach ( $raw_list as $idx => $st ) {
 			$fb_img      = isset( $defaults[ $idx ]['stage_image']['url'] ) ? $defaults[ $idx ]['stage_image']['url'] : MWL_URI . '/assets/images/wip/wip-01-diterima.webp';
 			$resolved_im = mwl_elementor_media_url( $st['stage_image'] ?? null, $fb_img );
+			if ( str_contains( $resolved_im, '/assets/images/wip/' ) && ! str_contains( $resolved_im, 'ver=' ) ) {
+				$resolved_im .= '?ver=' . rawurlencode( MWL_VERSION );
+			}
 			$js_stages[] = array(
 				'num'     => $st['tab_num'] ?? sprintf( '%02d', $idx + 1 ),
 				'tab'     => $st['tab_label'] ?? '',
