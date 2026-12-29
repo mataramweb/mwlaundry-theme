@@ -2138,18 +2138,20 @@ body:not(.mwl-has-hero) .mwl-main {
 
 @media (max-width: 900px) {
   .mwl-cta-bridge-section {
-    padding-top: 112px;
+    padding-top: 108px;
   }
   .mwl-cta-banner--has-mascot {
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
-    padding: 162px 22px 28px;
+    padding: 196px 22px 28px;
     min-height: 0;
     overflow: visible;
   }
   .mwl-cta-main {
+    position: relative;
+    z-index: 3;
     max-width: none;
     width: 100%;
     align-items: center;
@@ -2161,23 +2163,23 @@ body:not(.mwl-has-hero) .mwl-main {
   }
   .mwl-cta-mascot {
     position: absolute;
-    top: -102px;
+    top: -92px;
     left: 50%;
     right: auto;
     bottom: auto;
     transform: translateX(-50%);
-    width: 224px;
+    width: 218px;
     margin-top: 0;
-    z-index: 3;
+    z-index: 1;
   }
   .mwl-cta-mascot img {
-    width: 224px;
-    max-width: 224px;
-    height: 274px;
+    width: 218px;
+    max-width: 218px;
+    height: 270px;
     object-fit: contain;
     object-position: top center;
-    -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 76%, transparent 98%);
+    mask-image: linear-gradient(to bottom, #000 76%, transparent 98%);
   }
 }
 
@@ -2276,7 +2278,7 @@ body:not(.mwl-has-hero) .mwl-main {
     padding: 28px 20px;
   }
   .mwl-cta-banner--bridge.mwl-cta-banner--has-mascot {
-    padding: 158px 20px 26px;
+    padding: 192px 20px 26px;
   }
   .mwl-footer {
     padding-top: 88px;
