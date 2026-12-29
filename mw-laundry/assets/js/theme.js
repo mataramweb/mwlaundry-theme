@@ -1142,6 +1142,10 @@
           var info = data[platform];
           if (!info) return;
           document.querySelectorAll('[data-mwl-dl="' + platform + '"]').forEach(function (link) {
+            if (link.getAttribute('data-mwl-store') === 'playstore') {
+              if (info.play_store_url) link.setAttribute('href', info.play_store_url);
+              return;
+            }
             if (info.download_url) link.setAttribute('href', info.download_url);
             if (info.filename) link.setAttribute('title', info.filename + (info.size_mb ? ' (' + info.size_mb + ' MB)' : ''));
           });

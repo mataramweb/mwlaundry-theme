@@ -47,6 +47,7 @@ $demo_url  = get_theme_mod( 'mwl_demo_url', 'https://app.mwlaundry.id' );
 					<li><a href="<?php echo esc_url( home_url( '/#perbandingan' ) ); ?>"><?php esc_html_e( 'Kenapa MW Laundry', 'mw-laundry' ); ?></a></li>
 					<li><a href="<?php echo esc_url( home_url( '/#harga' ) ); ?>"><?php esc_html_e( 'Kalkulator Harga Outlet', 'mw-laundry' ); ?></a></li>
 					<li><a href="<?php echo esc_url( home_url( '/dokumentasi/' ) ); ?>"><?php esc_html_e( 'Dokumentasi Aplikasi', 'mw-laundry' ); ?></a></li>
+					<li><a href="<?php echo esc_url( home_url( '/kebijakan-privasi/' ) ); ?>"><?php esc_html_e( 'Kebijakan Privasi', 'mw-laundry' ); ?></a></li>
 					<li><a href="<?php echo esc_url( home_url( '/#faq' ) ); ?>"><?php esc_html_e( 'Pertanyaan Umum (FAQ)', 'mw-laundry' ); ?></a></li>
 					<?php if ( '' !== $demo_url ) : ?>
 						<li><a href="<?php echo esc_url( $demo_url ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Login Dashboard Cloud', 'mw-laundry' ); ?></a></li>
@@ -63,6 +64,20 @@ $demo_url  = get_theme_mod( 'mwl_demo_url', 'https://app.mwlaundry.id' );
 					<?php echo mwl_svg_icon( 'message', 'mwl-icon-sm' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 					<span><?php esc_html_e( 'Hubungi via WhatsApp', 'mw-laundry' ); ?></span>
 				</a>
+				<div style="margin-top:12px;">
+					<a href="<?php echo esc_url( 'https://play.google.com/store/apps/details?id=id.mwlaundry.pos&hl=id&gl=ID' ); ?>" target="_blank" rel="noopener noreferrer" class="mwl-btn-playstore" data-mwl-store="playstore" aria-label="<?php esc_attr_e( 'Dapatkan MW Laundry POS di Google Play Store', 'mw-laundry' ); ?>">
+						<svg class="mwl-playstore-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+							<path d="M3.609 1.814L13.792 12 3.61 22.186a1.72 1.72 0 0 1-.61-1.31V3.124c0-.517.23-.98.609-1.31z" fill="#32BBFF"/>
+							<path d="M17.243 8.549L13.792 12l3.451 3.451 3.893-2.212c.83-.472.83-1.667 0-2.138l-3.893-2.552z" fill="#FFCE00"/>
+							<path d="M3.609 22.186L13.792 12l3.451 3.451-11.98 6.808a1.7 1.7 0 0 1-1.654-.073z" fill="#F04E42"/>
+							<path d="M17.243 8.549L5.263 1.741a1.7 1.7 0 0 0-1.654.073L13.792 12l3.451-3.451z" fill="#00E676"/>
+						</svg>
+						<span class="mwl-playstore-copy">
+							<span class="mwl-playstore-sub"><?php esc_html_e( 'Dapatkan di', 'mw-laundry' ); ?></span>
+							<span class="mwl-playstore-title">Google Play</span>
+						</span>
+					</a>
+				</div>
 			</div>
 		</div>
 

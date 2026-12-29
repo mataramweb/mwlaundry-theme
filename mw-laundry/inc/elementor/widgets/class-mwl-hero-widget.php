@@ -98,8 +98,8 @@ class MWL_Elementor_Hero_Widget extends \Elementor\Widget_Base {
 				'label'   => __( 'Link Download Google Play Store', 'mw-laundry' ),
 				'type'    => \Elementor\Controls_Manager::URL,
 				'default' => array(
-					'url'         => '#',
-					'is_external' => false,
+					'url'         => 'https://play.google.com/store/apps/details?id=id.mwlaundry.pos&hl=id&gl=ID',
+					'is_external' => true,
 				),
 			)
 		);
@@ -368,11 +368,12 @@ class MWL_Elementor_Hero_Widget extends \Elementor\Widget_Base {
 
 					<?php
 					$api_base    = rtrim( get_theme_mod( 'mwl_demo_url', 'https://app.mwlaundry.id' ), '/' );
-					$android_dl  = $api_base . '/downloads/MW-Laundry-POS.apk';
+					$play_store_default = 'https://play.google.com/store/apps/details?id=id.mwlaundry.pos&hl=id&gl=ID';
+					$android_dl  = ( ! empty( $play_url ) && '#' !== $play_url ) ? $play_url : $play_store_default;
 					$windows_dl  = $api_base . '/downloads/MW-Laundry-POS-Setup.exe';
 					?>
 					<div class="mwl-hero-actions" data-mwl-downloads-api="<?php echo esc_url( $api_base . '/api/v1/public/app-downloads' ); ?>">
-						<a href="<?php echo esc_url( $android_dl ); ?>" class="mwl-btn-playstore" data-mwl-dl="android" aria-label="<?php esc_attr_e( 'Download MW Laundry POS untuk Android', 'mw-laundry' ); ?>">
+						<a href="<?php echo esc_url( $android_dl ); ?>" target="_blank" rel="noopener noreferrer" class="mwl-btn-playstore" data-mwl-dl="android" data-mwl-store="playstore" aria-label="<?php esc_attr_e( 'Dapatkan MW Laundry POS di Google Play Store', 'mw-laundry' ); ?>">
 							<svg class="mwl-playstore-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
 								<path d="M3.609 1.814L13.792 12 3.61 22.186a1.72 1.72 0 0 1-.61-1.31V3.124c0-.517.23-.98.609-1.31z" fill="#32BBFF"/>
 								<path d="M17.243 8.549L13.792 12l3.451 3.451 3.893-2.212c.83-.472.83-1.667 0-2.138l-3.893-2.552z" fill="#FFCE00"/>
@@ -381,10 +382,10 @@ class MWL_Elementor_Hero_Widget extends \Elementor\Widget_Base {
 							</svg>
 							<span class="mwl-playstore-copy">
 								<span class="mwl-playstore-sub">
-									<?php esc_html_e( 'Download untuk', 'mw-laundry' ); ?>
-									<span class="mwl-dl-ver" data-mwl-dl-ver="android">v1.0.38</span>
+									<?php esc_html_e( 'Dapatkan di', 'mw-laundry' ); ?>
+									<span class="mwl-dl-ver" data-mwl-dl-ver="android">v1.0.42</span>
 								</span>
-								<span class="mwl-playstore-title">Android POS</span>
+								<span class="mwl-playstore-title">Google Play</span>
 							</span>
 						</a>
 

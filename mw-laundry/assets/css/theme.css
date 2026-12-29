@@ -3540,3 +3540,222 @@ body.mwl-popup-locked {
     background: rgba(255, 255, 255, 0.94);
   }
 }
+
+/* ==========================================================================
+   LEGAL / PRIVACY POLICY PAGE (v1.5.16)
+   ========================================================================== */
+.mwl-legal-meta-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.mwl-legal-meta-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #E0F2FE;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.mwl-legal-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.mwl-legal-summary-item {
+  background: #FFFFFF;
+  border: 1px solid #BAE6FD;
+  border-radius: 18px;
+  padding: 18px 20px;
+  box-shadow: 0 10px 24px -16px rgba(2, 132, 199, 0.22);
+}
+
+.mwl-legal-summary-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #E0F2FE;
+  color: #0284C7;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.mwl-legal-summary-item strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 800;
+  color: #0B132B;
+  margin-bottom: 4px;
+}
+
+.mwl-legal-summary-item p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #475569;
+}
+
+.mwl-legal-content .mwl-docs-card-head h2 {
+  margin: 0 0 6px;
+  font-size: 19px;
+  font-weight: 800;
+  color: #0B132B;
+  line-height: 1.3;
+}
+
+.mwl-legal-prose {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #334155;
+}
+
+.mwl-legal-prose p {
+  margin: 0 0 12px;
+}
+
+.mwl-legal-prose p:last-child {
+  margin-bottom: 0;
+}
+
+.mwl-legal-prose a {
+  color: #0284C7;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.mwl-legal-prose code {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: #F0F9FF;
+  border: 1px solid #BAE6FD;
+  color: #0369A1;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.mwl-legal-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin-bottom: 12px;
+  border: 1px solid #E2E8F0;
+  border-radius: 14px;
+}
+
+.mwl-legal-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  text-align: left;
+}
+
+.mwl-legal-table th,
+.mwl-legal-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #E2E8F0;
+  vertical-align: top;
+}
+
+.mwl-legal-table thead th {
+  background: #F0F9FF;
+  color: #0B132B;
+  font-weight: 800;
+  font-size: 12.5px;
+}
+
+.mwl-legal-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.mwl-legal-note {
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #F0F9FF;
+  border-left: 3px solid #0284C7;
+  font-size: 13px;
+  color: #0369A1;
+}
+
+.mwl-legal-callout {
+  margin-top: 14px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: #F0F9FF;
+  border: 1px solid #BAE6FD;
+}
+
+.mwl-legal-callout h3 {
+  margin: 0 0 10px;
+  font-size: 15px;
+  font-weight: 800;
+  color: #0B132B;
+}
+
+.mwl-legal-callout .mwl-docs-ol {
+  font-size: 13.5px;
+  color: #334155;
+}
+
+.mwl-legal-contact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.mwl-legal-contact-card {
+  padding: 16px;
+  border-radius: 14px;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mwl-legal-contact-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #64748B;
+}
+
+.mwl-legal-contact-card strong {
+  font-size: 14px;
+  font-weight: 800;
+  color: #0B132B;
+}
+
+.mwl-legal-contact-card a {
+  color: #0284C7;
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.mwl-legal-contact-card a:hover {
+  text-decoration: underline;
+}
+
+.mwl-legal-contact-card span:last-child {
+  font-size: 12px;
+  color: #64748B;
+}
+
+@media (max-width: 900px) {
+  .mwl-legal-summary-grid,
+  .mwl-legal-contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
