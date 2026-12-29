@@ -1384,7 +1384,8 @@ body:not(.mwl-has-hero) .mwl-main {
 
 /* Full-Bleed Ocean Gradient Hero with Signature MW Laundry "Zigzag" Receipt Bottom Edge */
 .mwl-hero--majoo,
-.mwl-zigzag-bottom {
+.mwl-zigzag-bottom,
+.mwl-docs-hero {
   --mwl-zigzag-w: 28px;
   --mwl-zigzag-h: 16px;
   -webkit-mask-image:
@@ -3631,13 +3632,13 @@ body:not(.mwl-has-hero) .mwl-main.mwl-docs-page {
 .mwl-docs-hero {
   background: linear-gradient(135deg, #0284C7 0%, #0369A1 65%, #0B132B 100%);
   color: #FFFFFF;
-  padding: 152px 0 52px;
+  padding: 152px 0 68px;
   text-align: center;
 }
 
 @media (max-width: 767px) {
   .mwl-docs-hero {
-    padding: 116px 0 40px;
+    padding: 116px 0 54px;
   }
 }
 
