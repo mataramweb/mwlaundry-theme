@@ -1,9 +1,11 @@
 <?php
 /**
- * Lightweight GitHub Releases Auto-Updater (Zero License, Zero Token).
+ * Lightweight GitHub Releases Auto-Updater (Zero License, Zero Token, Zero API Rate-Limit).
  *
- * Checks https://api.github.com/repos/mataramweb/mwlaundry-theme/releases/latest
- * and integrates natively with WP Admin -> Appearance -> Themes & Dashboard -> Updates.
+ * Resolves latest release via https://github.com/mataramweb/mwlaundry-theme/releases/latest
+ * HTTP 302 Location redirect (immune to shared-hosting GitHub API 60 req/hr rate limits!),
+ * with automatic fallback to GitHub Releases REST API.
+ * Integrates natively with WP Admin -> Appearance -> Themes & Dashboard -> Updates.
  *
  * @package MW_Laundry
  */
@@ -14,12 +16,13 @@ if ( ! class_exists( 'MWL_GitHub_Theme_Updater' ) ) {
 
 	class MWL_GitHub_Theme_Updater {
 		const REPO_SLUG     = 'mataramweb/mwlaundry-theme';
-		const THEME_SLUG    = 'mw-laundry';
-		const TRANSIENT_KEY = 'mwl_github_latest_release';
-		const CACHE_TTL     = 6 * HOUR_IN_SECONDS;
+		const ASSET_PREFIX  = 'mw-laundry';
+		const TRANSIENT_KEY = 'mwl_github_latest_release_v2';
+		const CACHE_TTL     = 2 * HOUR_IN_SECONDS;
 
 		public static function init() {
 			add_filter( 'pre_set_site_transient_update_themes', array( __CLASS__, 'check_for_update' ) );
+			add_filter( 'site_transient_update_themes', array( __CLASS__, 'check_for_update' ) );
 			add_action( 'upgrader_process_complete', array( __CLASS__, 'purge_cache_after_upgrade' ), 10, 2 );
 			add_action( 'load-update-core.php', array( __CLASS__, 'maybe_force_refresh' ) );
 			add_action( 'load-themes.php', array( __CLASS__, 'maybe_force_refresh' ) );
@@ -31,6 +34,7 @@ if ( ! class_exists( 'MWL_GitHub_Theme_Updater' ) ) {
 		public static function maybe_force_refresh() {
 			if ( ! empty( $_GET['force-check'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 				delete_site_transient( self::TRANSIENT_KEY );
+				delete_site_transient( 'mwl_github_latest_release' );
 			}
 		}
 
@@ -43,20 +47,57 @@ if ( ! class_exists( 'MWL_GitHub_Theme_Updater' ) ) {
 		public static function purge_cache_after_upgrade( $upgrader, $options ) {
 			if ( isset( $options['action'], $options['type'] ) && 'update' === $options['action'] && 'theme' === $options['type'] ) {
 				delete_site_transient( self::TRANSIENT_KEY );
+				delete_site_transient( 'mwl_github_latest_release' );
 			}
 		}
 
 		/**
-		 * Fetch latest release metadata from GitHub Releases API (cached 6h).
+		 * Primary strategy (Zero API Rate-Limit): Follow HEAD/GET redirect on github.com/.../releases/latest
+		 * to read the exact latest tag from the Location header.
 		 *
 		 * @return array|null
 		 */
-		private static function get_latest_release() {
-			$cached = get_site_transient( self::TRANSIENT_KEY );
-			if ( is_array( $cached ) ) {
-				return ! empty( $cached['version'] ) ? $cached : null;
+		private static function fetch_via_redirect() {
+			$latest_url = 'https://github.com/' . self::REPO_SLUG . '/releases/latest';
+			$response   = wp_remote_head(
+				$latest_url,
+				array(
+					'timeout'     => 10,
+					'redirection' => 0,
+					'headers'     => array(
+						'User-Agent' => 'MW-Laundry-Theme/' . MWL_VERSION . '; ' . home_url( '/' ),
+					),
+				)
+			);
+
+			if ( is_wp_error( $response ) ) {
+				return null;
 			}
 
+			$code     = (int) wp_remote_retrieve_response_code( $response );
+			$location = (string) wp_remote_retrieve_header( $response, 'location' );
+
+			if ( $code >= 300 && $code < 400 && '' !== $location && preg_match( '#/releases/tag/([^/?\#]+)#i', $location, $m ) ) {
+				$tag     = trim( (string) $m[1] );
+				$version = ltrim( $tag, 'vV' );
+				if ( '' !== $version && preg_match( '/^\d+\.\d+/', $version ) ) {
+					return array(
+						'version' => $version,
+						'url'     => 'https://github.com/' . self::REPO_SLUG . '/releases/tag/' . rawurlencode( $tag ),
+						'package' => 'https://github.com/' . self::REPO_SLUG . '/releases/download/' . rawurlencode( $tag ) . '/' . self::ASSET_PREFIX . '-' . $version . '.zip',
+					);
+				}
+			}
+
+			return null;
+		}
+
+		/**
+		 * Secondary fallback: GitHub Releases REST API.
+		 *
+		 * @return array|null
+		 */
+		private static function fetch_via_api() {
 			$api_url  = 'https://api.github.com/repos/' . self::REPO_SLUG . '/releases/latest';
 			$response = wp_remote_get(
 				$api_url,
@@ -70,14 +111,11 @@ if ( ! class_exists( 'MWL_GitHub_Theme_Updater' ) ) {
 			);
 
 			if ( is_wp_error( $response ) || 200 !== (int) wp_remote_retrieve_response_code( $response ) ) {
-				// Short 15-min negative cache to avoid hammering GitHub API on transient network error.
-				set_site_transient( self::TRANSIENT_KEY, array(), 15 * MINUTE_IN_SECONDS );
 				return null;
 			}
 
 			$body = json_decode( wp_remote_retrieve_body( $response ), true );
 			if ( ! is_array( $body ) || empty( $body['tag_name'] ) ) {
-				set_site_transient( self::TRANSIENT_KEY, array(), 15 * MINUTE_IN_SECONDS );
 				return null;
 			}
 
@@ -96,15 +134,36 @@ if ( ! class_exists( 'MWL_GitHub_Theme_Updater' ) ) {
 			}
 
 			if ( '' === $version || '' === $package_url ) {
-				set_site_transient( self::TRANSIENT_KEY, array(), 15 * MINUTE_IN_SECONDS );
 				return null;
 			}
 
-			$data = array(
+			return array(
 				'version' => $version,
 				'url'     => ! empty( $body['html_url'] ) ? (string) $body['html_url'] : 'https://github.com/' . self::REPO_SLUG . '/releases',
 				'package' => $package_url,
 			);
+		}
+
+		/**
+		 * Fetch latest release metadata (cached 2h, zero shared-hosting rate-limit failures).
+		 *
+		 * @return array|null
+		 */
+		private static function get_latest_release() {
+			$cached = get_site_transient( self::TRANSIENT_KEY );
+			if ( is_array( $cached ) ) {
+				return ! empty( $cached['version'] ) ? $cached : null;
+			}
+
+			$data = self::fetch_via_redirect();
+			if ( ! $data ) {
+				$data = self::fetch_via_api();
+			}
+
+			if ( ! $data ) {
+				set_site_transient( self::TRANSIENT_KEY, array(), 10 * MINUTE_IN_SECONDS );
+				return null;
+			}
 
 			set_site_transient( self::TRANSIENT_KEY, $data, self::CACHE_TTL );
 			return $data;
@@ -117,13 +176,14 @@ if ( ! class_exists( 'MWL_GitHub_Theme_Updater' ) ) {
 		 * @return object
 		 */
 		public static function check_for_update( $transient ) {
-			if ( ! is_object( $transient ) || empty( $transient->checked ) ) {
+			if ( ! is_object( $transient ) ) {
 				return $transient;
 			}
 
-			$current_version = isset( $transient->checked[ self::THEME_SLUG ] )
-				? (string) $transient->checked[ self::THEME_SLUG ]
-				: MWL_VERSION;
+			$theme_slug      = get_template();
+			$current_version = ( ! empty( $transient->checked ) && isset( $transient->checked[ $theme_slug ] ) )
+				? (string) $transient->checked[ $theme_slug ]
+				: (string) MWL_VERSION;
 
 			$release = self::get_latest_release();
 			if ( ! $release || empty( $release['version'] ) || empty( $release['package'] ) ) {
@@ -131,16 +191,19 @@ if ( ! class_exists( 'MWL_GitHub_Theme_Updater' ) ) {
 			}
 
 			if ( version_compare( $release['version'], $current_version, '>' ) ) {
-				$transient->response[ self::THEME_SLUG ] = array(
-					'theme'        => self::THEME_SLUG,
+				if ( ! isset( $transient->response ) || ! is_array( $transient->response ) ) {
+					$transient->response = array();
+				}
+				$transient->response[ $theme_slug ] = array(
+					'theme'        => $theme_slug,
 					'new_version'  => $release['version'],
 					'url'          => $release['url'],
 					'package'      => $release['package'],
 					'requires'     => '6.2',
 					'requires_php' => '8.1',
 				);
-			} else {
-				unset( $transient->response[ self::THEME_SLUG ] );
+			} elseif ( isset( $transient->response[ $theme_slug ] ) ) {
+				unset( $transient->response[ $theme_slug ] );
 			}
 
 			return $transient;
