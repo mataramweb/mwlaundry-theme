@@ -1686,6 +1686,10 @@ body:not(.mwl-has-hero) .mwl-main {
   box-shadow: 0 14px 32px rgba(11, 19, 43, 0.08);
 }
 
+.mwl-mj-compare-shot--full {
+  margin-top: 0;
+}
+
 .mwl-mj-compare-shot img {
   display: block;
   width: 100%;
@@ -2533,7 +2537,11 @@ body.admin-bar .mwl-header {
   contain-intrinsic-size: auto !important;
 }
 
-.elementor .mwl-mj-compare-shot img {
+.elementor .mwl-mj-compare-shot--full {
+  margin-top: 0;
+}
+
+.mwl-mj-compare-shot img {
   width: 100% !important;
   height: auto !important;
   display: block !important;

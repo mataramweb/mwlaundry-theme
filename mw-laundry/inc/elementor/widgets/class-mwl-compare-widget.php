@@ -44,41 +44,55 @@ class MWL_Elementor_Compare_Widget extends \Elementor\Widget_Base {
 		);
 
 		$this->add_control(
+			'show_left_text',
+			array(
+				'label'        => __( 'Tampilkan Teks Judul Manual di Atas Banner', 'mw-laundry' ),
+				'type'         => \Elementor\Controls_Manager::SWITCHER,
+				'return_value' => 'yes',
+				'default'      => 'no',
+			)
+		);
+
+		$this->add_control(
 			'eyebrow',
 			array(
-				'label'   => __( 'Label Atas', 'mw-laundry' ),
-				'type'    => \Elementor\Controls_Manager::TEXT,
-				'default' => mwl_text( 'compare_eyebrow' ),
+				'label'     => __( 'Label Atas', 'mw-laundry' ),
+				'type'      => \Elementor\Controls_Manager::TEXT,
+				'default'   => mwl_text( 'compare_eyebrow' ),
+				'condition' => array( 'show_left_text' => 'yes' ),
 			)
 		);
 
 		$this->add_control(
 			'title',
 			array(
-				'label'   => __( 'Judul Bagian', 'mw-laundry' ),
-				'type'    => \Elementor\Controls_Manager::TEXTAREA,
-				'rows'    => 2,
-				'default' => mwl_text( 'compare_title' ),
+				'label'     => __( 'Judul Bagian', 'mw-laundry' ),
+				'type'      => \Elementor\Controls_Manager::TEXTAREA,
+				'rows'      => 2,
+				'default'   => mwl_text( 'compare_title' ),
+				'condition' => array( 'show_left_text' => 'yes' ),
 			)
 		);
 
 		$this->add_control(
 			'title_tag',
 			array(
-				'label'   => __( 'Tag HTML Judul', 'mw-laundry' ),
-				'type'    => \Elementor\Controls_Manager::SELECT,
-				'default' => 'h2',
-				'options' => array( 'h2' => 'H2', 'h3' => 'H3', 'div' => 'div' ),
+				'label'     => __( 'Tag HTML Judul', 'mw-laundry' ),
+				'type'      => \Elementor\Controls_Manager::SELECT,
+				'default'   => 'h2',
+				'options'   => array( 'h2' => 'H2', 'h3' => 'H3', 'div' => 'div' ),
+				'condition' => array( 'show_left_text' => 'yes' ),
 			)
 		);
 
 		$this->add_control(
 			'subtitle',
 			array(
-				'label'   => __( 'Subjudul / Penjelasan', 'mw-laundry' ),
-				'type'    => \Elementor\Controls_Manager::TEXTAREA,
-				'rows'    => 3,
-				'default' => __( 'Dibangun khusus mengikuti alur kerja outlet laundry Indonesia — bukan kasir toko kelontong yang dipaksakan.', 'mw-laundry' ),
+				'label'     => __( 'Subjudul / Penjelasan', 'mw-laundry' ),
+				'type'      => \Elementor\Controls_Manager::TEXTAREA,
+				'rows'      => 3,
+				'default'   => __( 'Dibangun khusus mengikuti alur kerja outlet laundry Indonesia — bukan kasir toko kelontong yang dipaksakan.', 'mw-laundry' ),
+				'condition' => array( 'show_left_text' => 'yes' ),
 			)
 		);
 
@@ -387,17 +401,20 @@ class MWL_Elementor_Compare_Widget extends \Elementor\Widget_Base {
 		$this->add_render_attribute( 'eyebrow', 'class', 'mwl-eyebrow' );
 		$this->add_render_attribute( 'title', 'class', 'mwl-section-title' );
 		$this->add_render_attribute( 'subtitle', 'class', 'mwl-section-subtitle' );
+		$show_left_text = ( $s['show_left_text'] ?? 'no' ) === 'yes';
 		?>
 		<section id="<?php echo esc_attr( $sec_id ); ?>" class="mwl-section mwl-compare-section">
 			<div class="mwl-container">
 				<div class="mwl-mj-compare-grid">
 					<div class="mwl-mj-compare-left">
-						<span <?php $this->print_render_attribute_string( 'eyebrow' ); ?>><?php echo esc_html( $s['eyebrow'] ); ?></span>
-						<<?php echo esc_attr( $tag ); ?> <?php $this->print_render_attribute_string( 'title' ); ?>><?php echo esc_html( $s['title'] ); ?></<?php echo esc_attr( $tag ); ?>>
-						<p <?php $this->print_render_attribute_string( 'subtitle' ); ?>><?php echo esc_html( $s['subtitle'] ?? '' ); ?></p>
+						<?php if ( $show_left_text ) : ?>
+							<span <?php $this->print_render_attribute_string( 'eyebrow' ); ?>><?php echo esc_html( $s['eyebrow'] ); ?></span>
+							<<?php echo esc_attr( $tag ); ?> <?php $this->print_render_attribute_string( 'title' ); ?>><?php echo esc_html( $s['title'] ); ?></<?php echo esc_attr( $tag ); ?>>
+							<p <?php $this->print_render_attribute_string( 'subtitle' ); ?>><?php echo esc_html( $s['subtitle'] ?? '' ); ?></p>
+						<?php endif; ?>
 						<?php if ( '' !== $img_url ) : ?>
-							<div class="mwl-mj-compare-shot">
-								<img src="<?php echo esc_url( $img_url ); ?>" alt="<?php echo esc_attr( $s['title'] ); ?>" width="960" height="894" loading="lazy" decoding="async" />
+							<div class="mwl-mj-compare-shot<?php echo ! $show_left_text ? ' mwl-mj-compare-shot--full' : ''; ?>">
+								<img src="<?php echo esc_url( $img_url ); ?>" alt="<?php echo esc_attr( $s['title'] ?: 'Perbandingan Kasir MW Laundry POS' ); ?>" width="1080" height="1350" loading="lazy" decoding="async" />
 							</div>
 						<?php endif; ?>
 					</div>
