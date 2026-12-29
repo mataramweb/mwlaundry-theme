@@ -335,6 +335,55 @@ class MWL_Elementor_WIP_Widget extends \Elementor\Widget_Base {
 							</figure>
 						</div>
 					</div>
+
+					<!-- Mobile Native Swipeable Slide Carousel (<= 768px) -->
+					<div class="mwl-wip-mobile-wrap" data-mwl-wip-carousel>
+						<div class="mwl-wip-carousel-track" data-wip-track>
+							<?php foreach ( $js_stages as $idx => $st ) : ?>
+								<article class="mwl-wip-slide" data-wip-slide="<?php echo esc_attr( (string) $idx ); ?>">
+									<figure class="mwl-wip-slide-media">
+										<img
+											src="<?php echo esc_url( $st['img'] ); ?>"
+											alt="<?php echo esc_attr( $st['badge'] . ' — ' . $st['heading'] ); ?>"
+											width="800"
+											height="600"
+											loading="lazy"
+											decoding="async"
+										/>
+										<span class="mwl-wip-slide-step mwl-num"><?php echo esc_html( $st['num'] . ' / ' . sprintf( '%02d', count( $js_stages ) ) ); ?></span>
+									</figure>
+									<div class="mwl-wip-slide-body">
+										<span class="mwl-badge mwl-badge-aqua"><?php echo esc_html( $st['badge'] ); ?></span>
+										<h3><?php echo esc_html( $st['heading'] ); ?></h3>
+										<p><?php echo esc_html( $st['desc'] ); ?></p>
+										<div class="mwl-wip-ticket mwl-wip-ticket--compact">
+											<div class="mwl-wip-ticket-row">
+												<span><?php esc_html_e( 'Status', 'mw-laundry' ); ?></span>
+												<strong><?php echo esc_html( $st['status'] ); ?></strong>
+											</div>
+											<div class="mwl-wip-ticket-row">
+												<span><?php esc_html_e( 'Lokasi / Aksi', 'mw-laundry' ); ?></span>
+												<strong class="mwl-num"><?php echo esc_html( $st['rack'] ); ?></strong>
+											</div>
+										</div>
+									</div>
+								</article>
+							<?php endforeach; ?>
+						</div>
+						<div class="mwl-wip-carousel-controls">
+							<div class="mwl-wip-dots" role="tablist" aria-label="<?php esc_attr_e( 'Navigasi slide tahapan produksi', 'mw-laundry' ); ?>">
+								<?php foreach ( $js_stages as $idx => $st ) : ?>
+									<button
+										type="button"
+										class="mwl-wip-dot<?php echo 0 === $idx ? ' is-active' : ''; ?>"
+										data-wip-dot="<?php echo esc_attr( (string) $idx ); ?>"
+										aria-label="<?php echo esc_attr( 'Tahap ' . ( $idx + 1 ) . ': ' . $st['tab'] ); ?>"
+									></button>
+								<?php endforeach; ?>
+							</div>
+							<span class="mwl-wip-swipe-hint"><?php esc_html_e( 'Geser kartu →', 'mw-laundry' ); ?></span>
+						</div>
+					</div>
 				</div>
 			</div>
 		</section>

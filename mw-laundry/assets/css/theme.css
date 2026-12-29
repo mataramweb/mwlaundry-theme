@@ -2328,12 +2328,264 @@ body:not(.mwl-has-hero) .mwl-main {
    TABLET & HANDPHONE HARDWARE MOCKUPS + ADMIN BAR & FOOTER POLISH (v1.2.0)
    ========================================================================== */
 
+/* Mobile WIP Swipeable Slide Carousel (hidden on desktop, active <= 768px) */
+.mwl-wip-mobile-wrap {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .mwl-wip-box {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+  .mwl-wip-box .mwl-wip-tabs,
+  .mwl-wip-box .mwl-wip-panel {
+    display: none !important;
+  }
+  .mwl-wip-mobile-wrap {
+    display: block;
+    width: 100%;
+  }
+  .mwl-wip-carousel-track {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 4px;
+    -webkit-overflow-scrolling: touch;
+    padding: 4px 4px 12px;
+    scrollbar-width: none;
+  }
+  .mwl-wip-carousel-track::-webkit-scrollbar {
+    display: none;
+  }
+  .mwl-wip-slide {
+    flex: 0 0 86%;
+    scroll-snap-align: start;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(11, 19, 43, 0.06);
+    display: flex;
+    flex-direction: column;
+  }
+  .mwl-wip-slide-media {
+    position: relative;
+    margin: 0;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background: #F0F9FF;
+    overflow: hidden;
+  }
+  .mwl-wip-slide-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .mwl-wip-slide-step {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(11, 19, 43, 0.78);
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    backdrop-filter: blur(4px);
+  }
+  .mwl-wip-slide-body {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+  }
+  .mwl-wip-slide-body h3 {
+    margin: 2px 0 0;
+    font-size: 17px;
+    line-height: 1.28;
+    color: #0B132B;
+  }
+  .mwl-wip-slide-body p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #475569;
+  }
+  .mwl-wip-ticket--compact {
+    margin-top: auto;
+    padding: 10px 12px;
+    border-radius: 12px;
+  }
+  .mwl-wip-carousel-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 6px 0;
+  }
+  .mwl-wip-dots {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .mwl-wip-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    border: none;
+    padding: 0;
+    background: #CBD5E1;
+    cursor: pointer;
+    transition: width 0.2s ease, background 0.2s ease;
+  }
+  .mwl-wip-dot.is-active {
+    width: 24px;
+    background: #0284C7;
+  }
+  .mwl-wip-swipe-hint {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #0284C7;
+  }
+}
+
 body.admin-bar .mwl-header {
   top: 32px;
 }
 
 @media (max-width: 782px) {
-  body.admin-bar .mwl-header {
+  /* Mobile WIP Swipeable Slide Carousel (hidden on desktop, active <= 768px) */
+.mwl-wip-mobile-wrap {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .mwl-wip-box {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+  .mwl-wip-box .mwl-wip-tabs,
+  .mwl-wip-box .mwl-wip-panel {
+    display: none !important;
+  }
+  .mwl-wip-mobile-wrap {
+    display: block;
+    width: 100%;
+  }
+  .mwl-wip-carousel-track {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 4px;
+    -webkit-overflow-scrolling: touch;
+    padding: 4px 4px 12px;
+    scrollbar-width: none;
+  }
+  .mwl-wip-carousel-track::-webkit-scrollbar {
+    display: none;
+  }
+  .mwl-wip-slide {
+    flex: 0 0 86%;
+    scroll-snap-align: start;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(11, 19, 43, 0.06);
+    display: flex;
+    flex-direction: column;
+  }
+  .mwl-wip-slide-media {
+    position: relative;
+    margin: 0;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background: #F0F9FF;
+    overflow: hidden;
+  }
+  .mwl-wip-slide-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .mwl-wip-slide-step {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(11, 19, 43, 0.78);
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    backdrop-filter: blur(4px);
+  }
+  .mwl-wip-slide-body {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+  }
+  .mwl-wip-slide-body h3 {
+    margin: 2px 0 0;
+    font-size: 17px;
+    line-height: 1.28;
+    color: #0B132B;
+  }
+  .mwl-wip-slide-body p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #475569;
+  }
+  .mwl-wip-ticket--compact {
+    margin-top: auto;
+    padding: 10px 12px;
+    border-radius: 12px;
+  }
+  .mwl-wip-carousel-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 6px 0;
+  }
+  .mwl-wip-dots {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .mwl-wip-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    border: none;
+    padding: 0;
+    background: #CBD5E1;
+    cursor: pointer;
+    transition: width 0.2s ease, background 0.2s ease;
+  }
+  .mwl-wip-dot.is-active {
+    width: 24px;
+    background: #0284C7;
+  }
+  .mwl-wip-swipe-hint {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #0284C7;
+  }
+}
+
+body.admin-bar .mwl-header {
     top: 46px;
   }
 }

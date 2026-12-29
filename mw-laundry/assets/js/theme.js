@@ -207,6 +207,52 @@
           }
         });
       });
+
+      // Mobile Swipeable Slide Carousel sync (dots <-> scroll-snap slides)
+      var carouselWrap = wipRoot.querySelector('[data-mwl-wip-carousel]');
+      if (carouselWrap) {
+        var track = carouselWrap.querySelector('[data-wip-track]');
+        var slides = carouselWrap.querySelectorAll('[data-wip-slide]');
+        var dots = carouselWrap.querySelectorAll('[data-wip-dot]');
+
+        var setActiveDot = function (activeIdx) {
+          dots.forEach(function (d, i) {
+            d.classList.toggle('is-active', i === activeIdx);
+          });
+        };
+
+        dots.forEach(function (dot) {
+          dot.addEventListener('click', function () {
+            var idx = parseInt(dot.getAttribute('data-wip-dot'), 10);
+            var target = slides[idx];
+            if (target && track) {
+              track.scrollTo({ left: target.offsetLeft - 4, behavior: 'smooth' });
+              setActiveDot(idx);
+            }
+          });
+        });
+
+        if (track && slides.length > 0) {
+          var scrollTimer = null;
+          track.addEventListener('scroll', function () {
+            if (scrollTimer) clearTimeout(scrollTimer);
+            scrollTimer = setTimeout(function () {
+              var center = track.scrollLeft + track.clientWidth / 2;
+              var bestIdx = 0;
+              var bestDist = Infinity;
+              slides.forEach(function (sl, i) {
+                var slCenter = sl.offsetLeft + sl.offsetWidth / 2;
+                var dist = Math.abs(slCenter - center);
+                if (dist < bestDist) {
+                  bestDist = dist;
+                  bestIdx = i;
+                }
+              });
+              setActiveDot(bestIdx);
+            }, 50);
+          }, { passive: true });
+        }
+      }
     });
 
     // 2. Interactive ALL-IN-ONE Pricing Calculator (Dynamic Elementor Rates + Native Fallback)
