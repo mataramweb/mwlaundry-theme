@@ -9,6 +9,7 @@ defined( 'ABSPATH' ) || exit;
 
 $wa_num          = get_theme_mod( 'mwl_whatsapp_number', '081936790008' );
 $demo_url        = get_theme_mod( 'mwl_demo_url', 'https://app.mwlaundry.id' );
+$demo_tab_url    = add_query_arg( 'tab', 'demo', '' !== $demo_url ? $demo_url : 'https://app.mwlaundry.id' );
 $is_hero         = is_front_page();
 $is_mwl_logged_in = isset( $_COOKIE['mwl_logged_in'] ) && '1' === (string) $_COOKIE['mwl_logged_in'];
 ?>
@@ -95,7 +96,7 @@ $is_mwl_logged_in = isset( $_COOKIE['mwl_logged_in'] ) && '1' === (string) $_COO
 						<span><?php esc_html_e( 'Kunjungi Dashboard', 'mw-laundry' ); ?></span>
 					</a>
 				<?php endif; ?>
-				<a href="<?php echo esc_url( mwl_whatsapp_url( '', 'Halo, saya ingin coba demo gratis MW Laundry POS.' ) ); ?>" target="_blank" rel="noopener noreferrer" class="mwl-btn mwl-btn-header-cta mwl-btn-sm" data-mwl-guest-only<?php echo $is_mwl_logged_in ? ' hidden' : ''; ?>>
+				<a href="<?php echo esc_url( $demo_tab_url ); ?>" class="mwl-btn mwl-btn-header-cta mwl-btn-sm" data-mwl-guest-only<?php echo $is_mwl_logged_in ? ' hidden' : ''; ?>>
 					<?php echo esc_html( mwl_text( 'header_cta_label', __( 'Coba Gratis', 'mw-laundry' ) ) ); ?>
 				</a>
 				<button type="button" class="mwl-menu-toggle" aria-expanded="false" aria-controls="mwl-mobile-drawer" aria-label="<?php esc_attr_e( 'Buka Menu', 'mw-laundry' ); ?>">
@@ -140,7 +141,7 @@ $is_mwl_logged_in = isset( $_COOKIE['mwl_logged_in'] ) && '1' === (string) $_COO
 						<span><?php esc_html_e( 'Kunjungi Dashboard', 'mw-laundry' ); ?></span>
 					</a>
 				<?php endif; ?>
-				<a href="<?php echo esc_url( mwl_whatsapp_url( '', 'Halo, saya ingin coba demo gratis MW Laundry POS.' ) ); ?>" target="_blank" rel="noopener noreferrer" class="mwl-btn mwl-btn-primary mwl-btn-block" data-mwl-guest-only<?php echo $is_mwl_logged_in ? ' hidden' : ''; ?>>
+				<a href="<?php echo esc_url( $demo_tab_url ); ?>" class="mwl-btn mwl-btn-primary mwl-btn-block" data-mwl-guest-only<?php echo $is_mwl_logged_in ? ' hidden' : ''; ?>>
 					<?php echo esc_html( mwl_text( 'header_cta_label', __( 'Coba Gratis', 'mw-laundry' ) ) ); ?>
 				</a>
 			</div>
