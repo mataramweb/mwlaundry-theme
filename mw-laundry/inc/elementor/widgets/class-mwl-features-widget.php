@@ -423,6 +423,54 @@ class MWL_Elementor_Features_Widget extends \Elementor\Widget_Base {
 								</div>
 							</div>
 						</div>
+
+						<!-- Mobile-Only Swipeable Phone Mockup Carousel (<= 768px) -->
+						<div class="mwl-sc-mobile-wrap" data-mwl-sc-carousel>
+							<?php if ( ! empty( $s['showcase_badge'] ) ) : ?>
+								<div class="mwl-sc-mobile-top">
+									<span class="mwl-badge mwl-badge-primary"><?php echo esc_html( $s['showcase_badge'] ); ?></span>
+								</div>
+							<?php endif; ?>
+							<div class="mwl-sc-carousel-track" data-sc-track>
+								<?php foreach ( $sc_json as $idx => $scr ) : ?>
+									<article class="mwl-sc-slide" data-sc-slide="<?php echo esc_attr( (string) $idx ); ?>">
+										<div class="mwl-sc-slide-head">
+											<span class="mwl-sc-slide-pill"><?php echo esc_html( $scr['tab_label'] ); ?></span>
+											<h3><?php echo esc_html( $scr['title'] ); ?></h3>
+											<p><?php echo esc_html( $scr['desc'] ); ?></p>
+										</div>
+										<div class="mwl-sc-slide-phone">
+											<div class="mwl-phone-frame mwl-phone-frame--slide">
+												<span class="mwl-phone-notch" aria-hidden="true"></span>
+												<div class="mwl-device-screen">
+													<img
+														src="<?php echo esc_url( $scr['hp_url'] ); ?>"
+														alt="<?php echo esc_attr( $scr['title'] ); ?>"
+														width="420"
+														height="933"
+														loading="lazy"
+														decoding="async"
+													/>
+												</div>
+											</div>
+										</div>
+									</article>
+								<?php endforeach; ?>
+							</div>
+							<div class="mwl-wip-carousel-controls">
+								<div class="mwl-wip-dots" role="tablist" aria-label="<?php esc_attr_e( 'Navigasi slide tampilan aplikasi', 'mw-laundry' ); ?>">
+									<?php foreach ( $sc_json as $idx => $scr ) : ?>
+										<button
+											type="button"
+											class="mwl-wip-dot<?php echo 0 === $idx ? ' is-active' : ''; ?>"
+											data-sc-dot="<?php echo esc_attr( (string) $idx ); ?>"
+											aria-label="<?php echo esc_attr( $scr['tab_label'] ); ?>"
+										></button>
+									<?php endforeach; ?>
+								</div>
+								<span class="mwl-wip-swipe-hint"><?php esc_html_e( 'Geser layar →', 'mw-laundry' ); ?></span>
+							</div>
+						</div>
 					</div>
 				<?php endif; ?>
 			</div>
