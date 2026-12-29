@@ -2115,7 +2115,7 @@ body:not(.mwl-has-hero) .mwl-main {
   height: 416px;
   object-fit: contain;
   object-position: bottom center;
-  filter: drop-shadow(0 16px 28px rgba(11, 19, 43, 0.3));
+  filter: drop-shadow(0 8px 16px rgba(11, 19, 43, 0.10));
 }
 
 @media (max-width: 1024px) {
@@ -2178,6 +2178,7 @@ body:not(.mwl-has-hero) .mwl-main {
     height: 270px;
     object-fit: contain;
     object-position: top center;
+    filter: none;
     -webkit-mask-image: linear-gradient(to bottom, #000 76%, transparent 98%);
     mask-image: linear-gradient(to bottom, #000 76%, transparent 98%);
   }
