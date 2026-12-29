@@ -182,7 +182,7 @@ class MWL_Elementor_CTA_Widget extends \Elementor\Widget_Base {
 			array(
 				'label'   => __( 'Badge Atas', 'mw-laundry' ),
 				'type'    => \Elementor\Controls_Manager::TEXT,
-				'default' => __( 'Mulai Sekarang', 'mw-laundry' ),
+				'default' => __( 'Gratis Migrasi Data', 'mw-laundry' ),
 			)
 		);
 
@@ -192,7 +192,7 @@ class MWL_Elementor_CTA_Widget extends \Elementor\Widget_Base {
 				'label'   => __( 'Judul CTA', 'mw-laundry' ),
 				'type'    => \Elementor\Controls_Manager::TEXTAREA,
 				'rows'    => 2,
-				'default' => mwl_text( 'cta_banner_title' ),
+				'default' => __( 'Mau Pindah dari Aplikasi Lama? Gratis Migrasi Data Outlet Anda!', 'mw-laundry' ),
 			)
 		);
 
@@ -212,7 +212,7 @@ class MWL_Elementor_CTA_Widget extends \Elementor\Widget_Base {
 				'label'   => __( 'Deskripsi', 'mw-laundry' ),
 				'type'    => \Elementor\Controls_Manager::TEXTAREA,
 				'rows'    => 2,
-				'default' => mwl_text( 'cta_banner_desc' ),
+				'default' => __( 'Tim kami bantu pindahkan ribuan data pelanggan, saldo deposit, & daftar layanan dari aplikasi lama (Majoo, Smartlink, Excel, dll.) sampai siap pakai — 100% gratis tanpa ribet.', 'mw-laundry' ),
 			)
 		);
 
@@ -221,7 +221,7 @@ class MWL_Elementor_CTA_Widget extends \Elementor\Widget_Base {
 			array(
 				'label'   => __( 'Teks Tombol Utama (WA)', 'mw-laundry' ),
 				'type'    => \Elementor\Controls_Manager::TEXT,
-				'default' => mwl_text( 'cta_banner_btn' ),
+				'default' => __( 'Konsultasi Gratis', 'mw-laundry' ),
 			)
 		);
 
@@ -231,9 +231,19 @@ class MWL_Elementor_CTA_Widget extends \Elementor\Widget_Base {
 				'label'   => __( 'Link Tombol Utama', 'mw-laundry' ),
 				'type'    => \Elementor\Controls_Manager::URL,
 				'default' => array(
-					'url'         => mwl_whatsapp_url( '', 'Halo, saya siap jadwalkan demo MW Laundry POS.' ),
+					'url'         => mwl_whatsapp_url( '', 'Halo tim MW Laundry, saya ingin konsultasi pindah aplikasi & gratis migrasi data outlet saya.' ),
 					'is_external' => true,
 				),
+			)
+		);
+
+		$this->add_control(
+			'show_mascot',
+			array(
+				'label'        => __( 'Tampilkan Karakter Azizah di Kanan', 'mw-laundry' ),
+				'type'         => \Elementor\Controls_Manager::SWITCHER,
+				'return_value' => 'yes',
+				'default'      => 'yes',
 			)
 		);
 
@@ -277,13 +287,33 @@ class MWL_Elementor_CTA_Widget extends \Elementor\Widget_Base {
 		$s        = $this->get_settings_for_display();
 		$allowed  = array( 'h2', 'h3', 'div' );
 		$tag      = in_array( $s['title_tag'] ?? 'h2', $allowed, true ) ? $s['title_tag'] : 'h2';
-		$btn_url  = ! empty( $s['btn_url']['url'] ) ? $s['btn_url']['url'] : mwl_whatsapp_url( '', 'Halo, saya siap jadwalkan demo MW Laundry POS.' );
-		$btn_lbl  = ! empty( $s['btn_label'] ) ? trim( (string) $s['btn_label'] ) : __( 'Chat Sekarang', 'mw-laundry' );
-		if ( 'Chat WhatsApp Sekarang' === $btn_lbl ) {
-			$btn_lbl = __( 'Chat Sekarang', 'mw-laundry' );
+
+		$badge_txt = isset( $s['badge_text'] ) ? trim( (string) $s['badge_text'] ) : '';
+		if ( '' === $badge_txt || 'Mulai Sekarang' === $badge_txt ) {
+			$badge_txt = __( 'Gratis Migrasi Data', 'mw-laundry' );
 		}
-		$demo_url = ! empty( $s['demo_btn_url']['url'] ) ? $s['demo_btn_url']['url'] : get_theme_mod( 'mwl_demo_url', 'https://app.mwlaundry.id' );
-		$demo_lbl = ! empty( $s['demo_btn_label'] ) ? $s['demo_btn_label'] : __( 'Buka Portal Demo', 'mw-laundry' );
+
+		$title_txt = isset( $s['title'] ) ? trim( (string) $s['title'] ) : '';
+		if ( '' === $title_txt || 'Siap Rapikan Operasional Laundry Anda Minggu Ini?' === $title_txt ) {
+			$title_txt = __( 'Mau Pindah dari Aplikasi Lama? Gratis Migrasi Data Outlet Anda!', 'mw-laundry' );
+		}
+
+		$desc_txt = isset( $s['desc'] ) ? trim( (string) $s['desc'] ) : '';
+		if ( '' === $desc_txt || str_starts_with( $desc_txt, 'Jadwalkan demo singkat 15 menit' ) ) {
+			$desc_txt = __( 'Tim kami bantu pindahkan ribuan data pelanggan, saldo deposit, & daftar layanan dari aplikasi lama (Majoo, Smartlink, Excel, dll.) sampai siap pakai — 100% gratis tanpa ribet.', 'mw-laundry' );
+		}
+
+		$btn_url = ! empty( $s['btn_url']['url'] ) ? $s['btn_url']['url'] : mwl_whatsapp_url( '', 'Halo tim MW Laundry, saya ingin konsultasi pindah aplikasi & gratis migrasi data outlet saya.' );
+		$btn_lbl = ! empty( $s['btn_label'] ) ? trim( (string) $s['btn_label'] ) : __( 'Konsultasi Gratis', 'mw-laundry' );
+		if ( in_array( $btn_lbl, array( 'Chat WhatsApp Sekarang', 'Chat Sekarang' ), true ) ) {
+			$btn_lbl = __( 'Konsultasi Gratis', 'mw-laundry' );
+			$btn_url = mwl_whatsapp_url( '', 'Halo tim MW Laundry, saya ingin konsultasi pindah aplikasi & gratis migrasi data outlet saya.' );
+		}
+
+		$demo_url    = ! empty( $s['demo_btn_url']['url'] ) ? $s['demo_btn_url']['url'] : get_theme_mod( 'mwl_demo_url', 'https://app.mwlaundry.id' );
+		$demo_lbl    = ! empty( $s['demo_btn_label'] ) ? $s['demo_btn_label'] : __( 'Buka Portal Demo', 'mw-laundry' );
+		$show_mascot = ( $s['show_mascot'] ?? 'yes' ) === 'yes';
+		$mascot_url  = MWL_URI . '/assets/images/azizah-cta.webp';
 
 		$this->add_inline_editing_attributes( 'badge_text', 'none' );
 		$this->add_inline_editing_attributes( 'title', 'none' );
@@ -295,25 +325,39 @@ class MWL_Elementor_CTA_Widget extends \Elementor\Widget_Base {
 		?>
 		<section class="mwl-cta-bridge-section">
 			<div class="mwl-container">
-				<div class="mwl-cta-banner mwl-cta-banner--bridge">
-					<div class="mwl-cta-copy">
-						<?php if ( ! empty( $s['badge_text'] ) ) : ?>
-							<span <?php $this->print_render_attribute_string( 'badge_text' ); ?>><?php echo esc_html( $s['badge_text'] ); ?></span>
-						<?php endif; ?>
-						<<?php echo esc_attr( $tag ); ?> <?php $this->print_render_attribute_string( 'title' ); ?>><?php echo esc_html( $s['title'] ); ?></<?php echo esc_attr( $tag ); ?>>
-						<p <?php $this->print_render_attribute_string( 'desc' ); ?>><?php echo esc_html( $s['desc'] ); ?></p>
-					</div>
-					<div class="mwl-cta-action">
-						<a href="<?php echo esc_url( $btn_url ); ?>" target="_blank" rel="noopener noreferrer" class="mwl-btn mwl-btn-accent">
-							<?php echo mwl_svg_icon( 'message', 'mwl-icon-sm' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-							<span <?php $this->print_render_attribute_string( 'btn_label' ); ?>><?php echo esc_html( $btn_lbl ); ?></span>
-						</a>
-						<?php if ( ( $s['show_demo_btn'] ?? 'yes' ) === 'yes' && '' !== $demo_url ) : ?>
-							<a href="<?php echo esc_url( $demo_url ); ?>" target="_blank" rel="noopener noreferrer" class="mwl-btn mwl-btn-hero-glass">
-								<span <?php $this->print_render_attribute_string( 'demo_btn_label' ); ?>><?php echo esc_html( $demo_lbl ); ?></span>
+				<div class="mwl-cta-banner mwl-cta-banner--bridge<?php echo $show_mascot ? ' mwl-cta-banner--has-mascot' : ''; ?>">
+					<div class="mwl-cta-main">
+						<div class="mwl-cta-copy">
+							<?php if ( '' !== $badge_txt ) : ?>
+								<span <?php $this->print_render_attribute_string( 'badge_text' ); ?>><?php echo esc_html( $badge_txt ); ?></span>
+							<?php endif; ?>
+							<<?php echo esc_attr( $tag ); ?> <?php $this->print_render_attribute_string( 'title' ); ?>><?php echo esc_html( $title_txt ); ?></<?php echo esc_attr( $tag ); ?>>
+							<p <?php $this->print_render_attribute_string( 'desc' ); ?>><?php echo esc_html( $desc_txt ); ?></p>
+						</div>
+						<div class="mwl-cta-action">
+							<a href="<?php echo esc_url( $btn_url ); ?>" target="_blank" rel="noopener noreferrer" class="mwl-btn mwl-btn-accent">
+								<?php echo mwl_svg_icon( 'message', 'mwl-icon-sm' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+								<span <?php $this->print_render_attribute_string( 'btn_label' ); ?>><?php echo esc_html( $btn_lbl ); ?></span>
 							</a>
-						<?php endif; ?>
+							<?php if ( ( $s['show_demo_btn'] ?? 'yes' ) === 'yes' && '' !== $demo_url ) : ?>
+								<a href="<?php echo esc_url( $demo_url ); ?>" target="_blank" rel="noopener noreferrer" class="mwl-btn mwl-btn-hero-glass">
+									<span <?php $this->print_render_attribute_string( 'demo_btn_label' ); ?>><?php echo esc_html( $demo_lbl ); ?></span>
+								</a>
+							<?php endif; ?>
+						</div>
 					</div>
+					<?php if ( $show_mascot ) : ?>
+						<div class="mwl-cta-mascot" aria-hidden="true">
+							<img
+								src="<?php echo esc_url( $mascot_url ); ?>"
+								alt="<?php esc_attr_e( 'Azizah — Brand Ambassador MW Laundry POS', 'mw-laundry' ); ?>"
+								width="420"
+								height="580"
+								loading="lazy"
+								decoding="async"
+							/>
+						</div>
+					<?php endif; ?>
 				</div>
 			</div>
 		</section>

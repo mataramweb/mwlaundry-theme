@@ -2053,15 +2053,112 @@ body:not(.mwl-has-hero) .mwl-main {
 /* Overlapping Pre-Footer Bridge CTA */
 .mwl-cta-bridge-section {
   position: relative;
-  z-index: 5;
-  padding-top: 32px;
+  z-index: 6;
+  padding-top: 132px;
   margin-bottom: -76px;
 }
 
 .mwl-cta-banner--bridge {
+  position: relative;
   border-radius: 24px;
   padding: 44px 40px;
   box-shadow: 0 24px 48px rgba(2, 132, 199, 0.22);
+  overflow: visible;
+}
+
+.mwl-cta-banner--has-mascot {
+  display: block;
+  padding: 40px 360px 40px 44px;
+  min-height: 292px;
+}
+
+.mwl-cta-main {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  max-width: 630px;
+}
+
+.mwl-cta-main .mwl-cta-copy h2 {
+  margin-top: 10px;
+  line-height: 1.24;
+}
+
+.mwl-cta-main .mwl-cta-action {
+  justify-content: flex-start;
+}
+
+.mwl-cta-main .mwl-cta-action .mwl-btn {
+  flex: 0 1 auto;
+}
+
+/* Out-of-frame Azizah pop-out (~30% above top edge of CTA card) */
+.mwl-cta-mascot {
+  position: absolute;
+  right: 28px;
+  bottom: 0;
+  z-index: 4;
+  width: 310px;
+  pointer-events: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.mwl-cta-mascot img {
+  display: block;
+  width: auto;
+  max-width: 310px;
+  height: 416px;
+  object-fit: contain;
+  object-position: bottom center;
+  filter: drop-shadow(0 16px 28px rgba(11, 19, 43, 0.3));
+}
+
+@media (max-width: 1024px) {
+  .mwl-cta-bridge-section {
+    padding-top: 104px;
+  }
+  .mwl-cta-banner--has-mascot {
+    padding: 36px 270px 36px 32px;
+    min-height: 264px;
+  }
+  .mwl-cta-mascot {
+    right: 14px;
+    width: 248px;
+  }
+  .mwl-cta-mascot img {
+    max-width: 248px;
+    height: 356px;
+  }
+}
+
+@media (max-width: 900px) {
+  .mwl-cta-bridge-section {
+    padding-top: 32px;
+  }
+  .mwl-cta-banner--has-mascot {
+    padding: 28px 22px 0;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .mwl-cta-main {
+    max-width: none;
+  }
+  .mwl-cta-mascot {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: 100%;
+    margin-top: 20px;
+  }
+  .mwl-cta-mascot img {
+    max-width: 220px;
+    max-height: 260px;
+  }
 }
 
 .mwl-footer {
