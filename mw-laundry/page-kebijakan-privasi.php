@@ -16,7 +16,7 @@ get_header();
 $wa_num        = get_theme_mod( 'mwl_whatsapp_number', '081936790008' );
 $support_email = 'mataramweb@gmail.com';
 $site_url      = home_url( '/' );
-$last_updated  = '28 Desember 2026';
+$last_updated  = '29 Desember 2026';
 ?>
 
 <main id="main-content" class="mwl-main mwl-docs-page mwl-legal-page">
@@ -32,7 +32,7 @@ $last_updated  = '28 Desember 2026';
 			<div class="mwl-legal-meta-pills" aria-label="<?php esc_attr_e( 'Ringkasan Dokumen Privasi', 'mw-laundry' ); ?>">
 				<span class="mwl-legal-meta-pill"><?php echo esc_html( sprintf( __( 'Pembaruan Terakhir: %s', 'mw-laundry' ), $last_updated ) ); ?></span>
 				<span class="mwl-legal-meta-pill"><?php esc_html_e( 'Aplikasi: MW Laundry POS (id.mwlaundry.pos)', 'mw-laundry' ); ?></span>
-				<span class="mwl-legal-meta-pill"><?php esc_html_e( 'Pengembang: Mataram Web', 'mw-laundry' ); ?></span>
+				<span class="mwl-legal-meta-pill"><?php esc_html_e( 'Pengembang: PT. Mataram Web Corp', 'mw-laundry' ); ?></span>
 			</div>
 		</div>
 	</section>
@@ -96,7 +96,7 @@ $last_updated  = '28 Desember 2026';
 						<span class="mwl-docs-step-num">01</span>
 						<div>
 							<h2><?php esc_html_e( 'Pendahuluan & Ruang Lingkup', 'mw-laundry' ); ?></h2>
-							<p><?php esc_html_e( 'Berlaku untuk seluruh layanan ekosistem MW Laundry POS yang dikembangkan oleh Mataram Web.', 'mw-laundry' ); ?></p>
+							<p><?php esc_html_e( 'Berlaku untuk seluruh layanan ekosistem MW Laundry POS yang dikembangkan oleh PT. Mataram Web Corp.', 'mw-laundry' ); ?></p>
 						</div>
 					</div>
 					<div class="mwl-legal-prose">
@@ -105,7 +105,7 @@ $last_updated  = '28 Desember 2026';
 							echo wp_kses_post(
 								sprintf(
 									/* translators: 1: site url */
-									__( 'Kebijakan Privasi ini menjelaskan bagaimana <strong>MW Laundry POS</strong> (dikelola oleh <strong>Mataram Web</strong>) mengumpulkan, menggunakan, menyimpan, melindungi, dan menghapus informasi pribadi Anda saat Anda mengakses situs web <a href="%1$s">mwlaundry.id</a>, Web Dashboard Cloud (<code>app.mwlaundry.id</code>), portal pelacakan cucian pelanggan, serta aplikasi seluler Android <strong>MW Laundry POS</strong> (package ID: <code>id.mwlaundry.pos</code>).', 'mw-laundry' ),
+									__( 'Kebijakan Privasi ini menjelaskan bagaimana <strong>MW Laundry POS</strong> (dikelola oleh <strong>PT. Mataram Web Corp</strong>) mengumpulkan, menggunakan, menyimpan, melindungi, dan menghapus informasi pribadi Anda saat Anda mengakses situs web <a href="%1$s">mwlaundry.id</a>, Web Dashboard Cloud (<code>app.mwlaundry.id</code>), portal pelacakan cucian pelanggan, serta aplikasi seluler Android <strong>MW Laundry POS</strong> (package ID: <code>id.mwlaundry.pos</code>).', 'mw-laundry' ),
 									esc_url( $site_url )
 								)
 							);
@@ -327,7 +327,7 @@ $last_updated  = '28 Desember 2026';
 					<div class="mwl-legal-contact-grid">
 						<div class="mwl-legal-contact-card">
 							<span class="mwl-legal-contact-label"><?php esc_html_e( 'Pengembang & Pengelola', 'mw-laundry' ); ?></span>
-							<strong>Mataram Web — MW Laundry POS</strong>
+							<strong>PT. Mataram Web Corp — MW Laundry POS</strong>
 							<a href="<?php echo esc_url( $site_url ); ?>"><?php echo esc_html( untrailingslashit( $site_url ) ); ?></a>
 						</div>
 						<div class="mwl-legal-contact-card">
