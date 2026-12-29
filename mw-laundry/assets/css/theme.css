@@ -3624,11 +3624,21 @@ body.admin-bar .mwl-header {
   background: var(--mwl-bg, #F0F9FF);
 }
 
+body:not(.mwl-has-hero) .mwl-main.mwl-docs-page {
+  padding-top: 0;
+}
+
 .mwl-docs-hero {
   background: linear-gradient(135deg, #0284C7 0%, #0369A1 65%, #0B132B 100%);
   color: #FFFFFF;
-  padding: 56px 0 52px;
+  padding: 152px 0 52px;
   text-align: center;
+}
+
+@media (max-width: 767px) {
+  .mwl-docs-hero {
+    padding: 116px 0 40px;
+  }
 }
 
 .mwl-docs-eyebrow {
