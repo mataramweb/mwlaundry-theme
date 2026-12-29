@@ -1382,14 +1382,34 @@ body:not(.mwl-has-hero) .mwl-main {
   gap: 10px;
 }
 
-/* Full-Bleed Majoo-Style Ocean Gradient Hero */
+/* Full-Bleed Ocean Gradient Hero with Signature MW Laundry "Zigzag" Receipt Bottom Edge */
+.mwl-hero--majoo,
+.mwl-zigzag-bottom {
+  --mwl-zigzag-w: 28px;
+  --mwl-zigzag-h: 16px;
+  -webkit-mask-image:
+    linear-gradient(#000, #000),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='16' viewBox='0 0 28 16'%3E%3Cpolygon points='0,0 28,0 14,16' fill='%23000'/%3E%3C/svg%3E");
+  -webkit-mask-position: top left, bottom left;
+  -webkit-mask-size: 100% calc(100% - var(--mwl-zigzag-h) + 1px), var(--mwl-zigzag-w) var(--mwl-zigzag-h);
+  -webkit-mask-repeat: no-repeat, repeat-x;
+  -webkit-mask-composite: source-over;
+  mask-image:
+    linear-gradient(#000, #000),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='16' viewBox='0 0 28 16'%3E%3Cpolygon points='0,0 28,0 14,16' fill='%23000'/%3E%3C/svg%3E");
+  mask-position: top left, bottom left;
+  mask-size: 100% calc(100% - var(--mwl-zigzag-h) + 1px), var(--mwl-zigzag-w) var(--mwl-zigzag-h);
+  mask-repeat: no-repeat, repeat-x;
+  mask-composite: add;
+}
+
 .mwl-hero--majoo {
   position: relative;
-  padding: 148px 0 96px;
+  padding: 148px 0 108px;
   background: linear-gradient(135deg, #0369A1 0%, #0284C7 58%, #0EA5E9 100%);
   color: #FFFFFF;
   overflow: hidden;
-  border-bottom-right-radius: 72px;
+  border-radius: 0;
 }
 
 .mwl-hero-title--light {
@@ -2102,8 +2122,10 @@ body:not(.mwl-has-hero) .mwl-main {
   }
 
   .mwl-hero--majoo {
-    padding: 132px 0 64px;
-    border-bottom-right-radius: 36px;
+    --mwl-zigzag-w: 22px;
+    --mwl-zigzag-h: 12px;
+    padding: 132px 0 76px;
+    border-radius: 0;
   }
 
   .mwl-hero-float-card {
