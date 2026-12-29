@@ -313,7 +313,7 @@ class MWL_Elementor_CTA_Widget extends \Elementor\Widget_Base {
 		$demo_url    = ! empty( $s['demo_btn_url']['url'] ) ? $s['demo_btn_url']['url'] : get_theme_mod( 'mwl_demo_url', 'https://app.mwlaundry.id' );
 		$demo_lbl    = ! empty( $s['demo_btn_label'] ) ? $s['demo_btn_label'] : __( 'Buka Portal Demo', 'mw-laundry' );
 		$show_mascot = ( $s['show_mascot'] ?? 'yes' ) === 'yes';
-		$mascot_url  = MWL_URI . '/assets/images/azizah-cta.webp';
+		$mascot_url  = MWL_URI . '/assets/images/azizah-cta.webp?ver=' . rawurlencode( MWL_VERSION );
 
 		$this->add_inline_editing_attributes( 'badge_text', 'none' );
 		$this->add_inline_editing_attributes( 'title', 'none' );
