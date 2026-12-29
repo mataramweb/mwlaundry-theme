@@ -21,15 +21,15 @@ if ( ! class_exists( 'MWL_GitHub_Theme_Updater' ) ) {
 		const CACHE_TTL     = 2 * HOUR_IN_SECONDS;
 
 		public static function init() {
+			add_action( 'admin_init', array( __CLASS__, 'maybe_force_refresh' ), 1 );
 			add_filter( 'pre_set_site_transient_update_themes', array( __CLASS__, 'check_for_update' ) );
 			add_filter( 'site_transient_update_themes', array( __CLASS__, 'check_for_update' ) );
 			add_action( 'upgrader_process_complete', array( __CLASS__, 'purge_cache_after_upgrade' ), 10, 2 );
-			add_action( 'load-update-core.php', array( __CLASS__, 'maybe_force_refresh' ) );
-			add_action( 'load-themes.php', array( __CLASS__, 'maybe_force_refresh' ) );
 		}
 
 		/**
-		 * Clear cached GitHub release info when admin clicks "Check Again" / force-check.
+		 * Clear cached GitHub release info on admin_init (BEFORE menu.php / wp_get_update_data)
+		 * when admin clicks "Check Again" / ?force-check=1.
 		 */
 		public static function maybe_force_refresh() {
 			if ( ! empty( $_GET['force-check'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
@@ -150,9 +150,18 @@ if ( ! class_exists( 'MWL_GitHub_Theme_Updater' ) ) {
 		 * @return array|null
 		 */
 		private static function get_latest_release() {
-			$cached = get_site_transient( self::TRANSIENT_KEY );
-			if ( is_array( $cached ) ) {
-				return ! empty( $cached['version'] ) ? $cached : null;
+			static $request_cache = null;
+			if ( is_array( $request_cache ) ) {
+				return ! empty( $request_cache['version'] ) ? $request_cache : null;
+			}
+
+			$force = ! empty( $_GET['force-check'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			if ( ! $force ) {
+				$cached = get_site_transient( self::TRANSIENT_KEY );
+				if ( is_array( $cached ) ) {
+					$request_cache = $cached;
+					return ! empty( $cached['version'] ) ? $cached : null;
+				}
 			}
 
 			$data = self::fetch_via_redirect();
@@ -161,10 +170,12 @@ if ( ! class_exists( 'MWL_GitHub_Theme_Updater' ) ) {
 			}
 
 			if ( ! $data ) {
+				$request_cache = array();
 				set_site_transient( self::TRANSIENT_KEY, array(), 10 * MINUTE_IN_SECONDS );
 				return null;
 			}
 
+			$request_cache = $data;
 			set_site_transient( self::TRANSIENT_KEY, $data, self::CACHE_TTL );
 			return $data;
 		}
