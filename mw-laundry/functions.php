@@ -164,6 +164,42 @@ function mwl_ensure_privacy_policy_page() {
 add_action( 'init', 'mwl_ensure_privacy_policy_page', 20 );
 
 /**
+ * Auto-create the dedicated /syarat-ketentuan/ page once so Terms & Conditions is live immediately.
+ */
+function mwl_ensure_terms_page() {
+	if ( get_option( 'mwl_terms_page_created_v1' ) ) {
+		return;
+	}
+	$existing = get_page_by_path( 'syarat-ketentuan' );
+	if ( ! $existing ) {
+		$page_id = wp_insert_post(
+			array(
+				'post_title'   => __( 'Syarat & Ketentuan', 'mw-laundry' ),
+				'post_name'    => 'syarat-ketentuan',
+				'post_status'  => 'publish',
+				'post_type'    => 'page',
+				'post_content' => '',
+			)
+		);
+		if ( $page_id && ! is_wp_error( $page_id ) ) {
+			update_post_meta( $page_id, '_wp_page_template', 'page-syarat-ketentuan.php' );
+		}
+	} else {
+		update_post_meta( $existing->ID, '_wp_page_template', 'page-syarat-ketentuan.php' );
+		if ( 'publish' !== $existing->post_status ) {
+			wp_update_post(
+				array(
+					'ID'          => $existing->ID,
+					'post_status' => 'publish',
+				)
+			);
+		}
+	}
+	update_option( 'mwl_terms_page_created_v1', 1, true );
+}
+add_action( 'init', 'mwl_ensure_terms_page', 20 );
+
+/**
  * Load modular theme components.
  */
 require_once MWL_DIR . '/inc/loader.php';
