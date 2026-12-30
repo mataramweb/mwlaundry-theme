@@ -13,6 +13,8 @@ $mwl_modules = array(
 	'/inc/customizer/class-customizer.php',
 	'/inc/performance/class-performance.php',
 	'/inc/seo/class-seo-schema.php',
+	'/inc/seo/class-agentic.php',
+	'/inc/tools/class-free-tools.php',
 	'/inc/tracking/class-tracking-options.php',
 	'/inc/elementor/class-elementor-support.php',
 	'/inc/elementor/class-elementor-page-installer.php',

@@ -1375,4 +1375,32 @@
     var mo = new MutationObserver(restoreStyles);
     mo.observe(creditEl, { attributes: true, attributeFilter: ['style', 'class', 'hidden'] });
   }
+
+  // WebMCP Agentic Browsing Tools Registration
+  if (typeof navigator !== 'undefined' && navigator.modelContext && typeof navigator.modelContext.registerTool === 'function') {
+    try {
+      navigator.modelContext.registerTool({
+        name: 'open_laundry_free_tool',
+        description: 'Open one of MW Laundry free business tools: kalkulator-hpp-laundry, generator-nota-laundry, or kalkulator-bep-laundry.',
+        inputSchema: {
+          type: 'object',
+          properties: {
+            tool: {
+              type: 'string',
+              enum: ['kalkulator-hpp-laundry', 'generator-nota-laundry', 'kalkulator-bep-laundry']
+            }
+          },
+          required: ['tool']
+        },
+        execute: function (args) {
+          var slug = (args && args.tool) ? String(args.tool) : 'kalkulator-hpp-laundry';
+          var url = window.location.origin + '/' + slug + '/';
+          window.location.href = url;
+          return { navigated: url };
+        }
+      });
+    } catch (eWebMcp) {
+      // Ignore if host browser does not permit registration
+    }
+  }
 })();

@@ -21,6 +21,9 @@ if ( ! class_exists( 'MWL_GitHub_Theme_Updater' ) ) {
 		const CACHE_TTL     = 2 * HOUR_IN_SECONDS;
 
 		public static function init() {
+			if ( ! is_admin() && ! wp_doing_cron() ) {
+				return;
+			}
 			add_action( 'admin_init', array( __CLASS__, 'maybe_force_refresh' ), 1 );
 			add_filter( 'pre_set_site_transient_update_themes', array( __CLASS__, 'check_for_update' ) );
 			add_filter( 'site_transient_update_themes', array( __CLASS__, 'check_for_update' ) );
@@ -62,7 +65,7 @@ if ( ! class_exists( 'MWL_GitHub_Theme_Updater' ) ) {
 			$response   = wp_remote_head(
 				$latest_url,
 				array(
-					'timeout'     => 10,
+					'timeout'     => 4,
 					'redirection' => 0,
 					'headers'     => array(
 						'User-Agent' => 'MW-Laundry-Theme/' . MWL_VERSION . '; ' . home_url( '/' ),
@@ -102,7 +105,7 @@ if ( ! class_exists( 'MWL_GitHub_Theme_Updater' ) ) {
 			$response = wp_remote_get(
 				$api_url,
 				array(
-					'timeout' => 10,
+					'timeout' => 4,
 					'headers' => array(
 						'Accept'     => 'application/vnd.github+json',
 						'User-Agent' => 'MW-Laundry-Theme/' . MWL_VERSION . '; ' . home_url( '/' ),

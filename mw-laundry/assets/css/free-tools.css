@@ -1,0 +1,517 @@
+/* Free Laundry Tools UI — matches MW Laundry POS design tokens */
+[hidden] {
+  display: none !important;
+}
+
+.mwl-docs-pill.is-active {
+  background: #ffffff;
+  color: #0369A1;
+  border-color: #ffffff;
+  font-weight: 700;
+}
+
+.mwl-tool-wrap {
+  padding: 40px 0 64px;
+}
+
+.mwl-tool-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 28px;
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+  .mwl-tool-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.mwl-tool-card {
+  background: var(--mwl-surface, #ffffff);
+  border: 1px solid var(--mwl-border, #E2E8F0);
+  border-radius: 18px;
+  padding: 26px;
+  box-shadow: 0 10px 28px rgba(11, 19, 43, 0.05);
+}
+
+.mwl-tool-card--sticky {
+  position: sticky;
+  top: 108px;
+}
+
+.mwl-tool-section-title {
+  margin: 0 0 16px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--mwl-text, #0B132B);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.mwl-tool-divider {
+  border: 0;
+  border-top: 1px dashed var(--mwl-border, #E2E8F0);
+  margin: 20px 0;
+}
+
+.mwl-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@media (max-width: 600px) {
+  .mwl-form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.mwl-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mwl-field--full {
+  grid-column: 1 / -1;
+}
+
+.mwl-field label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.mwl-input,
+.mwl-select,
+.mwl-textarea {
+  width: 100%;
+  padding: 10px 13px;
+  border: 1.5px solid #CBD5E1;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.94rem;
+  color: #0B132B;
+  background: #F8FAFC;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.mwl-input:focus,
+.mwl-select:focus,
+.mwl-textarea:focus {
+  outline: none;
+  border-color: #0284C7;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
+}
+
+.mwl-input-prefix {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.mwl-input-prefix > span {
+  position: absolute;
+  left: 12px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #64748B;
+  pointer-events: none;
+}
+
+.mwl-input-prefix > .mwl-input {
+  padding-left: 38px;
+  font-variant-numeric: tabular-nums;
+}
+
+.mwl-help {
+  font-size: 0.78rem;
+  color: #64748B;
+}
+
+/* Modern Dropzone Upload Card */
+.mwl-dropzone {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 1.5px dashed #7DD3FC;
+  border-radius: 12px;
+  background: #F0F9FF;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.mwl-dropzone:hover {
+  border-color: #0284C7;
+  background: #E0F2FE;
+}
+
+.mwl-dropzone input[type="file"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.mwl-dropzone-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: #0284C7;
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.mwl-dropzone-text strong {
+  display: block;
+  font-size: 0.88rem;
+  color: #0B132B;
+}
+
+.mwl-dropzone-text span {
+  display: block;
+  font-size: 0.78rem;
+  color: #475569;
+}
+
+.mwl-upload-msg {
+  margin-top: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.mwl-upload-msg.is-ok {
+  color: #047857;
+}
+
+.mwl-upload-msg.is-err {
+  color: #B91C1C;
+}
+
+/* KPI Result Cards */
+.mwl-kpi-hero {
+  background: linear-gradient(135deg, #0369A1 0%, #0284C7 60%, #0D9488 100%);
+  color: #ffffff;
+  border-radius: 16px;
+  padding: 22px;
+  margin-bottom: 18px;
+}
+
+.mwl-kpi-hero-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  opacity: 0.92;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.mwl-kpi-hero-value {
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.15;
+  margin: 6px 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.mwl-kpi-hero-sub {
+  font-size: 0.88rem;
+  opacity: 0.94;
+}
+
+.mwl-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.mwl-kpi-box {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.mwl-kpi-box-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #475569;
+  margin-bottom: 4px;
+}
+
+.mwl-kpi-box-val {
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: #0B132B;
+  font-variant-numeric: tabular-nums;
+}
+
+.mwl-kpi-box-val.is-good {
+  color: #047857;
+}
+
+.mwl-kpi-box-val.is-warn {
+  color: #C2410C;
+}
+
+.mwl-breakdown-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mwl-breakdown-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+  padding: 8px 0;
+  border-bottom: 1px solid #F1F5F9;
+}
+
+.mwl-breakdown-list li strong {
+  font-variant-numeric: tabular-nums;
+  color: #0B132B;
+}
+
+/* Nota Laundry Items & Preview */
+.mwl-nota-items {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mwl-nota-item-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) 74px 72px minmax(0, 1.1fr) 36px;
+  gap: 8px;
+  align-items: center;
+}
+
+@media (max-width: 640px) {
+  .mwl-nota-item-row {
+    grid-template-columns: 1fr 1fr;
+  }
+  .mwl-nota-item-row > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+.mwl-icon-btn {
+  width: 36px;
+  height: 36px;
+  border: 1px solid #FECACA;
+  background: #FEF2F2;
+  color: #B91C1C;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mwl-icon-btn:hover {
+  background: #FEE2E2;
+}
+
+.mwl-preview-tabs {
+  display: inline-flex;
+  background: #F1F5F9;
+  padding: 4px;
+  border-radius: 10px;
+  gap: 4px;
+}
+
+.mwl-preview-tab {
+  border: 0;
+  background: transparent;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #475569;
+  cursor: pointer;
+}
+
+.mwl-preview-tab.is-active {
+  background: #ffffff;
+  color: #0369A1;
+  box-shadow: 0 2px 6px rgba(11, 19, 43, 0.08);
+}
+
+.mwl-receipt-stage {
+  background: #F1F5F9;
+  border-radius: 14px;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 16px;
+  overflow-x: auto;
+}
+
+.mwl-receipt-paper {
+  background: #ffffff;
+  color: #0B132B;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(11, 19, 43, 0.1);
+  padding: 20px;
+  width: 100%;
+  max-width: 340px;
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.mwl-receipt-paper.is-a4 {
+  max-width: 100%;
+  padding: 26px;
+  font-size: 0.92rem;
+}
+
+.mwl-receipt-head {
+  text-align: center;
+  border-bottom: 1.5px dashed #CBD5E1;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+}
+
+.mwl-receipt-logo {
+  max-height: 48px;
+  max-width: 140px;
+  margin: 0 auto 8px;
+  object-fit: contain;
+}
+
+.mwl-receipt-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  font-size: 0.8rem;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed #CBD5E1;
+}
+
+.mwl-receipt-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 12px;
+}
+
+.mwl-receipt-table th,
+.mwl-receipt-table td {
+  padding: 6px 2px;
+  border-bottom: 1px solid #F1F5F9;
+  text-align: left;
+  font-size: 0.82rem;
+}
+
+.mwl-receipt-table th:last-child,
+.mwl-receipt-table td:last-child {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.mwl-receipt-total {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1rem;
+  font-weight: 800;
+  padding-top: 8px;
+  border-top: 1.5px dashed #94A3B8;
+  font-variant-numeric: tabular-nums;
+}
+
+.mwl-receipt-status {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: #DCFCE7;
+  color: #166534;
+}
+
+.mwl-receipt-status.is-unpaid {
+  background: #FEF3C7;
+  color: #92400E;
+}
+
+.mwl-tool-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.mwl-tool-actions > button,
+.mwl-tool-actions > a {
+  flex: 1 1 180px;
+  justify-content: center;
+}
+
+/* Conversion CTA */
+.mwl-tool-cta {
+  margin-top: 36px;
+  background: linear-gradient(135deg, #0B132B 0%, #0F2942 100%);
+  color: #ffffff;
+  border-radius: 20px;
+  padding: 28px 30px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.mwl-tool-cta-body {
+  max-width: 680px;
+}
+
+.mwl-tool-cta-badge {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #38BDF8;
+  margin-bottom: 8px;
+}
+
+.mwl-tool-cta h2 {
+  margin: 0 0 8px;
+  font-size: 1.4rem;
+  color: #ffffff;
+}
+
+.mwl-tool-cta p {
+  margin: 0;
+  color: #CBD5E1;
+  font-size: 0.95rem;
+}
+
+.mwl-tool-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.mwl-btn-outline-light {
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+  background: transparent;
+}
+
+.mwl-btn-outline-light:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}

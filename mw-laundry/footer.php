@@ -38,6 +38,9 @@ $demo_url  = get_theme_mod( 'mwl_demo_url', 'https://app.mwlaundry.id' );
 					<li><a href="<?php echo esc_url( home_url( '/#alur-wip' ) ); ?>"><?php esc_html_e( 'Tracking WIP 5 Tahap', 'mw-laundry' ); ?></a></li>
 					<li><a href="<?php echo esc_url( home_url( '/#fitur' ) ); ?>"><?php esc_html_e( 'Manajemen Rak & QR', 'mw-laundry' ); ?></a></li>
 					<li><a href="<?php echo esc_url( home_url( '/#fitur' ) ); ?>"><?php esc_html_e( 'Otomasi WhatsApp', 'mw-laundry' ); ?></a></li>
+					<li><a href="<?php echo esc_url( home_url( '/kalkulator-hpp-laundry/' ) ); ?>"><?php esc_html_e( 'Kalkulator HPP Laundry (Gratis)', 'mw-laundry' ); ?></a></li>
+					<li><a href="<?php echo esc_url( home_url( '/generator-nota-laundry/' ) ); ?>"><?php esc_html_e( 'Generator Nota Laundry (Gratis)', 'mw-laundry' ); ?></a></li>
+					<li><a href="<?php echo esc_url( home_url( '/kalkulator-bep-laundry/' ) ); ?>"><?php esc_html_e( 'Kalkulator BEP Laundry (Gratis)', 'mw-laundry' ); ?></a></li>
 				</ul>
 			</div>
 
