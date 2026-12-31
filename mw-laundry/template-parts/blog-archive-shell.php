@@ -34,7 +34,7 @@ $demo_url      = add_query_arg( 'tab', 'demo', get_theme_mod( 'mwl_demo_url', 'h
 ?>
 <main id="main-content" class="mwl-main mwl-blog-main">
 	<!-- Editorial Hero -->
-	<section class="mwl-blog-hero">
+	<section class="mwl-blog-hero mwl-zigzag-bottom">
 		<div class="mwl-container">
 			<div class="mwl-blog-hero-inner">
 				<div>
