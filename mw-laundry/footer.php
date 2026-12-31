@@ -50,6 +50,7 @@ $demo_url  = get_theme_mod( 'mwl_demo_url', 'https://app.mwlaundry.id' );
 					<li><a href="<?php echo esc_url( home_url( '/#perbandingan' ) ); ?>"><?php esc_html_e( 'Kenapa MW Laundry', 'mw-laundry' ); ?></a></li>
 					<li><a href="<?php echo esc_url( home_url( '/#harga' ) ); ?>"><?php esc_html_e( 'Kalkulator Harga Outlet', 'mw-laundry' ); ?></a></li>
 					<li><a href="<?php echo esc_url( home_url( '/dokumentasi/' ) ); ?>"><?php esc_html_e( 'Dokumentasi Aplikasi', 'mw-laundry' ); ?></a></li>
+					<li><a href="<?php echo esc_url( mwl_blog_get_home_url() ); ?>"><?php esc_html_e( 'Blog & Artikel Laundry', 'mw-laundry' ); ?></a></li>
 					<li><a href="<?php echo esc_url( home_url( '/kebijakan-privasi/' ) ); ?>"><?php esc_html_e( 'Kebijakan Privasi', 'mw-laundry' ); ?></a></li>
 					<li><a href="<?php echo esc_url( home_url( '/syarat-ketentuan/' ) ); ?>"><?php esc_html_e( 'Syarat & Ketentuan', 'mw-laundry' ); ?></a></li>
 					<li><a href="<?php echo esc_url( home_url( '/#faq' ) ); ?>"><?php esc_html_e( 'Pertanyaan Umum (FAQ)', 'mw-laundry' ); ?></a></li>

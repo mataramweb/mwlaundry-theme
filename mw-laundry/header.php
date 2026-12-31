@@ -79,6 +79,7 @@ $is_mwl_logged_in = isset( $_COOKIE['mwl_logged_in'] ) && '1' === (string) $_COO
 						<li><a href="<?php echo esc_url( home_url( '/#perbandingan' ) ); ?>"><?php esc_html_e( 'Keunggulan', 'mw-laundry' ); ?></a></li>
 						<li><a href="<?php echo esc_url( home_url( '/#harga' ) ); ?>"><?php esc_html_e( 'Harga', 'mw-laundry' ); ?></a></li>
 						<li><a href="<?php echo esc_url( home_url( '/dokumentasi/' ) ); ?>"><?php esc_html_e( 'Dokumentasi', 'mw-laundry' ); ?></a></li>
+						<li><a href="<?php echo esc_url( mwl_blog_get_home_url() ); ?>"><?php esc_html_e( 'Blog', 'mw-laundry' ); ?></a></li>
 						<li><a href="<?php echo esc_url( home_url( '/#faq' ) ); ?>"><?php esc_html_e( 'FAQ', 'mw-laundry' ); ?></a></li>
 					</ul>
 					<?php
@@ -126,6 +127,7 @@ $is_mwl_logged_in = isset( $_COOKIE['mwl_logged_in'] ) && '1' === (string) $_COO
 					<li><a href="<?php echo esc_url( home_url( '/#perbandingan' ) ); ?>"><?php esc_html_e( 'Keunggulan', 'mw-laundry' ); ?></a></li>
 					<li><a href="<?php echo esc_url( home_url( '/#harga' ) ); ?>"><?php esc_html_e( 'Harga', 'mw-laundry' ); ?></a></li>
 					<li><a href="<?php echo esc_url( home_url( '/dokumentasi/' ) ); ?>"><?php esc_html_e( 'Dokumentasi', 'mw-laundry' ); ?></a></li>
+					<li><a href="<?php echo esc_url( mwl_blog_get_home_url() ); ?>"><?php esc_html_e( 'Blog', 'mw-laundry' ); ?></a></li>
 					<li><a href="<?php echo esc_url( home_url( '/#faq' ) ); ?>"><?php esc_html_e( 'FAQ', 'mw-laundry' ); ?></a></li>
 				</ul>
 				<?php
