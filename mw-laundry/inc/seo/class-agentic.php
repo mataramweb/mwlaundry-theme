@@ -57,6 +57,7 @@ function mwl_render_llms_txt() {
 		'',
 		'## Halaman Utama',
 		'- [Beranda & Fitur MW Laundry POS](' . $home . '): Penjelasan lengkap kasir POS, WIP 5 tahap, rak QR, otomasi WhatsApp, dan paket harga.',
+		'- [Blog & Artikel Bisnis Laundry](' . $home . 'blog/): Kumpulan panduan operasional, hitung HPP & BEP, dan tips memilih aplikasi kasir laundry.',
 		'- [Dokumentasi Lengkap Aplikasi](' . $home . 'dokumentasi/): Panduan Web Backoffice, Android Tablet Split-Screen, Android Mobile, dan Struk Digital WA.',
 		'- [Kebijakan Privasi](' . $home . 'kebijakan-privasi/): Kebijakan pelindungan data pengguna MW Laundry.',
 		'- [Syarat & Ketentuan](' . $home . 'syarat-ketentuan/): Ketentuan layanan resmi MW Laundry POS.',
@@ -92,50 +93,92 @@ function mwl_render_llms_txt() {
 }
 
 /**
- * Output valid Agentic Resource Discovery manifest at /.well-known/ard.json.
+ * Output valid Agentic Resource Discovery (ARD 1.0) manifest at /.well-known/ard.json.
  */
 function mwl_render_ard_json() {
 	status_header( 200 );
 	header( 'Content-Type: application/json; charset=utf-8' );
 	header( 'X-Robots-Tag: index, follow' );
 
-	$home = trailingslashit( home_url( '/' ) );
+	$home   = trailingslashit( home_url( '/' ) );
+	$domain = (string) wp_parse_url( $home, PHP_URL_HOST );
+	if ( '' === $domain ) {
+		$domain = 'mwlaundry.id';
+	}
 
 	$manifest = array(
-		'version'     => '1.0',
-		'name'        => 'MW Laundry POS',
-		'description' => 'Aplikasi kasir laundry cloud (POS), tracking produksi WIP 5 tahap, rak QR, dan nota WhatsApp otomatis untuk bisnis laundry Indonesia oleh Mataram Web.',
-		'url'         => $home,
-		'publisher'   => array(
-			'name' => 'Mataram Web',
-			'url'  => 'https://mataramweb.com',
+		'specVersion' => '1.0',
+		'host'        => array(
+			'displayName'      => 'MW Laundry POS',
+			'identifier'       => 'did:web:' . $domain,
+			'documentationUrl' => $home . 'dokumentasi/',
 		),
-		'llms_txt'    => $home . 'llms.txt',
-		'sitemap'     => $home . 'wp-sitemap.xml',
-		'resources'   => array(
+		'entries'     => array(
 			array(
-				'name'        => 'Kalkulator HPP & Margin Laundry',
-				'type'        => 'tool',
-				'url'         => $home . 'kalkulator-hpp-laundry/',
-				'description' => 'Hitung HPP per kg dan margin keuntungan usaha laundry kiloan maupun satuan secara gratis.',
+				'identifier'            => 'urn:air:' . $domain . ':docs:llms-txt',
+				'displayName'           => 'MW Laundry POS LLMs.txt Directory',
+				'type'                  => 'text/markdown',
+				'url'                   => $home . 'llms.txt',
+				'description'           => 'Ringkasan produk MW Laundry POS, fitur kasir laundry cloud, harga, tools gratis, dan indeks artikel bisnis laundry.',
+				'representativeQueries' => array(
+					'Apa itu MW Laundry POS dan fitur utamanya?',
+					'Berapa harga langganan aplikasi kasir MW Laundry?',
+				),
 			),
 			array(
-				'name'        => 'Generator Nota Laundry Gratis',
-				'type'        => 'tool',
-				'url'         => $home . 'generator-nota-laundry/',
-				'description' => 'Buat nota laundry thermal 58mm/80mm dan A4 PDF lengkap dengan logo usaha dan kirim via WhatsApp.',
+				'identifier'            => 'urn:air:' . $domain . ':tool:kalkulator-hpp-laundry',
+				'displayName'           => 'Kalkulator HPP & Margin Laundry',
+				'type'                  => 'text/html',
+				'url'                   => $home . 'kalkulator-hpp-laundry/',
+				'description'           => 'Hitung HPP per kg dan margin keuntungan usaha laundry kiloan maupun satuan secara gratis.',
+				'representativeQueries' => array(
+					'Cara menghitung HPP laundry kiloan per kg',
+					'Kalkulator margin dan harga jual laundry gratis',
+				),
 			),
 			array(
-				'name'        => 'Kalkulator Modal & BEP Usaha Laundry',
-				'type'        => 'tool',
-				'url'         => $home . 'kalkulator-bep-laundry/',
-				'description' => 'Simulasi investasi awal, proyeksi laba bulanan, dan estimasi balik modal usaha laundry.',
+				'identifier'            => 'urn:air:' . $domain . ':tool:generator-nota-laundry',
+				'displayName'           => 'Generator Nota Laundry Gratis',
+				'type'                  => 'text/html',
+				'url'                   => $home . 'generator-nota-laundry/',
+				'description'           => 'Buat nota laundry thermal 58mm/80mm dan A4 PDF lengkap dengan logo usaha dan kirim via WhatsApp.',
+				'representativeQueries' => array(
+					'Buat nota laundry online thermal 58mm gratis',
+					'Contoh struk laundry PDF dan WhatsApp',
+				),
 			),
 			array(
-				'name'        => 'Dokumentasi MW Laundry POS',
-				'type'        => 'documentation',
-				'url'         => $home . 'dokumentasi/',
-				'description' => 'Panduan lengkap penggunaan Web Dashboard, Android Tablet, Android Mobile, dan WhatsApp otomatis.',
+				'identifier'            => 'urn:air:' . $domain . ':tool:kalkulator-bep-laundry',
+				'displayName'           => 'Kalkulator Modal & BEP Usaha Laundry',
+				'type'                  => 'text/html',
+				'url'                   => $home . 'kalkulator-bep-laundry/',
+				'description'           => 'Simulasi investasi awal, proyeksi laba bulanan, dan estimasi balik modal usaha laundry.',
+				'representativeQueries' => array(
+					'Simulasi modal awal buka usaha laundry kiloan',
+					'Hitung BEP dan balik modal bisnis laundry',
+				),
+			),
+			array(
+				'identifier'            => 'urn:air:' . $domain . ':docs:panduan-aplikasi',
+				'displayName'           => 'Dokumentasi MW Laundry POS',
+				'type'                  => 'text/html',
+				'url'                   => $home . 'dokumentasi/',
+				'description'           => 'Panduan lengkap penggunaan Web Dashboard, Android Tablet, Android Mobile, dan WhatsApp otomatis.',
+				'representativeQueries' => array(
+					'Cara menggunakan aplikasi kasir MW Laundry POS di Android dan Web',
+					'Panduan cetak printer thermal Bluetooth 58mm dan tracking rak QR',
+				),
+			),
+			array(
+				'identifier'            => 'urn:air:' . $domain . ':content:blog',
+				'displayName'           => 'Blog & Panduan Bisnis Laundry',
+				'type'                  => 'text/html',
+				'url'                   => $home . 'blog/',
+				'description'           => 'Kumpulan artikel operasional, SOP anti tertukar, pembukuan, dan panduan memilih aplikasi kasir laundry.',
+				'representativeQueries' => array(
+					'Tips memilih aplikasi kasir laundry terbaik untuk outlet',
+					'SOP produksi laundry 5 tahap anti tertukar',
+				),
 			),
 		),
 	);
