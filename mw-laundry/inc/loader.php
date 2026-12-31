@@ -14,6 +14,7 @@ $mwl_modules = array(
 	'/inc/performance/class-performance.php',
 	'/inc/seo/class-seo-schema.php',
 	'/inc/seo/class-agentic.php',
+	'/inc/blog/class-blog-support.php',
 	'/inc/tools/class-free-tools.php',
 	'/inc/tracking/class-tracking-options.php',
 	'/inc/elementor/class-elementor-support.php',
