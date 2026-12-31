@@ -3074,6 +3074,46 @@ body.admin-bar .mwl-header {
   flex: 1;
 }
 
+/* Mobile Icon-Left Compact Layout for Single-Column Feature Cards */
+@media (max-width: 767px) {
+  .mwl-feature-grid:not(.mwl-feature-grid--m2) .mwl-feature-card {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    column-gap: 14px;
+    row-gap: 4px;
+    align-items: start;
+    padding: 16px;
+  }
+
+  .mwl-feature-grid:not(.mwl-feature-grid--m2) .mwl-feature-card > .mwl-icon-box {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    margin-bottom: 0;
+    flex-shrink: 0;
+  }
+
+  .mwl-feature-grid:not(.mwl-feature-grid--m2) .mwl-feature-card > .mwl-feature-card-body {
+    grid-column: 2;
+    min-width: 0;
+  }
+
+  .mwl-feature-grid:not(.mwl-feature-grid--m2) .mwl-feature-card > h3,
+  .mwl-feature-grid:not(.mwl-feature-grid--m2) .mwl-feature-card > p {
+    grid-column: 2;
+  }
+
+  .mwl-feature-grid:not(.mwl-feature-grid--m2) .mwl-feature-card h3 {
+    font-size: 16px;
+    line-height: 1.3;
+    margin: 0 0 4px;
+  }
+
+  .mwl-feature-grid:not(.mwl-feature-grid--m2) .mwl-feature-card p {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+}
+
 /* Optional 2-Column Mobile Grid for Feature Cards */
 @media (max-width: 767px) {
   .mwl-feature-grid--m2 {
