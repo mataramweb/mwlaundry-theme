@@ -162,6 +162,33 @@ function mwl_ensure_features_page() {
 add_action( 'init', 'mwl_ensure_features_page', 20 );
 
 /**
+ * Automatically purge Elementor widget HTML cache, CSS cache, LiteSpeed/WP object cache,
+ * and rewrite rules whenever MWL_VERSION changes after a theme update — so Beranda on
+ * mwlaundry.id immediately renders the updated widget markup without stale cache.
+ */
+function mwl_purge_caches_on_version_change() {
+	$stored_ver = (string) get_option( 'mwl_active_theme_ver', '' );
+	if ( MWL_VERSION === $stored_ver ) {
+		return;
+	}
+
+	update_option( 'mwl_active_theme_ver', MWL_VERSION, true );
+
+	if ( function_exists( 'delete_post_meta_by_key' ) ) {
+		delete_post_meta_by_key( '_elementor_element_cache' );
+	}
+	if ( class_exists( '\Elementor\Plugin' ) && isset( \Elementor\Plugin::$instance->files_manager ) ) {
+		\Elementor\Plugin::$instance->files_manager->clear_cache();
+	}
+	if ( function_exists( 'wp_cache_flush' ) ) {
+		wp_cache_flush();
+	}
+	do_action( 'litespeed_purge_all' );
+	flush_rewrite_rules( false );
+}
+add_action( 'init', 'mwl_purge_caches_on_version_change', 30 );
+
+/**
  * Auto-create the dedicated /kebijakan-privasi/ page once so it is live immediately after theme update.
  */
 function mwl_ensure_privacy_policy_page() {
