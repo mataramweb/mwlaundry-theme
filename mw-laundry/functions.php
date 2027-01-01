@@ -162,6 +162,103 @@ function mwl_ensure_features_page() {
 add_action( 'init', 'mwl_ensure_features_page', 20 );
 
 /**
+ * One-time safe migration for existing Elementor Front Page (`_elementor_data`)
+ * so saved `mwl_features_grid` repeater items hold the 6 distinct Retina PNGs,
+ * badges, accents, titles, descriptions, and operational bullet points in Elementor Editor too.
+ */
+function mwl_migrate_front_page_features_widget_data() {
+	if ( get_option( 'mwl_features_widget_migrated_v168' ) ) {
+		return;
+	}
+
+	$front_id = (int) get_option( 'page_on_front', 0 );
+	if ( $front_id <= 0 || ! function_exists( 'mwl_get_default_core_features' ) ) {
+		update_option( 'mwl_features_widget_migrated_v168', 1, true );
+		return;
+	}
+
+	$raw_json = get_post_meta( $front_id, '_elementor_data', true );
+	if ( ! is_string( $raw_json ) || '' === trim( $raw_json ) ) {
+		update_option( 'mwl_features_widget_migrated_v168', 1, true );
+		return;
+	}
+
+	$tree = json_decode( $raw_json, true );
+	if ( ! is_array( $tree ) ) {
+		update_option( 'mwl_features_widget_migrated_v168', 1, true );
+		return;
+	}
+
+	$defs    = mwl_get_default_core_features();
+	$changed = false;
+	$legacy_titles = array(
+		'Kasir Split-Screen & Numpad Kg',
+		'Manajemen Rak Anti-Hilang',
+		'Antrean WhatsApp Anti-Blokir',
+		'Portal Cek Cucian Pelanggan',
+		'Laporan Laba Riil & Shift Kas',
+		'Siap Migrasi Data Pelanggan',
+		'Grup Member, Harga Khusus & Stempel',
+	);
+
+	$walk = function ( &$nodes ) use ( &$walk, $defs, $legacy_titles, &$changed ) {
+		foreach ( $nodes as &$node ) {
+			if ( ! is_array( $node ) ) {
+				continue;
+			}
+			if ( isset( $node['elType'], $node['widgetType'] ) && 'widget' === $node['elType'] && 'mwl_features_grid' === $node['widgetType'] ) {
+				if ( ! empty( $node['settings']['items'] ) && is_array( $node['settings']['items'] ) ) {
+					foreach ( $node['settings']['items'] as $idx => &$it ) {
+						if ( ! isset( $defs[ $idx ] ) || ! is_array( $it ) ) {
+							continue;
+						}
+						$fb  = $defs[ $idx ];
+						$bul = isset( $it['item_bullets'] ) ? trim( (string) $it['item_bullets'] ) : '';
+						$bdg = isset( $it['item_badge'] ) ? trim( (string) $it['item_badge'] ) : '';
+						$ttl = isset( $it['item_title'] ) ? trim( (string) $it['item_title'] ) : '';
+						if ( '' === $bul || false !== strpos( $bul, 'Keunggulan operasional pertama' ) ) {
+							$it['item_bullets'] = $fb['item_bullets'];
+							$changed            = true;
+						}
+						if ( '' === $bdg || '01 · Fitur Operasional' === $bdg ) {
+							$it['item_badge']  = $fb['item_badge'];
+							$it['item_accent'] = $fb['item_accent'];
+							$changed           = true;
+						}
+						if ( empty( $it['item_image']['id'] ) && ( empty( $it['item_image']['url'] ) || ( $idx > 0 && false !== strpos( (string) $it['item_image']['url'], 'feat-01-kasir-pos.png' ) ) ) ) {
+							$it['item_image'] = array( 'url' => $fb['image_url'] );
+							$changed          = true;
+						}
+						if ( in_array( $ttl, $legacy_titles, true ) ) {
+							$it['item_title'] = $fb['item_title'];
+							$it['item_desc']  = $fb['item_desc'];
+							$changed          = true;
+						}
+					}
+					unset( $it );
+				}
+			}
+			if ( ! empty( $node['elements'] ) && is_array( $node['elements'] ) ) {
+				$walk( $node['elements'] );
+			}
+		}
+		unset( $node );
+	};
+
+	$walk( $tree );
+
+	if ( $changed ) {
+		$encoded = wp_json_encode( $tree, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE );
+		if ( is_string( $encoded ) && '' !== $encoded ) {
+			update_post_meta( $front_id, '_elementor_data', wp_slash( $encoded ) );
+		}
+	}
+
+	update_option( 'mwl_features_widget_migrated_v168', 1, true );
+}
+add_action( 'init', 'mwl_migrate_front_page_features_widget_data', 25 );
+
+/**
  * Automatically purge Elementor widget HTML cache, CSS cache, LiteSpeed/WP object cache,
  * and rewrite rules whenever MWL_VERSION changes after a theme update — so Beranda on
  * mwlaundry.id immediately renders the updated widget markup without stale cache.

@@ -185,9 +185,10 @@ class MWL_Elementor_Features_Widget extends \Elementor\Widget_Base {
 		$repeater->add_control(
 			'item_badge',
 			array(
-				'label'   => __( 'Label / Nomor Fitur', 'mw-laundry' ),
-				'type'    => \Elementor\Controls_Manager::TEXT,
-				'default' => __( '01 · Fitur Operasional', 'mw-laundry' ),
+				'label'       => __( 'Label / Nomor Fitur', 'mw-laundry' ),
+				'type'        => \Elementor\Controls_Manager::TEXT,
+				'default'     => '',
+				'placeholder' => __( '01 · Kasir Outlet Cepat', 'mw-laundry' ),
 			)
 		);
 		$repeater->add_control(
@@ -195,8 +196,9 @@ class MWL_Elementor_Features_Widget extends \Elementor\Widget_Base {
 			array(
 				'label'   => __( 'Warna Aksen Baris', 'mw-laundry' ),
 				'type'    => \Elementor\Controls_Manager::SELECT,
-				'default' => 'ocean',
+				'default' => '',
 				'options' => array(
+					''        => __( 'Otomatis Sesuai Urutan', 'mw-laundry' ),
 					'ocean'   => 'Ocean Blue (#0284C7)',
 					'amber'   => 'Amber Rak (#D97706)',
 					'emerald' => 'Emerald WA (#059669)',
@@ -229,8 +231,8 @@ class MWL_Elementor_Features_Widget extends \Elementor\Widget_Base {
 				'label'       => __( 'Poin Keunggulan (1 baris = 1 poin)', 'mw-laundry' ),
 				'type'        => \Elementor\Controls_Manager::TEXTAREA,
 				'rows'        => 3,
-				'description' => __( 'Ditampilkan sebagai daftar centang pada tampilan Selang-Seling.', 'mw-laundry' ),
-				'default'     => "Keunggulan operasional pertama\nKeunggulan operasional kedua\nKeunggulan operasional ketiga",
+				'description' => __( 'Ditampilkan sebagai daftar centang pada tampilan Selang-Seling. Kosongkan untuk memakai poin bawaan fitur.', 'mw-laundry' ),
+				'default'     => '',
 			)
 		);
 		$repeater->add_control(
@@ -238,7 +240,7 @@ class MWL_Elementor_Features_Widget extends \Elementor\Widget_Base {
 			array(
 				'label'   => __( 'Gambar Ilustrasi Fitur (PNG Transparan)', 'mw-laundry' ),
 				'type'    => \Elementor\Controls_Manager::MEDIA,
-				'default' => array( 'url' => MWL_URI . '/assets/images/features/feat-01-kasir-pos.png' ),
+				'default' => array( 'url' => '' ),
 			)
 		);
 		$repeater->add_control(
@@ -448,31 +450,41 @@ class MWL_Elementor_Features_Widget extends \Elementor\Widget_Base {
 			'Portal Cek Cucian Pelanggan',
 			'Laporan Laba Riil & Shift Kas',
 			'Siap Migrasi Data Pelanggan',
+			'Grup Member, Harga Khusus & Stempel',
 		);
 
 		$norm_items = array();
 		foreach ( $raw_items as $idx => $item ) {
-			$fb        = isset( $core_defs[ $idx ] ) ? $core_defs[ $idx ] : ( $core_defs[0] ?? array() );
-			$fb_img    = $fb['image_url'] ?? ( MWL_URI . '/assets/images/features/feat-01-kasir-pos.png' );
-			$raw_title = isset( $item['item_title'] ) ? trim( (string) $item['item_title'] ) : '';
-			$is_legacy = in_array( $raw_title, $legacy_titles, true ) && empty( $item['item_bullets'] );
+			$fb          = isset( $core_defs[ $idx ] ) ? $core_defs[ $idx ] : ( $core_defs[0] ?? array() );
+			$fb_img      = $fb['image_url'] ?? ( MWL_URI . '/assets/images/features/feat-01-kasir-pos.png' );
+			$raw_title   = isset( $item['item_title'] ) ? trim( (string) $item['item_title'] ) : '';
+			$raw_badge   = isset( $item['item_badge'] ) ? trim( (string) $item['item_badge'] ) : '';
+			$raw_accent  = isset( $item['item_accent'] ) ? trim( (string) $item['item_accent'] ) : '';
+			$raw_bullets = isset( $item['item_bullets'] ) ? trim( (string) $item['item_bullets'] ) : '';
 
-			// Note: Elementor repeater default media url on unedited old items points to feat-01; map each index to its matching PNG if uncustomized!
+			$has_placeholder_badge   = ( '' === $raw_badge || '01 · Fitur Operasional' === $raw_badge );
+			$has_placeholder_bullets = ( '' === $raw_bullets || false !== strpos( $raw_bullets, 'Keunggulan operasional pertama' ) );
+			$is_legacy_card          = in_array( $raw_title, $legacy_titles, true ) && $has_placeholder_bullets;
+
 			$media_arr = isset( $item['item_image'] ) && is_array( $item['item_image'] ) ? $item['item_image'] : array();
 			$has_id    = ! empty( $media_arr['id'] );
-			$raw_url   = ! empty( $media_arr['url'] ) ? (string) $media_arr['url'] : '';
-			if ( ! $has_id && ( '' === $raw_url || ( $idx > 0 && false !== strpos( $raw_url, 'feat-01-kasir-pos.png' ) && empty( $item['item_badge'] ) ) ) ) {
+			$raw_url   = ! empty( $media_arr['url'] ) ? trim( (string) $media_arr['url'] ) : '';
+			if ( ! $has_id && ( '' === $raw_url || ( $idx > 0 && false !== strpos( $raw_url, 'feat-01-kasir-pos.png' ) && $has_placeholder_badge ) ) ) {
 				$resolved_img = $fb_img;
 			} else {
 				$resolved_img = mwl_elementor_media_url( $media_arr, $fb_img );
 			}
 
+			$resolved_accent = ( '' !== $raw_accent && ! ( $idx > 0 && 'ocean' === $raw_accent && $has_placeholder_badge ) )
+				? $raw_accent
+				: ( $fb['item_accent'] ?? 'ocean' );
+
 			$norm_items[] = array(
-				'item_badge'   => ! empty( $item['item_badge'] ) ? $item['item_badge'] : ( $fb['item_badge'] ?? '' ),
-				'item_accent'  => ! empty( $item['item_accent'] ) ? $item['item_accent'] : ( $fb['item_accent'] ?? 'ocean' ),
-				'item_title'   => $is_legacy && ! empty( $fb['item_title'] ) ? $fb['item_title'] : ( '' !== $raw_title ? $raw_title : ( $fb['item_title'] ?? '' ) ),
-				'item_desc'    => $is_legacy && ! empty( $fb['item_desc'] ) ? $fb['item_desc'] : ( ! empty( $item['item_desc'] ) ? $item['item_desc'] : ( $fb['item_desc'] ?? '' ) ),
-				'item_bullets' => ! empty( $item['item_bullets'] ) ? $item['item_bullets'] : ( $fb['item_bullets'] ?? '' ),
+				'item_badge'   => ! $has_placeholder_badge ? $raw_badge : ( $fb['item_badge'] ?? '' ),
+				'item_accent'  => $resolved_accent,
+				'item_title'   => $is_legacy_card && ! empty( $fb['item_title'] ) ? $fb['item_title'] : ( '' !== $raw_title ? $raw_title : ( $fb['item_title'] ?? '' ) ),
+				'item_desc'    => $is_legacy_card && ! empty( $fb['item_desc'] ) ? $fb['item_desc'] : ( ! empty( $item['item_desc'] ) ? $item['item_desc'] : ( $fb['item_desc'] ?? '' ) ),
+				'item_bullets' => ! $has_placeholder_bullets ? $raw_bullets : ( $fb['item_bullets'] ?? '' ),
 				'image_url'    => $resolved_img,
 				'item_icon'    => $item['item_icon'] ?? ( $fb['item_icon'] ?? 'smartphone' ),
 				'custom_icon'  => $item['custom_icon'] ?? array(),
