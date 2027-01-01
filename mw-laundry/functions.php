@@ -126,6 +126,42 @@ function mwl_ensure_documentation_page() {
 add_action( 'init', 'mwl_ensure_documentation_page', 20 );
 
 /**
+ * Auto-create the dedicated /fitur/ (Semua Fitur Lengkap) page once so the homepage CTA works immediately.
+ */
+function mwl_ensure_features_page() {
+	if ( get_option( 'mwl_features_page_created_v1' ) ) {
+		return;
+	}
+	$existing = get_page_by_path( 'fitur' );
+	if ( ! $existing ) {
+		$page_id = wp_insert_post(
+			array(
+				'post_title'   => __( 'Semua Fitur Lengkap MW Laundry POS', 'mw-laundry' ),
+				'post_name'    => 'fitur',
+				'post_status'  => 'publish',
+				'post_type'    => 'page',
+				'post_content' => '',
+			)
+		);
+		if ( $page_id && ! is_wp_error( $page_id ) ) {
+			update_post_meta( $page_id, '_wp_page_template', 'page-fitur.php' );
+		}
+	} else {
+		update_post_meta( $existing->ID, '_wp_page_template', 'page-fitur.php' );
+		if ( 'publish' !== $existing->post_status ) {
+			wp_update_post(
+				array(
+					'ID'          => $existing->ID,
+					'post_status' => 'publish',
+				)
+			);
+		}
+	}
+	update_option( 'mwl_features_page_created_v1', 1, true );
+}
+add_action( 'init', 'mwl_ensure_features_page', 20 );
+
+/**
  * Auto-create the dedicated /kebijakan-privasi/ page once so it is live immediately after theme update.
  */
 function mwl_ensure_privacy_policy_page() {

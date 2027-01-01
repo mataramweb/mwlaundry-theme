@@ -96,6 +96,17 @@ function mwl_svg_icon( $name, $class = 'mwl-icon' ) {
 		'close'      => '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
 		'chevron'    => '<polyline points="6 9 12 15 18 9"/>',
 		'archive'    => '<polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/>',
+		'users'      => '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+		'truck'      => '<rect x="1" y="3" width="15" height="13" rx="1"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>',
+		'wallet'     => '<path d="M20 12V8H6a2 2 0 0 1-2-2c0-1.1.9-2 2-2h12v4"/><path d="M4 6v12c0 1.1.9 2 2 2h14v-4"/><path d="M18 12a2 2 0 0 0-2 2c0 1.1.9 2 2 2h4v-4h-4z"/>',
+		'award'      => '<circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>',
+		'wifi-off'   => '<line x1="1" y1="1" x2="23" y2="23"/><path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/><path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/><path d="M10.71 5.05A16 16 0 0 1 22.58 9"/><path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/>',
+		'globe'      => '<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+		'lock'       => '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+		'camera'     => '<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>',
+		'grid'       => '<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>',
+		'download'   => '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
+		'star'       => '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
 	);
 
 	if ( ! isset( $paths[ $name ] ) ) {
@@ -494,5 +505,176 @@ function mwl_render_pricing_calculator_html( $args = array() ) {
 			</div>
 		</div>
 	</section>
+	<?php
+}
+
+/**
+ * Default 6 Core Operational Features with Retina 2x transparent PNG illustrations,
+ * color-coded accent tokens, and key operational bullet points.
+ *
+ * @return array
+ */
+function mwl_get_default_core_features() {
+	$base = MWL_URI . '/assets/images/features/';
+	return array(
+		array(
+			'item_badge'   => '01 · Kasir Outlet Cepat',
+			'item_accent'  => 'ocean',
+			'item_title'   => 'Kasir Split-Screen, Numpad Desimal Kg & PIN 6-Digit',
+			'item_desc'    => 'Katalog layanan favorit di sisi kiri, keranjang pelanggan & pilihan parfum di sisi kanan. Mendukung input berat timbangan desimal presisi serta pindah staf dalam 2 detik tanpa logout sesi cabang.',
+			'item_bullets' => "Input berat desimal Kg (mis. 3.45 Kg), Satuan (Pcs), & Meteran (P × L m²)\nPindah kasir, operator, atau kurir di 1 tablet via PIN 6-Digit\nCetak struk & label keranjang Bluetooth 58mm / 80mm + catat jumlah potong",
+			'item_icon'    => 'smartphone',
+			'image_url'    => $base . 'feat-01-kasir-pos.png',
+		),
+		array(
+			'item_badge'   => '02 · Rak Fisik & Meja Ambil',
+			'item_accent'  => 'amber',
+			'item_title'   => 'Manajemen Rak Anti-Hilang & Serah Terima 1-Klik',
+			'item_desc'    => 'Pesanan tidak bisa berstatus Siap Ambil sebelum operator memilih kode rak fisik (Lipat, Gantung, atau Karpet). Saat pelanggan datang, kasir langsung melihat lokasi rak besar beserta sisa tagihan.',
+			'item_bullets' => "Gerbang wajib pilih kode rak fisik (mis. RAK B-04) anti-bungkusan terselip\nKomisi borongan operator (Cuci, Setrika, Packing) tercatat otomatis saat scan QR\nMeja pengambilan cepat dengan pelunasan 1-klik ke shift kasir aktif",
+			'item_icon'    => 'archive',
+			'image_url'    => $base . 'feat-02-rak-ambil.png',
+		),
+		array(
+			'item_badge'   => '03 · WhatsApp Otomatis',
+			'item_accent'  => 'emerald',
+			'item_title'   => 'Antrean WhatsApp Anti-Blokir & Pengingat H+3 / H+7',
+			'item_desc'    => 'Kirim nota digital saat pakaian masuk, notifikasi cucian siap diambil lengkap dengan kode rak, hingga pengingat otomatis H+3 dan H+7 agar rak tidak penuh dan piutang cepat cair.',
+			'item_bullets' => "Bisa menggunakan nomor WhatsApp kasir/outlet sendiri maupun MW WA Gateway\nJeda kirim acak 8–20 detik & variasi kata sapaan (spintax) yang aman\nPembatasan jam tenang pengiriman pengingat hanya pukul 08:30–20:00",
+			'item_icon'    => 'message',
+			'image_url'    => $base . 'feat-03-wa-otomatis.png',
+		),
+		array(
+			'item_badge'   => '04 · Portal Pelanggan Mandiri',
+			'item_accent'  => 'cyan',
+			'item_title'   => 'Portal Cek Cucian QR Tanpa Login & Pembayaran QRIS',
+			'item_desc'    => 'Pelanggan cukup scan QR di struk kertas atau klik tautan WhatsApp tanpa perlu mengunduh aplikasi untuk memantau progres cucian, foto kondisi awal, hingga membayar tagihan.',
+			'item_bullets' => "Timeline progres 5 tahap real-time & banner besar lokasi rak simpan\nTampilkan bukti foto kondisi awal pakaian (noda/sobek) anti-sengketa\nDukungan QRIS Dinamis Otomatis (BorderPay), QRIS Statis & tombol Ulasan Google",
+			'item_icon'    => 'qr-code',
+			'image_url'    => $base . 'feat-04-portal-qr-qris.png',
+		),
+		array(
+			'item_badge'   => '05 · Akuntansi & Kontrol Kas',
+			'item_accent'  => 'violet',
+			'item_title'   => 'Laporan Laba Bersih Riil, Shift Kasir & Multi-Cabang',
+			'item_desc'    => 'Tidak lagi terkecoh omzet semu di atas kertas. Sistem memisahkan omzet nota masuk dengan uang riil yang benar-benar diterima hari ini, dikurangi pengeluaran outlet dan komisi staf.',
+			'item_bullets' => "Buka & tutup shift kasir dengan hitung fisik uang laci buta (blind cash count)\nCatat pengeluaran harian outlet (deterjen, parfum, gas LPG, token listrik)\nDashboard gabungan Semua Outlet dengan grafik tren penjualan & jam ramai",
+			'item_icon'    => 'trending',
+			'image_url'    => $base . 'feat-05-laba-shift.png',
+		),
+		array(
+			'item_badge'   => '06 · Loyalitas, B2B & Migrasi',
+			'item_accent'  => 'rose',
+			'item_title'   => 'Grup Tarif Hotel/B2B, Kartu Stempel & Migrasi Ribuan Data',
+			'item_desc'    => 'Kelola tarif khusus mitra Hotel/Villa tanpa tulisan markup di struk, tingkatkan retensi pelanggan dengan kartu stempel digital gratis cuci, dan pindahkan data kasir lama dalam hitungan menit.',
+			'item_bullets' => "Kartu stempel loyalitas digital (mis. 10× cuci gratis 1 Kg), Deposit Rp & Kuota Kg\nGrup pelanggan & harga khusus Tamu Hotel, Villa, Kos, dan Kontrak B2B\nImpor ribuan pelanggan Excel + pengingat lengkapi nomor WA lama di kasir",
+			'item_icon'    => 'award',
+			'image_url'    => $base . 'feat-06-member-migrasi.png',
+		),
+	);
+}
+
+/**
+ * Resolve the dedicated Full Features page URL (/fitur/).
+ *
+ * @return string
+ */
+function mwl_get_features_page_url() {
+	$page = get_page_by_path( 'fitur' );
+	if ( $page instanceof WP_Post && 'publish' === $page->post_status ) {
+		return get_permalink( $page->ID );
+	}
+	return home_url( '/fitur/' );
+}
+
+/**
+ * Render alternating Split Feature Rows (Desktop: Left-Image/Right-Text zig-zag;
+ * Mobile: always Top-Image/Bottom-Text) + "Lihat Semua Fitur Lengkap" CTA box.
+ *
+ * @param array $items     Normalized feature row items.
+ * @param array $more_args CTA box options.
+ */
+function mwl_render_alternating_core_features_html( $items = array(), $more_args = array() ) {
+	$defaults = mwl_get_default_core_features();
+	if ( empty( $items ) || ! is_array( $items ) ) {
+		$items = $defaults;
+	}
+
+	$show_more = ! isset( $more_args['show_more_btn'] ) || 'yes' === $more_args['show_more_btn'];
+	$kicker    = ! empty( $more_args['more_kicker'] ) ? $more_args['more_kicker'] : __( 'Eksplorasi Kapabilitas Penuh', 'mw-laundry' );
+	$more_desc = ! empty( $more_args['more_desc'] ) ? $more_args['more_desc'] : __( 'Masih ada puluhan fitur operasional lainnya — mulai dari Mode Kasir Offline Tanpa Internet, Antrean Kurir Antar-Jemput, Portal Tata Tertib Pelanggan, hingga Keamanan Akun 2FA & Passkey.', 'mw-laundry' );
+	$btn_label = ! empty( $more_args['more_btn_label'] ) ? $more_args['more_btn_label'] : __( 'Lihat Semua Fitur Lengkap MW Laundry', 'mw-laundry' );
+	$btn_url   = ! empty( $more_args['more_btn_url'] ) ? $more_args['more_btn_url'] : mwl_get_features_page_url();
+	$reveal    = ! empty( $more_args['reveal_class'] ) ? ' ' . trim( (string) $more_args['reveal_class'] ) : '';
+
+	$accents = array( 'ocean', 'amber', 'emerald', 'cyan', 'violet', 'rose' );
+	?>
+	<div class="mwl-alt-features">
+		<?php foreach ( $items as $idx => $item ) : ?>
+			<?php
+			$fb        = isset( $defaults[ $idx ] ) ? $defaults[ $idx ] : $defaults[0];
+			$is_rev    = ( 1 === ( $idx % 2 ) );
+			$accent    = ! empty( $item['item_accent'] ) ? sanitize_key( $item['item_accent'] ) : ( $fb['item_accent'] ?? $accents[ $idx % count( $accents ) ] );
+			$badge     = isset( $item['item_badge'] ) && '' !== trim( (string) $item['item_badge'] ) ? $item['item_badge'] : $fb['item_badge'];
+			$title     = ! empty( $item['item_title'] ) ? $item['item_title'] : $fb['item_title'];
+			$desc      = ! empty( $item['item_desc'] ) ? $item['item_desc'] : $fb['item_desc'];
+			$img_url   = ! empty( $item['image_url'] ) ? $item['image_url'] : $fb['image_url'];
+			$raw_bul   = isset( $item['item_bullets'] ) && '' !== trim( (string) $item['item_bullets'] ) ? (string) $item['item_bullets'] : (string) $fb['item_bullets'];
+			$bullets   = array_values( array_filter( array_map( 'trim', preg_split( '/\r\n|\r|\n/', $raw_bul ) ) ) );
+			$row_cls   = 'mwl-alt-row mwl-alt-row--' . $accent . ( $is_rev ? ' mwl-alt-row--reverse' : '' ) . $reveal;
+			?>
+			<article class="<?php echo esc_attr( $row_cls ); ?>">
+				<div class="mwl-alt-media">
+					<figure class="mwl-alt-figure">
+						<img
+							src="<?php echo esc_url( $img_url ); ?>"
+							alt="<?php echo esc_attr( $title ); ?>"
+							width="720"
+							height="620"
+							loading="lazy"
+							decoding="async"
+						/>
+					</figure>
+				</div>
+
+				<div class="mwl-alt-copy">
+					<?php if ( '' !== trim( (string) $badge ) ) : ?>
+						<span class="mwl-alt-badge"><?php echo esc_html( $badge ); ?></span>
+					<?php endif; ?>
+
+					<h3 class="mwl-alt-title"><?php echo esc_html( $title ); ?></h3>
+					<p class="mwl-alt-desc"><?php echo esc_html( $desc ); ?></p>
+
+					<?php if ( ! empty( $bullets ) ) : ?>
+						<ul class="mwl-alt-bullets">
+							<?php foreach ( $bullets as $b_line ) : ?>
+								<li>
+									<span class="mwl-alt-check" aria-hidden="true">
+										<?php echo mwl_svg_icon( 'check', 'mwl-icon-xs' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+									</span>
+									<span><?php echo esc_html( $b_line ); ?></span>
+								</li>
+							<?php endforeach; ?>
+						</ul>
+					<?php endif; ?>
+				</div>
+			</article>
+		<?php endforeach; ?>
+	</div>
+
+	<?php if ( $show_more ) : ?>
+		<div class="mwl-alt-more-box<?php echo esc_attr( $reveal ); ?>">
+			<div class="mwl-alt-more-copy">
+				<span class="mwl-alt-more-kicker"><?php echo esc_html( $kicker ); ?></span>
+				<p><?php echo esc_html( $more_desc ); ?></p>
+			</div>
+			<div class="mwl-alt-more-action">
+				<a href="<?php echo esc_url( $btn_url ); ?>" class="mwl-btn mwl-btn-primary mwl-alt-more-btn">
+					<span><?php echo esc_html( $btn_label ); ?></span>
+					<?php echo mwl_svg_icon( 'arrow-right', 'mwl-icon-sm' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				</a>
+			</div>
+		</div>
+	<?php endif; ?>
 	<?php
 }

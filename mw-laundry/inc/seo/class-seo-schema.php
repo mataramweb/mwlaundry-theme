@@ -17,6 +17,10 @@ function mwl_get_meta_description() {
 		return 'MW Laundry POS — aplikasi kasir laundry cloud, tracking produksi WIP 5 tahap, manajemen rak QR, printer thermal 58mm & nota WhatsApp otomatis.';
 	}
 
+	if ( is_page( 'fitur' ) ) {
+		return 'Daftar lengkap semua fitur MW Laundry POS: kasir multi-platform & mode offline, WIP 5 tahap, rak wajib, WA anti-blokir, portal QRIS, shift kas & laba riil.';
+	}
+
 	if ( is_page( 'kalkulator-hpp-laundry' ) ) {
 		return 'Kalkulator HPP & Margin Laundry gratis dari MW Laundry. Hitung modal deterjen, parfum, listrik, gas, dan rekomendasi harga jual per kg secara akurat.';
 	}

@@ -1,6 +1,6 @@
 <?php
 /**
- * Elementor Features Grid + Device Showcase Widget (100% Editable Cards, Icons & 5 Device Screens).
+ * Elementor Core Operational Features (Alternating PNG Visuals + CTA to Full Features Page) & Device Showcase Widget.
  *
  * @package MW_Laundry
  */
@@ -14,15 +14,32 @@ class MWL_Elementor_Features_Widget extends \Elementor\Widget_Base {
 	}
 
 	public function get_title() {
-		return __( 'MWL 04 · Grid Fitur & Mockup Aplikasi', 'mw-laundry' );
+		return __( 'MWL 04 · Fitur Inti (Selang-Seling PNG) & Mockup Aplikasi', 'mw-laundry' );
 	}
 
 	public function get_icon() {
-		return 'eicon-gallery-grid';
+		return 'eicon-featured-image';
 	}
 
 	public function get_categories() {
 		return array( 'mw-laundry' );
+	}
+
+	protected function get_default_feature_items() {
+		$defs = function_exists( 'mwl_get_default_core_features' ) ? mwl_get_default_core_features() : array();
+		$out  = array();
+		foreach ( $defs as $d ) {
+			$out[] = array(
+				'item_badge'   => $d['item_badge'],
+				'item_accent'  => $d['item_accent'],
+				'item_title'   => $d['item_title'],
+				'item_desc'    => $d['item_desc'],
+				'item_bullets' => $d['item_bullets'],
+				'item_image'   => array( 'url' => $d['image_url'] ),
+				'item_icon'    => $d['item_icon'],
+			);
+		}
+		return $out;
 	}
 
 	protected function get_default_showcase_screens() {
@@ -70,7 +87,7 @@ class MWL_Elementor_Features_Widget extends \Elementor\Widget_Base {
 		$this->start_controls_section(
 			'section_content',
 			array(
-				'label' => __( 'Judul & Kartu Fitur Utama', 'mw-laundry' ),
+				'label' => __( 'Judul & Daftar Fitur Inti Operasional', 'mw-laundry' ),
 				'tab'   => \Elementor\Controls_Manager::TAB_CONTENT,
 			)
 		);
@@ -104,6 +121,16 @@ class MWL_Elementor_Features_Widget extends \Elementor\Widget_Base {
 		);
 
 		$this->add_control(
+			'subtitle',
+			array(
+				'label'   => __( 'Subjudul Pengantar', 'mw-laundry' ),
+				'type'    => \Elementor\Controls_Manager::TEXTAREA,
+				'rows'    => 2,
+				'default' => __( 'Setiap modul dibangun spesifik menjawab masalah nyata operasional laundry harian — dari timbangan kasir, rak penyimpanan wajib, hingga laporan laba bersih riil.', 'mw-laundry' ),
+			)
+		);
+
+		$this->add_control(
 			'title_tag',
 			array(
 				'label'   => __( 'Tag HTML Judul', 'mw-laundry' ),
@@ -114,32 +141,71 @@ class MWL_Elementor_Features_Widget extends \Elementor\Widget_Base {
 		);
 
 		$this->add_control(
+			'layout_style',
+			array(
+				'label'   => __( 'Model Tampilan Fitur', 'mw-laundry' ),
+				'type'    => \Elementor\Controls_Manager::SELECT,
+				'default' => 'alternating',
+				'options' => array(
+					'alternating' => __( 'Selang-Seling: Gambar PNG Kiri/Kanan (Mobile: Gambar Atas)', 'mw-laundry' ),
+					'cards'       => __( 'Grid Kartu Klasik (3 Kolom)', 'mw-laundry' ),
+				),
+			)
+		);
+
+		$this->add_control(
 			'mobile_cols',
 			array(
-				'label'   => __( 'Kolom di Layar HP (Mobile)', 'mw-laundry' ),
-				'type'    => \Elementor\Controls_Manager::SELECT,
-				'default' => '1',
-				'options' => array(
+				'label'     => __( 'Kolom di Layar HP (Mobile)', 'mw-laundry' ),
+				'type'      => \Elementor\Controls_Manager::SELECT,
+				'default'   => '1',
+				'options'   => array(
 					'1' => __( '1 Kolom', 'mw-laundry' ),
 					'2' => __( '2 Kolom Sejajar', 'mw-laundry' ),
 				),
+				'condition' => array( 'layout_style' => 'cards' ),
 			)
 		);
 
 		$this->add_control(
 			'icon_position',
 			array(
-				'label'   => __( 'Posisi Ikon Kartu', 'mw-laundry' ),
-				'type'    => \Elementor\Controls_Manager::SELECT,
-				'default' => 'top',
-				'options' => array(
+				'label'     => __( 'Posisi Ikon Kartu', 'mw-laundry' ),
+				'type'      => \Elementor\Controls_Manager::SELECT,
+				'default'   => 'top',
+				'options'   => array(
 					'top'  => __( 'Ikon di Atas', 'mw-laundry' ),
 					'left' => __( 'Ikon di Kiri — Judul & Deskripsi di Kanan', 'mw-laundry' ),
 				),
+				'condition' => array( 'layout_style' => 'cards' ),
 			)
 		);
 
 		$repeater = new \Elementor\Repeater();
+		$repeater->add_control(
+			'item_badge',
+			array(
+				'label'   => __( 'Label / Nomor Fitur', 'mw-laundry' ),
+				'type'    => \Elementor\Controls_Manager::TEXT,
+				'default' => __( '01 · Fitur Operasional', 'mw-laundry' ),
+			)
+		);
+		$repeater->add_control(
+			'item_accent',
+			array(
+				'label'   => __( 'Warna Aksen Baris', 'mw-laundry' ),
+				'type'    => \Elementor\Controls_Manager::SELECT,
+				'default' => 'ocean',
+				'options' => array(
+					'ocean'   => 'Ocean Blue (#0284C7)',
+					'amber'   => 'Amber Rak (#D97706)',
+					'emerald' => 'Emerald WA (#059669)',
+					'cyan'    => 'Cyan Portal (#0891B2)',
+					'violet'  => 'Violet Laba (#7C3AED)',
+					'rose'    => 'Rose Loyalitas (#E11D48)',
+				),
+			)
+		);
 		$repeater->add_control(
 			'item_title',
 			array(
@@ -158,9 +224,27 @@ class MWL_Elementor_Features_Widget extends \Elementor\Widget_Base {
 			)
 		);
 		$repeater->add_control(
+			'item_bullets',
+			array(
+				'label'       => __( 'Poin Keunggulan (1 baris = 1 poin)', 'mw-laundry' ),
+				'type'        => \Elementor\Controls_Manager::TEXTAREA,
+				'rows'        => 3,
+				'description' => __( 'Ditampilkan sebagai daftar centang pada tampilan Selang-Seling.', 'mw-laundry' ),
+				'default'     => "Keunggulan operasional pertama\nKeunggulan operasional kedua\nKeunggulan operasional ketiga",
+			)
+		);
+		$repeater->add_control(
+			'item_image',
+			array(
+				'label'   => __( 'Gambar Ilustrasi Fitur (PNG Transparan)', 'mw-laundry' ),
+				'type'    => \Elementor\Controls_Manager::MEDIA,
+				'default' => array( 'url' => MWL_URI . '/assets/images/features/feat-01-kasir-pos.png' ),
+			)
+		);
+		$repeater->add_control(
 			'item_icon',
 			array(
-				'label'   => __( 'Ikon Bawaan Tema', 'mw-laundry' ),
+				'label'   => __( 'Ikon Bawaan (Untuk Mode Kartu Klasik)', 'mw-laundry' ),
 				'type'    => \Elementor\Controls_Manager::SELECT,
 				'default' => 'smartphone',
 				'options' => array(
@@ -170,6 +254,7 @@ class MWL_Elementor_Features_Widget extends \Elementor\Widget_Base {
 					'qr-code'    => 'QR Code',
 					'trending'   => 'Laporan Laba',
 					'shield'     => 'Keamanan / Migrasi',
+					'award'      => 'Stempel / Member',
 					'printer'    => 'Printer Thermal',
 					'clock'      => 'Waktu / Estimasi',
 				),
@@ -178,56 +263,88 @@ class MWL_Elementor_Features_Widget extends \Elementor\Widget_Base {
 		$repeater->add_control(
 			'custom_icon',
 			array(
-				'label'       => __( 'Ikon Kustom / Upload SVG (Opsional)', 'mw-laundry' ),
-				'description' => __( 'Jika diisi, ikon kustom ini akan menggantikan ikon bawaan di atas.', 'mw-laundry' ),
-				'type'        => \Elementor\Controls_Manager::ICONS,
+				'label' => __( 'Ikon Kustom (Opsional)', 'mw-laundry' ),
+				'type'  => \Elementor\Controls_Manager::ICONS,
 			)
 		);
 
 		$this->add_control(
 			'items',
 			array(
-				'label'       => __( 'Daftar Kartu Fitur', 'mw-laundry' ),
+				'label'       => __( 'Daftar Fitur Inti', 'mw-laundry' ),
 				'type'        => \Elementor\Controls_Manager::REPEATER,
 				'fields'      => $repeater->get_controls(),
 				'title_field' => '{{{ item_title }}}',
-				'default'     => array(
-					array(
-						'item_title' => 'Kasir Split-Screen & Numpad Kg',
-						'item_desc'  => 'Katalog layanan di kiri, keranjang & pilih parfum di kanan. Mendukung input berat desimal dan pindah kasir cepat via PIN 6-digit.',
-						'item_icon'  => 'smartphone',
-					),
-					array(
-						'item_title' => 'Manajemen Rak Anti-Hilang',
-						'item_desc'  => 'Pesanan tidak bisa berstatus Siap Ambil sebelum operator memilih rak fisik. Saat diambil, kasir langsung melihat kode rak.',
-						'item_icon'  => 'archive',
-					),
-					array(
-						'item_title' => 'Antrean WhatsApp Anti-Blokir',
-						'item_desc'  => 'Kirim nota digital, info cucian siap diambil, hingga pengingat H+3 dan H+7 secara terjadwal di jam operasional.',
-						'item_icon'  => 'message',
-					),
-					array(
-						'item_title' => 'Portal Cek Cucian Pelanggan',
-						'item_desc'  => 'Pelanggan cukup scan QR di struk untuk melihat progres cuci, foto kondisi awal, kode rak, dan QRIS pembayaran.',
-						'item_icon'  => 'qr-code',
-					),
-					array(
-						'item_title' => 'Laporan Laba Riil & Shift Kas',
-						'item_desc'  => 'Pisahkan omzet nota masuk dan uang tunai riil harian, catat pengeluaran outlet, serta hitung komisi operator otomatis.',
-						'item_icon'  => 'trending',
-					),
-					array(
-						'item_title' => 'Grup Member, Harga Khusus & Stempel',
-						'item_desc'  => 'Atur diskon member, harga khusus Tamu Hotel/Villa tanpa label markup, hingga kartu stempel 10× cuci gratis 1 Kg yang tampil di WA & portal QR.',
-						'item_icon'  => 'shield',
-					),
-				),
+				'default'     => $this->get_default_feature_items(),
 			)
 		);
 
 		$this->end_controls_section();
 
+		/* Section 2: CTA Button to Dedicated Full Features Page (/fitur/) */
+		$this->start_controls_section(
+			'section_more_features',
+			array(
+				'label' => __( 'Tombol Halaman Semua Fitur Lengkap', 'mw-laundry' ),
+				'tab'   => \Elementor\Controls_Manager::TAB_CONTENT,
+			)
+		);
+
+		$this->add_control(
+			'show_more_btn',
+			array(
+				'label'        => __( 'Tampilkan Tombol Fitur Lainnya', 'mw-laundry' ),
+				'type'         => \Elementor\Controls_Manager::SWITCHER,
+				'return_value' => 'yes',
+				'default'      => 'yes',
+			)
+		);
+
+		$this->add_control(
+			'more_kicker',
+			array(
+				'label'     => __( 'Label Kecil', 'mw-laundry' ),
+				'type'      => \Elementor\Controls_Manager::TEXT,
+				'default'   => __( 'Eksplorasi Kapabilitas Penuh', 'mw-laundry' ),
+				'condition' => array( 'show_more_btn' => 'yes' ),
+			)
+		);
+
+		$this->add_control(
+			'more_desc',
+			array(
+				'label'     => __( 'Keterangan Pendamping Tombol', 'mw-laundry' ),
+				'type'      => \Elementor\Controls_Manager::TEXTAREA,
+				'rows'      => 2,
+				'default'   => __( 'Masih ada puluhan fitur operasional lainnya — mulai dari Mode Kasir Offline Tanpa Internet, Antrean Kurir Antar-Jemput, Portal Tata Tertib Pelanggan, hingga Keamanan Akun 2FA & Passkey.', 'mw-laundry' ),
+				'condition' => array( 'show_more_btn' => 'yes' ),
+			)
+		);
+
+		$this->add_control(
+			'more_btn_label',
+			array(
+				'label'     => __( 'Teks Tombol', 'mw-laundry' ),
+				'type'      => \Elementor\Controls_Manager::TEXT,
+				'default'   => __( 'Lihat Semua Fitur Lengkap MW Laundry', 'mw-laundry' ),
+				'condition' => array( 'show_more_btn' => 'yes' ),
+			)
+		);
+
+		$this->add_control(
+			'more_btn_url',
+			array(
+				'label'       => __( 'URL Halaman Semua Fitur (Kosongkan = Otomatis /fitur/)', 'mw-laundry' ),
+				'type'        => \Elementor\Controls_Manager::TEXT,
+				'default'     => '',
+				'placeholder' => home_url( '/fitur/' ),
+				'condition'   => array( 'show_more_btn' => 'yes' ),
+			)
+		);
+
+		$this->end_controls_section();
+
+		/* Section 3: Optional Interactive Tablet & Phone Showcase */
 		$this->start_controls_section(
 			'section_showcase',
 			array(
@@ -315,23 +432,61 @@ class MWL_Elementor_Features_Widget extends \Elementor\Widget_Base {
 	}
 
 	protected function render() {
-		$s       = $this->get_settings_for_display();
-		$allowed = array( 'h2', 'h3', 'div' );
-		$tag     = in_array( $s['title_tag'] ?? 'h2', $allowed, true ) ? $s['title_tag'] : 'h2';
-		$sec_id  = ! empty( $s['section_id'] ) ? sanitize_title( $s['section_id'] ) : 'fitur';
-		$items   = ! empty( $s['items'] ) && is_array( $s['items'] ) ? $s['items'] : array();
-		if ( 6 === count( $items ) && 'Siap Migrasi Data Pelanggan' === (string) ( $items[5]['item_title'] ?? '' ) ) {
-			$items[5]['item_title'] = 'Grup Member, Harga Khusus & Stempel';
-			$items[5]['item_desc']  = 'Atur diskon member, harga khusus Tamu Hotel/Villa tanpa label markup, hingga kartu stempel 10× cuci gratis 1 Kg yang tampil di WA & portal QR.';
+		$s            = $this->get_settings_for_display();
+		$allowed      = array( 'h2', 'h3', 'div' );
+		$tag          = in_array( $s['title_tag'] ?? 'h2', $allowed, true ) ? $s['title_tag'] : 'h2';
+		$sec_id       = ! empty( $s['section_id'] ) ? sanitize_title( $s['section_id'] ) : 'fitur';
+		$layout_style = ! empty( $s['layout_style'] ) ? $s['layout_style'] : 'alternating';
+		$raw_items    = ! empty( $s['items'] ) && is_array( $s['items'] ) ? $s['items'] : array();
+		$core_defs    = function_exists( 'mwl_get_default_core_features' ) ? mwl_get_default_core_features() : array();
+
+		// Normalize & upgrade legacy saved 6-card Elementor items seamlessly with default Retina PNGs, badges & bullets.
+		$legacy_titles = array(
+			'Kasir Split-Screen & Numpad Kg',
+			'Manajemen Rak Anti-Hilang',
+			'Antrean WhatsApp Anti-Blokir',
+			'Portal Cek Cucian Pelanggan',
+			'Laporan Laba Riil & Shift Kas',
+			'Siap Migrasi Data Pelanggan',
+		);
+
+		$norm_items = array();
+		foreach ( $raw_items as $idx => $item ) {
+			$fb        = isset( $core_defs[ $idx ] ) ? $core_defs[ $idx ] : ( $core_defs[0] ?? array() );
+			$fb_img    = $fb['image_url'] ?? ( MWL_URI . '/assets/images/features/feat-01-kasir-pos.png' );
+			$raw_title = isset( $item['item_title'] ) ? trim( (string) $item['item_title'] ) : '';
+			$is_legacy = in_array( $raw_title, $legacy_titles, true ) && empty( $item['item_bullets'] );
+
+			// Note: Elementor repeater default media url on unedited old items points to feat-01; map each index to its matching PNG if uncustomized!
+			$media_arr = isset( $item['item_image'] ) && is_array( $item['item_image'] ) ? $item['item_image'] : array();
+			$has_id    = ! empty( $media_arr['id'] );
+			$raw_url   = ! empty( $media_arr['url'] ) ? (string) $media_arr['url'] : '';
+			if ( ! $has_id && ( '' === $raw_url || ( $idx > 0 && false !== strpos( $raw_url, 'feat-01-kasir-pos.png' ) && empty( $item['item_badge'] ) ) ) ) {
+				$resolved_img = $fb_img;
+			} else {
+				$resolved_img = mwl_elementor_media_url( $media_arr, $fb_img );
+			}
+
+			$norm_items[] = array(
+				'item_badge'   => ! empty( $item['item_badge'] ) ? $item['item_badge'] : ( $fb['item_badge'] ?? '' ),
+				'item_accent'  => ! empty( $item['item_accent'] ) ? $item['item_accent'] : ( $fb['item_accent'] ?? 'ocean' ),
+				'item_title'   => $is_legacy && ! empty( $fb['item_title'] ) ? $fb['item_title'] : ( '' !== $raw_title ? $raw_title : ( $fb['item_title'] ?? '' ) ),
+				'item_desc'    => $is_legacy && ! empty( $fb['item_desc'] ) ? $fb['item_desc'] : ( ! empty( $item['item_desc'] ) ? $item['item_desc'] : ( $fb['item_desc'] ?? '' ) ),
+				'item_bullets' => ! empty( $item['item_bullets'] ) ? $item['item_bullets'] : ( $fb['item_bullets'] ?? '' ),
+				'image_url'    => $resolved_img,
+				'item_icon'    => $item['item_icon'] ?? ( $fb['item_icon'] ?? 'smartphone' ),
+				'custom_icon'  => $item['custom_icon'] ?? array(),
+			);
 		}
-		$tones   = array( '', ' mwl-icon-box--aqua', ' mwl-icon-box--coral' );
-		$mcols   = ( $s['mobile_cols'] ?? '1' ) === '2' ? ' mwl-feature-grid--m2' : '';
-		$ipos    = ( $s['icon_position'] ?? 'top' ) === 'left' ? ' mwl-feature-grid--icon-left' : '';
+
+		$subtitle = isset( $s['subtitle'] ) ? trim( (string) $s['subtitle'] ) : __( 'Setiap modul dibangun spesifik menjawab masalah nyata operasional laundry harian — dari timbangan kasir, rak penyimpanan wajib, hingga laporan laba bersih riil.', 'mw-laundry' );
 
 		$this->add_inline_editing_attributes( 'eyebrow', 'none' );
 		$this->add_inline_editing_attributes( 'title', 'none' );
 		$this->add_render_attribute( 'eyebrow', 'class', 'mwl-eyebrow' );
 		$this->add_render_attribute( 'title', 'class', 'mwl-section-title' );
+
+		$more_url = ! empty( $s['more_btn_url'] ) ? trim( (string) $s['more_btn_url'] ) : mwl_get_features_page_url();
 
 		$sc_raw  = ! empty( $s['showcase_screens'] ) && is_array( $s['showcase_screens'] ) ? $s['showcase_screens'] : $this->get_default_showcase_screens();
 		$sc_defs = $this->get_default_showcase_screens();
@@ -350,34 +505,57 @@ class MWL_Elementor_Features_Widget extends \Elementor\Widget_Base {
 		?>
 		<section id="<?php echo esc_attr( $sec_id ); ?>" class="mwl-section mwl-section-surface">
 			<div class="mwl-container">
-				<div class="mwl-section-head">
+				<div class="mwl-section-head<?php echo 'alternating' === $layout_style ? ' mwl-section-head--center' : ''; ?>">
 					<span <?php $this->print_render_attribute_string( 'eyebrow' ); ?>><?php echo esc_html( $s['eyebrow'] ); ?></span>
 					<<?php echo esc_attr( $tag ); ?> <?php $this->print_render_attribute_string( 'title' ); ?>><?php echo esc_html( $s['title'] ); ?></<?php echo esc_attr( $tag ); ?>>
+					<?php if ( '' !== $subtitle ) : ?>
+						<p class="mwl-section-subtitle"><?php echo esc_html( $subtitle ); ?></p>
+					<?php endif; ?>
 				</div>
 
-				<div class="mwl-feature-grid<?php echo esc_attr( $mcols . $ipos ); ?>">
-					<?php foreach ( $items as $idx => $item ) : ?>
-						<?php
-						$tone     = $tones[ $idx % 3 ];
-						$has_cust = ! empty( $item['custom_icon']['value'] );
-						?>
-						<article class="mwl-card mwl-feature-card">
-							<div class="mwl-icon-box<?php echo esc_attr( $tone ); ?>">
-								<?php
-								if ( $has_cust && class_exists( '\Elementor\Icons_Manager' ) ) {
-									\Elementor\Icons_Manager::render_icon( $item['custom_icon'], array( 'aria-hidden' => 'true' ) );
-								} else {
-									echo mwl_svg_icon( $item['item_icon'] ?? 'smartphone' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-								}
-								?>
-							</div>
-							<div class="mwl-feature-card-body">
-								<h3><?php echo esc_html( $item['item_title'] ?? '' ); ?></h3>
-								<p><?php echo esc_html( $item['item_desc'] ?? '' ); ?></p>
-							</div>
-						</article>
-					<?php endforeach; ?>
-				</div>
+				<?php if ( 'cards' === $layout_style ) : ?>
+					<?php
+					$tones = array( '', ' mwl-icon-box--aqua', ' mwl-icon-box--coral' );
+					$mcols = ( $s['mobile_cols'] ?? '1' ) === '2' ? ' mwl-feature-grid--m2' : '';
+					$ipos  = ( $s['icon_position'] ?? 'top' ) === 'left' ? ' mwl-feature-grid--icon-left' : '';
+					?>
+					<div class="mwl-feature-grid<?php echo esc_attr( $mcols . $ipos ); ?>">
+						<?php foreach ( $norm_items as $idx => $item ) : ?>
+							<?php
+							$tone     = $tones[ $idx % 3 ];
+							$has_cust = ! empty( $item['custom_icon']['value'] );
+							?>
+							<article class="mwl-card mwl-feature-card">
+								<div class="mwl-icon-box<?php echo esc_attr( $tone ); ?>">
+									<?php
+									if ( $has_cust && class_exists( '\Elementor\Icons_Manager' ) ) {
+										\Elementor\Icons_Manager::render_icon( $item['custom_icon'], array( 'aria-hidden' => 'true' ) );
+									} else {
+										echo mwl_svg_icon( $item['item_icon'] ?? 'smartphone' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+									}
+									?>
+								</div>
+								<div class="mwl-feature-card-body">
+									<h3><?php echo esc_html( $item['item_title'] ?? '' ); ?></h3>
+									<p><?php echo esc_html( $item['item_desc'] ?? '' ); ?></p>
+								</div>
+							</article>
+						<?php endforeach; ?>
+					</div>
+				<?php else : ?>
+					<?php
+					mwl_render_alternating_core_features_html(
+						$norm_items,
+						array(
+							'show_more_btn'  => isset( $s['show_more_btn'] ) ? ( 'yes' === $s['show_more_btn'] ? 'yes' : 'no' ) : 'yes',
+							'more_kicker'    => $s['more_kicker'] ?? '',
+							'more_desc'      => $s['more_desc'] ?? '',
+							'more_btn_label' => $s['more_btn_label'] ?? '',
+							'more_btn_url'   => $more_url,
+						)
+					);
+					?>
+				<?php endif; ?>
 
 				<?php if ( ( $s['show_showcase'] ?? 'yes' ) === 'yes' && ! empty( $sc_json ) ) : ?>
 					<?php $first_sc = $sc_json[0]; ?>

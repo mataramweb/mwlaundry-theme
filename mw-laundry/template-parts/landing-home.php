@@ -194,62 +194,24 @@ $playstore_url = 'https://play.google.com/store/apps/details?id=id.mwlaundry.pos
 		</div>
 	</section>
 
-	<!-- 4. CORE FEATURES GRID -->
+	<!-- 4. CORE FEATURES (ALTERNATING PNG VISUALS + LINK TO FULL FEATURES PAGE) -->
 	<section id="fitur" class="mwl-section mwl-section-surface">
 		<div class="mwl-container">
-			<div class="mwl-section-head mwl-reveal">
+			<div class="mwl-section-head mwl-section-head--center mwl-reveal">
 				<span class="mwl-eyebrow"><?php echo esc_html( mwl_text( 'features_eyebrow' ) ); ?></span>
 				<h2 class="mwl-section-title"><?php echo esc_html( mwl_text( 'features_title' ) ); ?></h2>
+				<p class="mwl-section-subtitle"><?php esc_html_e( 'Setiap modul dibangun spesifik menjawab masalah nyata operasional laundry harian — dari timbangan kasir, rak penyimpanan wajib, hingga laporan laba bersih riil.', 'mw-laundry' ); ?></p>
 			</div>
 
-			<div class="mwl-feature-grid">
-				<article class="mwl-card mwl-feature-card mwl-reveal">
-					<div class="mwl-icon-box"><?php echo mwl_svg_icon( 'smartphone' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
-					<h3><?php esc_html_e( 'Kasir Split-Screen & Numpad Kg', 'mw-laundry' ); ?></h3>
-					<p><?php esc_html_e( 'Katalog layanan di kiri, keranjang & pilih parfum di kanan. Mendukung input berat desimal (mis. 3.45 Kg) dan pindah kasir cepat via PIN 6-digit.', 'mw-laundry' ); ?></p>
-				</article>
-
-				<article class="mwl-card mwl-feature-card mwl-reveal">
-					<div class="mwl-icon-box mwl-icon-box--aqua"><?php echo mwl_svg_icon( 'archive' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
-					<h3><?php esc_html_e( 'Manajemen Rak Anti-Hilang', 'mw-laundry' ); ?></h3>
-					<p><?php esc_html_e( 'Pesanan tidak bisa berstatus Siap Ambil sebelum operator memilih rak fisik. Saat diambil, kasir langsung melihat kode rak dan sisa tagihan.', 'mw-laundry' ); ?></p>
-				</article>
-
-				<article class="mwl-card mwl-feature-card mwl-reveal">
-					<div class="mwl-icon-box mwl-icon-box--coral"><?php echo mwl_svg_icon( 'message' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
-					<h3><?php esc_html_e( 'Antrean WhatsApp Anti-Blokir', 'mw-laundry' ); ?></h3>
-					<p><?php esc_html_e( 'Kirim nota digital, info cucian siap diambil, hingga pengingat H+3 dan H+7 secara terjadwal di jam operasional dengan jeda acak aman.', 'mw-laundry' ); ?></p>
-				</article>
-
-				<article class="mwl-card mwl-feature-card mwl-reveal">
-					<div class="mwl-icon-box"><?php echo mwl_svg_icon( 'qr-code' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
-					<h3><?php esc_html_e( 'Portal Cek Cucian Pelanggan', 'mw-laundry' ); ?></h3>
-					<p><?php esc_html_e( 'Pelanggan cukup scan QR di struk untuk melihat progres cuci, foto kondisi awal, kode rak, QRIS pembayaran, dan tombol chat kasir.', 'mw-laundry' ); ?></p>
-				</article>
-
-				<article class="mwl-card mwl-feature-card mwl-reveal">
-					<div class="mwl-icon-box mwl-icon-box--aqua"><?php echo mwl_svg_icon( 'trending' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
-					<h3><?php esc_html_e( 'Laporan Laba Riil & Shift Kas', 'mw-laundry' ); ?></h3>
-					<p><?php esc_html_e( 'Pisahkan omzet nota masuk dan uang tunai riil harian, catat pengeluaran deterjen/gas/listrik, serta hitung komisi operator otomatis.', 'mw-laundry' ); ?></p>
-				</article>
-
-				<article class="mwl-card mwl-feature-card mwl-reveal">
-					<div class="mwl-icon-box mwl-icon-box--coral"><?php echo mwl_svg_icon( 'shield' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
-					<h3><?php esc_html_e( 'Siap Migrasi Data Pelanggan', 'mw-laundry' ); ?></h3>
-					<p><?php esc_html_e( 'Mendukung impor data ribuan pelanggan, saldo deposit, dan layanan dari sistem kasir lama tanpa kehilangan riwayat nomor HP.', 'mw-laundry' ); ?></p>
-				</article>
-			</div>
-
-			<div class="mwl-spotlight mwl-reveal">
-				<div class="mwl-spotlight-copy">
-					<span class="mwl-badge mwl-badge-primary"><?php esc_html_e( 'Tampilan Asli Aplikasi', 'mw-laundry' ); ?></span>
-					<h3><?php esc_html_e( 'Ganti Kasir & Operator dalam 2 Detik via PIN 6-Digit', 'mw-laundry' ); ?></h3>
-					<p><?php esc_html_e( 'Satu tablet di meja outlet bisa dipakai bergantian oleh kasir, operator produksi, kurir, hingga owner tanpa logout sesi cabang.', 'mw-laundry' ); ?></p>
-				</div>
-				<div class="mwl-spotlight-media">
-					<img src="<?php echo esc_url( MWL_URI . '/assets/images/pin-switch-ui.jpg' ); ?>" alt="<?php esc_attr_e( 'Fitur Ganti PIN Staf 6-Digit MW Laundry POS', 'mw-laundry' ); ?>" width="530" height="312" loading="lazy" decoding="async" />
-				</div>
-			</div>
+			<?php
+			mwl_render_alternating_core_features_html(
+				mwl_get_default_core_features(),
+				array(
+					'show_more_btn' => 'yes',
+					'reveal_class'  => 'mwl-reveal',
+				)
+			);
+			?>
 		</div>
 	</section>
 

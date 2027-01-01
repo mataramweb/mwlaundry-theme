@@ -128,44 +128,20 @@ function mwl_build_elementor_home_data() {
 		),
 	);
 
-	$feature_items = array(
-		array(
-			'_id'        => 'feat1',
-			'item_title' => 'Kasir Split-Screen & Numpad Kg',
-			'item_desc'  => 'Katalog layanan di kiri, keranjang & pilih parfum di kanan. Mendukung input berat desimal dan pindah kasir cepat via PIN 6-digit.',
-			'item_icon'  => 'smartphone',
-		),
-		array(
-			'_id'        => 'feat2',
-			'item_title' => 'Manajemen Rak Anti-Hilang',
-			'item_desc'  => 'Pesanan tidak bisa berstatus Siap Ambil sebelum operator memilih rak fisik. Saat diambil, kasir langsung melihat kode rak.',
-			'item_icon'  => 'archive',
-		),
-		array(
-			'_id'        => 'feat3',
-			'item_title' => 'Antrean WhatsApp Anti-Blokir',
-			'item_desc'  => 'Kirim nota digital, info cucian siap diambil, hingga pengingat H+3 dan H+7 secara terjadwal di jam operasional.',
-			'item_icon'  => 'message',
-		),
-		array(
-			'_id'        => 'feat4',
-			'item_title' => 'Portal Cek Cucian Pelanggan',
-			'item_desc'  => 'Pelanggan cukup scan QR di struk untuk melihat progres cuci, foto kondisi awal, kode rak, dan QRIS pembayaran.',
-			'item_icon'  => 'qr-code',
-		),
-		array(
-			'_id'        => 'feat5',
-			'item_title' => 'Laporan Laba Riil & Shift Kas',
-			'item_desc'  => 'Pisahkan omzet nota masuk dan uang tunai riil harian, catat pengeluaran outlet, serta hitung komisi operator otomatis.',
-			'item_icon'  => 'trending',
-		),
-		array(
-			'_id'        => 'feat6',
-			'item_title' => 'Siap Migrasi Data Pelanggan',
-			'item_desc'  => 'Mendukung impor data ribuan pelanggan, saldo deposit, dan layanan dari sistem kasir lama tanpa kehilangan riwayat.',
-			'item_icon'  => 'shield',
-		),
-	);
+	$core_defs     = function_exists( 'mwl_get_default_core_features' ) ? mwl_get_default_core_features() : array();
+	$feature_items = array();
+	foreach ( $core_defs as $f_idx => $f_def ) {
+		$feature_items[] = array(
+			'_id'          => 'feat' . ( $f_idx + 1 ),
+			'item_badge'   => $f_def['item_badge'],
+			'item_accent'  => $f_def['item_accent'],
+			'item_title'   => $f_def['item_title'],
+			'item_desc'    => $f_def['item_desc'],
+			'item_bullets' => $f_def['item_bullets'],
+			'item_image'   => array( 'url' => $f_def['image_url'] ),
+			'item_icon'    => $f_def['item_icon'],
+		);
+	}
 
 	$mock_base        = MWL_URI . '/assets/images/mockups/';
 	$showcase_screens = array(
@@ -281,9 +257,10 @@ function mwl_build_elementor_home_data() {
 			array(
 				'eyebrow'          => mwl_text( 'features_eyebrow' ),
 				'title'            => mwl_text( 'features_title' ),
-				'mobile_cols'      => '1',
-				'icon_position'    => 'top',
+				'layout_style'     => 'alternating',
 				'items'            => $feature_items,
+				'show_more_btn'    => 'yes',
+				'more_btn_label'   => 'Lihat Semua Fitur Lengkap MW Laundry',
 				'show_showcase'    => 'yes',
 				'showcase_badge'   => 'Mockup Asli Tablet & Handphone',
 				'showcase_screens' => $showcase_screens,

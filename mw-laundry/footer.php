@@ -34,6 +34,7 @@ $demo_url  = get_theme_mod( 'mwl_demo_url', 'https://app.mwlaundry.id' );
 			<div class="mwl-footer-col">
 				<h2 class="mwl-footer-heading"><?php esc_html_e( 'PRODUK', 'mw-laundry' ); ?></h2>
 				<ul class="mwl-footer-links">
+					<li><a href="<?php echo esc_url( mwl_get_features_page_url() ); ?>"><?php esc_html_e( 'Semua Fitur Lengkap', 'mw-laundry' ); ?></a></li>
 					<li><a href="<?php echo esc_url( home_url( '/#fitur' ) ); ?>"><?php esc_html_e( 'Kasir POS Android', 'mw-laundry' ); ?></a></li>
 					<li><a href="<?php echo esc_url( home_url( '/#alur-wip' ) ); ?>"><?php esc_html_e( 'Tracking WIP 5 Tahap', 'mw-laundry' ); ?></a></li>
 					<li><a href="<?php echo esc_url( home_url( '/#fitur' ) ); ?>"><?php esc_html_e( 'Manajemen Rak & QR', 'mw-laundry' ); ?></a></li>
